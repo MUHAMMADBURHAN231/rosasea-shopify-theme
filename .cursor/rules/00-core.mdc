@@ -1,0 +1,7 @@
+---
+description: Core safety and workflow rules for the Rosaea Shopify theme
+alwaysApply: true
+---
+Follow AGENTS.md. Never edit or push to the live theme. Never commit secrets. One REQ per branch.
+Run `shopify theme check` before commits. Verify acceptance criteria and log to docs/PROGRESS.md.
+Ask before installing apps or doing anything destructive.

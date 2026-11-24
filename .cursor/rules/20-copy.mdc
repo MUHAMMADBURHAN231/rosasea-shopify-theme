@@ -1,0 +1,8 @@
+---
+description: Compliance rules for customer-facing copy (ACCC/FTC)
+globs: ["templates/**/*.json", "locales/**/*.json", "sections/**/*.liquid"]
+alwaysApply: false
+---
+Forbidden: "microplastic-free" (absolute), "toxin-free", "medical-grade", "FDA-approved", "antibacterial",
+"zero leaching", "hypoallergenic", "knife-safe", any health-outcome claim, fake urgency.
+Every factual claim must exist in docs/CLAIMS_REGISTER.md. Qualify ("estimated", "in one 2023 study").

@@ -1,0 +1,9 @@
+---
+description: Liquid section/block conventions
+globs: ["sections/**/*.liquid", "blocks/**/*.liquid", "snippets/**/*.liquid"]
+alwaysApply: false
+---
+- Every section has a {% schema %} with name, settings, blocks (accept @app where relevant) and presets.
+- Read data from metaobjects/metafields in namespace `rosaea`; wrap output in `{% if %}` so empty data hides the section.
+- No inline <script> over 20 lines; JS in assets/*.js as deferred modules. Use design-token CSS variables.
+- Semantic headings, <button> for actions, aria-expanded on accordions, alt text from image.alt.

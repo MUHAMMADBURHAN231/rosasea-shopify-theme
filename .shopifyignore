@@ -1,0 +1,16 @@
+docs/
+final-pack/
+reference/
+.cursor/
+.claude/
+.github/
+AGENTS.md
+CLAUDE.md
+.env
+.env.example
+.gitignore
+.shopifyignore
+.theme-check.yml
+*.md
+!templates/**/*.json
+Rosaea Redesign PRD*

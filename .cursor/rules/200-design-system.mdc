@@ -1,0 +1,87 @@
+---
+description: Design system — applies to all UI work (components, pages, themes, sections)
+alwaysApply: true
+---
+
+# Design system
+
+The goal is output that reads as designed, not generated. The AI-slop tells are:
+over-decoration, gradient abuse, motion everywhere, five competing font weights,
+purple/indigo defaults, glassmorphism, emoji in UI, and inconsistent spacing.
+Every rule below exists to prevent one of those.
+
+## Tokens (single source of truth — never use raw values in components)
+
+### Color
+- Define exactly: 1 background, 1 surface, 1 border, 3 text shades (primary/secondary/muted),
+  1 brand accent, 1 destructive, 1 success. Nothing else without approval.
+- Accent is for ONE thing per screen: the primary action. If accent appears more than
+  ~3 times in a viewport, the hierarchy is broken — fix hierarchy, don't add colors.
+- No gradients on text. Background gradients only if the brand explicitly uses them,
+  max one per page, subtle (<15% lightness shift).
+- Contrast: body text ≥ 7:1, secondary text ≥ 4.5:1, always test on the real background.
+- BANNED unless the brand palette explicitly contains them: purple/indigo defaults
+  (#6366f1, #8b5cf6, #a855f7), neon-on-dark, rainbow category colors.
+
+### Typography
+- Two typefaces max: one display (headings), one body. A third only for code/data.
+- Modular scale, pick once per project and never freelance sizes:
+  12 / 14 / 16 / 20 / 25 / 31 / 39 / 49 (1.25 ratio). Body = 16 minimum.
+- Weights: exactly three in use (e.g. 400 / 500 / 700). Never 100–300 below 20px.
+- Line height: 1.5–1.6 body, 1.1–1.2 display. Letter-spacing: slightly negative on
+  large display (-0.01 to -0.02em), never positive on body text.
+- Line length: 60–75 characters. If a paragraph runs wider, constrain the container.
+
+### Spacing & layout
+- 4px base grid. Allowed steps: 4, 8, 12, 16, 24, 32, 48, 64, 96. No 13px, no 27px, ever.
+- Related items close, unrelated items far — spacing IS the grouping mechanism.
+  Section gaps ≥ 2× the largest gap inside a section.
+- One border radius family per project: pick sharp (0–2px), soft (6–8px), or round
+  (12–16px) and apply consistently. Never mix radii on sibling elements.
+- Shadows: max 2 elevation levels. Subtle (y-offset small, blur moderate, opacity <10%).
+  If a card needs a heavy shadow to be visible, the background contrast is wrong.
+
+## Motion
+- Purpose test: every animation must communicate state change, spatial relationship,
+  or feedback. Decoration-only motion is cut.
+- Durations: 150–250ms micro-interactions, 300–400ms page-level. Easing: ease-out
+  for entrances, ease-in for exits. Nothing over 500ms without approval.
+- BANNED by default: scroll-triggered reveals on every section, parallax, auto-playing
+  carousels, floating/pulsing elements, 3D tilt cards, particle backgrounds.
+  Any of these requires explicit sign-off with a stated reason.
+- One orchestrated moment (e.g. page-load sequence on the hero) beats ten scattered
+  effects. If motion budget exists, spend it in exactly one place.
+- Always respect prefers-reduced-motion: transitions collapse to opacity or none.
+
+## Components
+- Buttons: one primary per view. Secondary = outline/ghost. Text must say what
+  happens ("Save changes", "Add to cart"), never "Submit" / "Click here".
+- States are not optional: every interactive element ships with hover, focus-visible,
+  active, disabled, and loading states. Visible keyboard focus ring always.
+- Empty states and errors are designed, not defaulted: say what happened and what
+  to do next. Errors never apologize and never say "something went wrong" alone.
+- Forms: labels above fields (not placeholders-as-labels), inline validation on blur,
+  error text adjacent to the field it belongs to.
+
+## E-commerce / Shopify specifics
+- Product page hierarchy is fixed: image → title → price (+ compare-at) → variant
+  selector → add-to-cart → trust signals → description. Do not get creative with
+  this order; creativity here costs conversion.
+- Price always visible without scrolling on mobile. Add-to-cart sticky on mobile
+  after the fold.
+- CLS discipline: every image has explicit width/height or aspect-ratio; fonts
+  use font-display: swap with metric-compatible fallbacks; no layout-shifting
+  banners injected after load.
+- Performance budget: hero image ≤ 200KB (AVIF/WebP), no render-blocking scripts,
+  LCP target < 2.5s on mid-range mobile. A beautiful theme that loads in 6s on a
+  3G connection is a failed theme.
+- Trust elements (reviews count, delivery info, payment icons, return policy) near
+  the buy button, styled quietly — they support the CTA, they don't compete with it.
+
+## Self-check before calling any UI done
+1. Squint test: is visual hierarchy obvious with eyes half-closed?
+2. Count accent-color instances in viewport — more than 3 means broken hierarchy.
+3. Remove-one-thing pass: cut one decorative element. If nothing can be cut, look harder.
+4. Mobile at 360px width, keyboard-only navigation, reduced-motion on — all must work.
+5. Would this be identifiable as AI-generated in a lineup? If yes, find which banned
+   pattern leaked in and remove it.

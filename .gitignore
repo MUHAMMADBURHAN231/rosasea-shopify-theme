@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.pem
+.shopify/
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+lighthouse-reports/
+*.log
+reference/
+final-pack/

@@ -5,3 +5,6 @@ ignore:
   - docs/**
   - final-pack/**
   - reference/**
+# Horizon 4.5 ships Shopify's applicable_disclosures filter before Theme Check catalogs it.
+UnknownFilter:
+  enabled: false

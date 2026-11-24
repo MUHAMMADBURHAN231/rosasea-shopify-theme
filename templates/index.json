@@ -1,54 +1,90 @@
 /*
  * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
+ * Rosaea homepage — section order per PRD §B9.1 (v1.1).
+ * Lab report chip hidden until OQ-2 evidence exists.
+ * Reviews section omitted until ≥3 genuine reviews.
  * ------------------------------------------------------------
  */
 {
   "sections": {
-    "hero_jVaWmY": {
+    "hero": {
       "type": "hero",
       "blocks": {
-        "text_YLPk4p": {
+        "heading": {
           "type": "text",
-          "name": "t:names.heading",
+          "name": "Heading",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
+            "text": "<h1>Prep without the plastic.</h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
+            "type_preset": "h1",
+            "font": "var(--font-heading--family)",
+            "font_size": "",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
+            "text_color": "{{ settings.color_palette.foreground }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 0,
+            "padding-block-end": 8,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {}
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "subhead": {
+          "type": "text",
+          "name": "Subheading",
           "settings": {
-            "label": "Shop all",
+            "text": "<p>Solid 304 stainless steel. Documented material facts. 100-day guarantee.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1.125rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "{{ settings.color_palette.foreground }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 16,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "cta_shop": {
+          "type": "button",
+          "name": "Shop CTA",
+          "settings": {
+            "label": "Shop SafePrep",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
+            "style_class": "button",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        },
+        "cta_facts": {
+          "type": "button",
+          "name": "Material facts CTA",
+          "settings": {
+            "label": "See material facts",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-secondary",
             "width": "fit-content",
             "custom_width": 100,
             "width_mobile": "fit-content",
@@ -57,11 +93,8 @@
           "blocks": {}
         }
       },
-      "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+      "block_order": ["heading", "subhead", "cta_shop", "cta_facts"],
+      "name": "Hero",
       "settings": {
         "media_type_1": "image",
         "media_type_2": "image",
@@ -69,214 +102,211 @@
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
+        "horizontal_alignment": "flex-start",
         "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
+        "gap": 16,
         "section_width": "page-width",
         "section_height": "medium",
         "section_height_custom": 50,
-        "toggle_overlay": true,
+        "toggle_overlay": false,
         "overlay_color": "#12121266",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "padding-block-start": 64,
+        "padding-block-end": 64
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "proof_strip": {
+      "type": "proof-strip",
+      "name": "Proof strip",
+      "settings": {
+        "show_lab": false,
+        "lab_label": "",
+        "show_shipping": true,
+        "shipping_label": "Free tracked shipping",
+        "show_guarantee": true,
+        "guarantee_label": "100-day money-back guarantee",
+        "show_rating": false,
+        "rating_text": ""
+      }
+    },
+    "stat_cite": {
+      "type": "stat-cite",
+      "name": "The problem",
+      "settings": {
+        "heading": "Plastic boards shed particles",
+        "value_text": "14.5–71.9 million",
+        "description": "Estimated polyethylene microparticles per year from plastic cutting boards in one 2023 lab study. This is an estimate from a small-scale study with modelled exposure — not a health claim.",
+        "cite_label": "Yadav et al., Environ. Sci. Technol. 2023",
+        "cite_url": "https://doi.org/10.1021/acs.est.3c01945",
+        "cta_label": "Read Microplastics 101",
+        "cta_link": ""
+      }
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "name": "Featured product",
+      "settings": {}
+    },
+    "comparison_teaser": {
+      "type": "comparison-table",
+      "name": "Comparison teaser",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "row_shed": {
+          "type": "row",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "attribute": "Plastic particle shedding",
+            "plastic": "Estimated millions/year (lab study)",
+            "wood": "Wood microparticles possible",
+            "titanium": "No plastic surface",
+            "rosaea": "No plastic in cutting surface*",
+            "source_url": "https://doi.org/10.1021/acs.est.3c01945"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "row_knife": {
+          "type": "row",
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "attribute": "Knife edge wear",
+            "plastic": "Gentler on edges",
+            "wood": "Gentler on edges",
+            "titanium": "Harder than wood",
+            "rosaea": "Wears edges faster than wood",
+            "source_url": ""
+          }
+        },
+        "row_clean": {
+          "type": "row",
+          "settings": {
+            "attribute": "Cleaning",
+            "plastic": "Dishwasher (varies)",
+            "wood": "Hand wash / oil",
+            "titanium": "Easy wipe / wash",
+            "rosaea": "Non-porous; dishwasher if verified",
+            "source_url": ""
+          }
         }
       },
-      "name": "t:names.featured_collection",
+      "block_order": ["row_shed", "row_knife", "row_clean"],
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "heading": "How SafePrep compares",
+        "intro": "*Only if construction is verified (OQ-1). Rows without sources are editorial placeholders pending CLAIMS_REGISTER evidence."
+      }
+    },
+    "standard_checklist": {
+      "type": "standard-checklist",
+      "name": "The Rosaea Standard",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "No plastic in the cutting surface (verified per batch)"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "Composition documented — not just claimed"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "Honest trade-offs on knives and nickel"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "No unverifiable health-outcome claims"
+          }
+        }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4"],
+      "settings": {
+        "heading": "The Rosaea Standard",
+        "intro": "What we will and will not sell. Testing in progress where lab reports are not yet published."
+      }
+    },
+    "trade_offs": {
+      "type": "trade-offs",
+      "name": "Honest trade-offs",
+      "settings": {
+        "heading": "Is steel right for you?",
+        "for_title": "Who it's for",
+        "for_body": "<p>Cooks who want a non-porous prep surface with no plastic in the cutting surface (when verified), easy cleaning, and clear material documentation.</p>",
+        "against_title": "Who should choose wood",
+        "against_body": "<p>If you rely on fine Japanese knives and want the gentlest surface for edges, keep a wood board for those blades. Steel still wears knife edges faster than wood because the surface does not give.</p>"
+      }
+    },
+    "lead_magnet": {
+      "type": "lead-magnet",
+      "name": "Lead magnet",
+      "settings": {
+        "heading": "Plastic-Free Kitchen Checklist",
+        "body": "A practical room-by-room checklist. Progress, not perfection.",
+        "button_label": "Email me the checklist"
+      }
+    },
+    "home_faq": {
+      "type": "rosaea-faq",
+      "name": "FAQ",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Does a steel board dull knives?",
+            "answer": "<p>Yes — steel boards wear knife edges faster than wood because the surface does not give. Use a push-cut, hone regularly, and keep premium Japanese knives on wood if edge retention matters most.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "Does 304 stainless contain nickel?",
+            "answer": "<p>Yes. 304 (18/8) stainless typically contains about 8–10.5% nickel and 18–20% chromium. If you have a nickel allergy, consult your doctor before use.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Is there plastic in the cutting surface?",
+            "answer": "<p>Rosaea positions SafePrep as having no plastic in the cutting surface only when that construction is verified for the batch. Until verification and lab documentation are on file, we do not claim it as proven.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Delivery ranges are shown on the product page when market data is configured. We publish real processing and transit times — never placeholder brackets.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "What is the guarantee?",
+            "answer": "<p>100-day money-back guarantee, in addition to your rights under the Australian Consumer Law (for AU customers).</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": {
+        "heading": "Questions, answered"
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero",
+    "proof_strip",
+    "stat_cite",
+    "featured_product",
+    "comparison_teaser",
+    "standard_checklist",
+    "trade_offs",
+    "lead_magnet",
+    "home_faq"
   ]
 }

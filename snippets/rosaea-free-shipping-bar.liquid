@@ -1,0 +1,46 @@
+{% comment %}
+  Free shipping progress / unlocked bar for cart drawer.
+  When shipping is free sitewide (Rosaea AU/US promise), show unlocked state.
+  Optional threshold (cents) via settings or shop metafield rosaea.free_shipping_threshold.
+{% endcomment %}
+{%- liquid
+  assign threshold = shop.metafields.rosaea.free_shipping_threshold.value | default: 0
+  assign unlocked = true
+  assign progress = 100
+  if threshold > 0
+    if cart.total_price >= threshold
+      assign unlocked = true
+      assign progress = 100
+    else
+      assign unlocked = false
+      assign progress = cart.total_price | times: 100.0 | divided_by: threshold
+    endif
+  endif
+-%}
+<div
+  class="rosaea-cart-shipping"
+  role="status"
+  aria-live="polite"
+  data-hydration-key="rosaea-free-shipping"
+>
+  {%- if unlocked -%}
+    <p class="rosaea-cart-shipping__label">Free tracked shipping unlocked ✓</p>
+  {%- else -%}
+    <p class="rosaea-cart-shipping__label">
+      Add {{ cart.total_price | minus: threshold | abs | money }} more for free tracked shipping
+    </p>
+  {%- endif -%}
+  <div class="rosaea-shipping-bar" aria-hidden="true">
+    <div class="rosaea-shipping-bar__fill" style="--progress: {{ progress }}%;"></div>
+  </div>
+</div>
+<style>
+  .rosaea-cart-shipping {
+    padding: var(--space-3, 12px) 0 var(--space-4, 16px);
+  }
+  .rosaea-cart-shipping__label {
+    margin: 0 0 var(--space-2, 8px);
+    font-size: 0.875rem;
+    color: var(--color-ink, #1f2a2e);
+  }
+</style>

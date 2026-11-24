@@ -1,0 +1,121 @@
+{% comment %}
+  Lead magnet — email capture for Plastic-Free Kitchen Checklist.
+  Uses {% form 'customer' %} with tags for newsletter + lead-magnet.
+  Placeholder for future Klaviyo app block integration.
+{% endcomment %}
+
+{%- liquid
+  assign heading      = section.settings.heading
+  assign body         = section.settings.body
+  assign button_label = section.settings.button_label
+-%}
+
+{% if heading != blank or body != blank %}
+  <section class="rosaea-section rosaea-section--stone" {{ section.shopify_attributes }}>
+    <div class="rosaea-container" style="max-width: 36rem;">
+      {% if heading != blank %}
+        <h2 class="rosaea-h2" style="text-align: center;">{{ heading }}</h2>
+      {% endif %}
+
+      {% if body != blank %}
+        <p class="rosaea-lede" style="text-align: center; margin-inline: auto;">{{ body }}</p>
+      {% endif %}
+
+      {%- comment -%}
+        Shopify customer form with tags for segmentation.
+        Replace with Klaviyo app block when the app is installed.
+      {%- endcomment -%}
+      {% form 'customer', id: 'LeadMagnetForm' %}
+        <input type="hidden" name="contact[tags]" value="newsletter,lead-magnet">
+
+        {%- comment -%} Honeypot field — hidden from real users {%- endcomment -%}
+        <div aria-hidden="true" style="position: absolute; left: -9999px;">
+          <label for="lead-magnet-hp">Do not fill this in</label>
+          <input type="text" id="lead-magnet-hp" name="contact[honeypot]" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; margin-top: var(--space-4);">
+          <label for="lead-magnet-email" class="visually-hidden">Email address</label>
+          <input
+            type="email"
+            id="lead-magnet-email"
+            name="contact[email]"
+            placeholder="Your email"
+            required
+            autocomplete="email"
+            style="
+              flex: 1 1 220px;
+              min-height: 44px;
+              padding: 0.75rem 1rem;
+              border: 1px solid var(--color-steel);
+              border-radius: var(--radius-pill);
+              background: var(--color-paper);
+              font-size: 1rem;
+            "
+          >
+          <button type="submit" class="rosaea-btn">
+            {{ button_label | default: 'Get the checklist' }}
+          </button>
+        </div>
+
+        {% if section.settings.form_note != blank %}
+          <p style="font-size: 0.8125rem; color: var(--color-ink-subtle); text-align: center; margin-top: var(--space-3);">
+            {{ section.settings.form_note }}
+          </p>
+        {% endif %}
+
+        {% if form.posted_successfully? %}
+          <p style="color: var(--color-success); text-align: center; margin-top: var(--space-3);" role="status">
+            Thank you — check your inbox.
+          </p>
+        {% endif %}
+
+        {% if form.errors %}
+          <p style="color: var(--color-alert); text-align: center; margin-top: var(--space-3);" role="alert">
+            {{ form.errors | default_errors }}
+          </p>
+        {% endif %}
+      {% endform %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Lead magnet",
+  "tag": "section",
+  "class": "rosaea-lead-magnet-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Plastic-Free Kitchen Checklist"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text",
+      "default": "A room-by-room guide to reducing plastic in your kitchen — delivered free to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get the checklist"
+    },
+    {
+      "type": "text",
+      "id": "form_note",
+      "label": "Form note (below button)",
+      "default": "No spam. Unsubscribe any time."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lead magnet",
+      "category": "Rosaea"
+    }
+  ]
+}
+{% endschema %}

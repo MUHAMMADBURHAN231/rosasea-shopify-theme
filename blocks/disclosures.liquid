@@ -1,4 +1,6 @@
+{%- # theme-check-disable UnknownFilter -%}
 {%- assign disclosures = closest.product.metafields.shopify.disclosure.value | applicable_disclosures -%}
+{%- # theme-check-enable UnknownFilter -%}
 {%- assign has_visible_disclosures = false -%}
 {%- assign disclosures_symbol_aspect_ratio = 1 -%}
 {%- if disclosures != blank -%}

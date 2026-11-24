@@ -1,0 +1,91 @@
+{% comment %}
+  PDP anchor nav block — inline sticky nav for product detail pages.
+  Uses .rosaea-anchor-nav tokens. JS in assets/pdp-anchor-nav.js.
+{% endcomment %}
+
+{%- liquid
+  assign has_links = false
+  if block.settings.link_1_label != blank and block.settings.link_1_href != blank
+    assign has_links = true
+  endif
+-%}
+
+{% if has_links %}
+  <nav class="rosaea-anchor-nav" aria-label="Page sections" {{ block.shopify_attributes }}>
+    <div class="rosaea-container">
+      <ul class="rosaea-anchor-nav__list" role="list">
+        {% if block.settings.link_1_label != blank and block.settings.link_1_href != blank %}
+          <li><a href="{{ block.settings.link_1_href }}" data-anchor-link>{{ block.settings.link_1_label }}</a></li>
+        {% endif %}
+        {% if block.settings.link_2_label != blank and block.settings.link_2_href != blank %}
+          <li><a href="{{ block.settings.link_2_href }}" data-anchor-link>{{ block.settings.link_2_label }}</a></li>
+        {% endif %}
+        {% if block.settings.link_3_label != blank and block.settings.link_3_href != blank %}
+          <li><a href="{{ block.settings.link_3_href }}" data-anchor-link>{{ block.settings.link_3_label }}</a></li>
+        {% endif %}
+        {% if block.settings.link_4_label != blank and block.settings.link_4_href != blank %}
+          <li><a href="{{ block.settings.link_4_href }}" data-anchor-link>{{ block.settings.link_4_label }}</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <script src="{{ 'pdp-anchor-nav.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "PDP anchor nav",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "link_1_label",
+      "label": "Link 1 label",
+      "default": "Materials"
+    },
+    {
+      "type": "text",
+      "id": "link_1_href",
+      "label": "Link 1 href",
+      "default": "#materials"
+    },
+    {
+      "type": "text",
+      "id": "link_2_label",
+      "label": "Link 2 label",
+      "default": "Comparison"
+    },
+    {
+      "type": "text",
+      "id": "link_2_href",
+      "label": "Link 2 href",
+      "default": "#comparison"
+    },
+    {
+      "type": "text",
+      "id": "link_3_label",
+      "label": "Link 3 label",
+      "default": "Care"
+    },
+    {
+      "type": "text",
+      "id": "link_3_href",
+      "label": "Link 3 href",
+      "default": "#care"
+    },
+    {
+      "type": "text",
+      "id": "link_4_label",
+      "label": "Link 4 label",
+      "default": "Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "link_4_href",
+      "label": "Link 4 href",
+      "default": "#guarantee"
+    }
+  ]
+}
+{% endschema %}

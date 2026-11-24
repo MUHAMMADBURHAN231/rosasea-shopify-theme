@@ -110,6 +110,9 @@
                 class="cart-drawer__content"
                 aria-label="{{ 'accessibility.cart' | t }}"
               >
+                <div class="cart-drawer__rosaea-shipping">
+                  {% render 'rosaea-free-shipping-bar' %}
+                </div>
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
                 </scroll-hint>

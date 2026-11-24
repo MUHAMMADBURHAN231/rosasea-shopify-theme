@@ -1,0 +1,54 @@
+{% comment %}
+  Notice / alert section — for nickel disclosure or other compliance notices.
+  Uses .rosaea-notice token class.
+{% endcomment %}
+
+{%- liquid
+  assign title = section.settings.title
+  assign body  = section.settings.body
+-%}
+
+{% if title != blank or body != blank %}
+  <section class="rosaea-section" {{ section.shopify_attributes }}>
+    <div class="rosaea-container">
+      <div class="rosaea-notice" role="note">
+        <div>
+          {% if title != blank %}
+            <p class="rosaea-notice__title">{{ title }}</p>
+          {% endif %}
+          {% if body != blank %}
+            <div class="rosaea-notice__body">{{ body }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Notice",
+  "tag": "section",
+  "class": "rosaea-notice-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Nickel disclosure"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>This product is made from stainless steel containing nickel. Brief contact during food preparation is typical. Prolonged contact with acidic foods during cooking is a different use case — this board is designed for cutting and serving, not as cookware. If you have a known nickel allergy, consult your doctor before purchase.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Notice",
+      "category": "Rosaea"
+    }
+  ]
+}
+{% endschema %}

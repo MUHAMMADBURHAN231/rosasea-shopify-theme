@@ -1,0 +1,55 @@
+# Build progress log
+
+Append newest entry at the **top**. Each REQ completion should cite AC evidence (command output, preview URL, screenshot note).
+
+---
+
+## 2026-11-24 — Initial theme draft (REQ-001 + foundation draft)
+
+**REQ:** REQ-001 (complete locally), REQ-010 / 012 / 020 / 023 / 024 (draft)
+**Status:** Local draft ready; store preview blocked on correct shop
+
+### Done
+
+- Standalone git repo in `Rosaesa/`; Horizon **4.5.0** at root; tag `horizon-v4.5.0`; `upstream` → `Shopify/horizon`
+- Part D agent files: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/` (PRD + final-pack), skills in `.cursor/skills/` + `.claude/skills/`, `.gitignore`, `.env.example`, `.shopifyignore`, `.theme-check.yml`, GitHub Actions theme-check
+- Docs: `PRD.md` (v1.1), `TASKS.md`, `CLAIMS_REGISTER.md`, `APPS.md`, `DESIGN-REFERENCE.md`, `METAOBJECTS.md`
+- Ant Design shallow-cloned to `reference/ant-design` (gitignored); patterns mapped in `rosaea-ui-elements` skill
+- Design tokens: `snippets/rosaea-tokens.liquid` injected in `layout/theme.liquid`; Horizon `color_palette` + Fraunces/Inter; **action `#BE513A`** (4.74:1 on white; PRD `#C8553D` was 4.35:1)
+- 15 Rosaea sections + 8 theme blocks + 3 JS assets (bundle picker, delivery estimator, PDP anchor nav)
+- Templates: `templates/index.json` (§B9.1 order, launch-without-lab CTAs), `templates/product.safeprep.json` (§B9.2 below-fold + Horizon sticky ATC)
+- Header announcements: free shipping + 100-day guarantee; cart drawer free-shipping bar snippet
+- `shopify theme check --fail-level error` → **0 errors** (7 Horizon-base warnings only)
+- Theme Check: disabled `UnknownFilter` noise for Horizon `applicable_disclosures` via inline disable comments
+
+### NOT TESTED / blocked
+
+- `shopify theme push --unpublished` / Lighthouse / 375–1440 keyboard pass — CLI is authenticated to a **Pharma Pak** shop (live theme "Pharma Pak v2"), not Rosaea. Did **not** push to avoid polluting that store.
+- Need: `SHOPIFY_FLAG_STORE=<rosaea-store>.myshopify.com` then `shopify theme push --unpublished` + `shopify theme share`
+- REQ-002 baseline metrics, REQ-003 admin export audit, REQ-004 OQ-1/OQ-2 product verification
+
+### Assumptions
+
+- Connected Shopify CLI session belongs to a different brand; Rosaea store URL still TBD
+- Sample comparison rows / FAQ copy are compliant draft content pending claims register owner sign-off
+- Care Kit / 2-board bundle SKUs pending OQ-4 (picker UI only)
+
+### Next
+
+1. Point CLI at Rosaea store (or create free development store)
+2. Push unpublished theme + share preview
+3. Run Lighthouse mobile Home/PDP; keyboard pass drawer/accordion/sticky ATC
+4. Answer OQ-1 / OQ-2 before enabling lab chips
+
+---
+
+## 2026-11-24 — REQ-001 agent setup (earlier)
+
+**REQ:** REQ-001 — Repo + tooling  
+**Status:** Completed locally (theme dev against Rosaea store still pending)
+
+**Done this session**
+
+- Horizon theme baseline tagged **4.5.0** in repo
+- `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.claude/skills/`, `.cursor/skills/` installed per PRD Part D
+- Agent documentation scaffold created under `docs/`

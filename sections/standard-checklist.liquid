@@ -1,0 +1,93 @@
+{% comment %}
+  The Rosaea Standard — checklist of commitments with optional PDF link.
+{% endcomment %}
+
+{%- liquid
+  assign heading = section.settings.heading
+  assign intro   = section.settings.intro
+  assign pdf_url = section.settings.pdf_url
+-%}
+
+{% if heading != blank or section.blocks.size > 0 %}
+  <section class="rosaea-section" {{ section.shopify_attributes }}>
+    <div class="rosaea-container">
+      {% if heading != blank %}
+        <h2 class="rosaea-h2">{{ heading }}</h2>
+      {% endif %}
+
+      {% if intro != blank %}
+        <p class="rosaea-lede">{{ intro }}</p>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <ul class="rosaea-checklist" role="list" style="list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3);">
+          {% for block in section.blocks %}
+            {% if block.settings.text != blank %}
+              <li {{ block.shopify_attributes }} style="display: flex; align-items: flex-start; gap: var(--space-3);">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;">
+                  <path d="M7.5 13.5L3.5 9.5L2.5 10.5L7.5 15.5L17.5 5.5L16.5 4.5L7.5 13.5Z" fill="var(--color-sage)"/>
+                </svg>
+                <span>{{ block.settings.text }}</span>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if pdf_url != blank %}
+        <div style="margin-top: var(--space-5);">
+          <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="rosaea-chip rosaea-chip--sage">
+            Download PDF
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Standard checklist",
+  "tag": "section",
+  "class": "rosaea-standard-checklist-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Rosaea Standard"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction text",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "pdf_url",
+      "label": "PDF download link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Checklist item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Item text",
+          "default": "Checklist item"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Standard checklist",
+      "category": "Rosaea"
+    }
+  ]
+}
+{% endschema %}

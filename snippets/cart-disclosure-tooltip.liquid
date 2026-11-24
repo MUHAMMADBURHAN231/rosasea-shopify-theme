@@ -25,7 +25,9 @@
 
 {%- if product != empty -%}
   {%- liquid
+    # theme-check-disable UnknownFilter
     assign disclosures = product.metafields.shopify.disclosure.value | applicable_disclosures
+    # theme-check-enable UnknownFilter
     assign filter_by_cart_surface = true
   -%}
 

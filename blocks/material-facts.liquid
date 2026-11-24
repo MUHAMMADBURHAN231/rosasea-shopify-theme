@@ -1,0 +1,162 @@
+{% comment %}
+  Material facts block — same as the section but as a theme block
+  for embedding in product details. Reads metafield or block settings.
+  Hides if no data.
+{% endcomment %}
+
+{%- liquid
+  assign mf = product.metafields.rosaea.material_facts.value
+
+  if mf
+    assign grade            = mf.grade
+    assign cr_pct           = mf.cr_pct
+    assign ni_pct           = mf.ni_pct
+    assign thickness_mm     = mf.thickness_mm
+    assign dims             = mf.dims
+    assign weight_g         = mf.weight_g
+    assign feet_material    = mf.feet_material
+    assign dishwasher_safe  = mf.dishwasher_safe
+    assign origin           = mf.origin
+  else
+    assign grade            = block.settings.grade
+    assign cr_pct           = block.settings.cr_pct
+    assign ni_pct           = block.settings.ni_pct
+    assign thickness_mm     = block.settings.thickness_mm
+    assign dims             = block.settings.dims
+    assign weight_g         = block.settings.weight_g
+    assign feet_material    = block.settings.feet_material
+    assign dishwasher_safe  = block.settings.dishwasher_safe
+    assign origin           = block.settings.origin
+  endif
+
+  assign has_data = false
+  if grade != blank
+    assign has_data = true
+  endif
+-%}
+
+{% if has_data %}
+  <div {{ block.shopify_attributes }}>
+    <dl class="rosaea-dl">
+      {% if grade != blank %}
+        <dt>Steel grade</dt>
+        <dd>{{ grade }}</dd>
+      {% endif %}
+
+      {% if cr_pct != blank %}
+        <dt>Chromium</dt>
+        <dd>{{ cr_pct }}%</dd>
+      {% endif %}
+
+      {% if ni_pct != blank %}
+        <dt>Nickel</dt>
+        <dd>{{ ni_pct }}%</dd>
+      {% endif %}
+
+      {% if thickness_mm != blank %}
+        <dt>Thickness</dt>
+        <dd>{{ thickness_mm }} mm</dd>
+      {% endif %}
+
+      {% if dims != blank %}
+        <dt>Dimensions</dt>
+        <dd>{{ dims }}</dd>
+      {% endif %}
+
+      {% if weight_g != blank %}
+        <dt>Weight</dt>
+        <dd>{{ weight_g }} g</dd>
+      {% endif %}
+
+      {% if feet_material != blank %}
+        <dt>Feet</dt>
+        <dd>{{ feet_material }}</dd>
+      {% endif %}
+
+      {% if dishwasher_safe != blank %}
+        <dt>Dishwasher</dt>
+        <dd>{{ dishwasher_safe }}</dd>
+      {% endif %}
+
+      {% if origin != blank %}
+        <dt>Origin</dt>
+        <dd>{{ origin }}</dd>
+      {% endif %}
+    </dl>
+
+    {% if ni_pct != blank %}
+      <div class="rosaea-notice" style="margin-top: var(--space-4);">
+        <div>
+          <p class="rosaea-notice__title">Nickel note</p>
+          <p class="rosaea-notice__body">
+            This product contains nickel as part of its stainless-steel alloy.
+            If you have a known nickel allergy, consult your doctor before use.
+          </p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Material facts",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "grade",
+      "label": "Steel grade",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "cr_pct",
+      "label": "Chromium %",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "ni_pct",
+      "label": "Nickel %",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "thickness_mm",
+      "label": "Thickness (mm)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "dims",
+      "label": "Dimensions",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "weight_g",
+      "label": "Weight (g)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "feet_material",
+      "label": "Feet material",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "dishwasher_safe",
+      "label": "Dishwasher compatible",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "origin",
+      "label": "Origin / made in",
+      "default": ""
+    }
+  ]
+}
+{% endschema %}

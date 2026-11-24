@@ -1,0 +1,143 @@
+{% comment %}
+  Proof strip — row of trust chips (lab report, shipping, guarantee, rating).
+  Only renders chips that are both enabled AND have non-blank labels.
+{% endcomment %}
+
+{%- liquid
+  assign has_lab      = false
+  assign has_shipping = false
+  assign has_guarantee = false
+  assign has_rating   = false
+
+  if section.settings.show_lab and section.settings.lab_label != blank
+    assign has_lab = true
+  endif
+  if section.settings.show_shipping and section.settings.shipping_label != blank
+    assign has_shipping = true
+  endif
+  if section.settings.show_guarantee and section.settings.guarantee_label != blank
+    assign has_guarantee = true
+  endif
+  if section.settings.show_rating and section.settings.rating_text != blank
+    assign has_rating = true
+  endif
+
+  unless has_lab or has_shipping or has_guarantee or has_rating
+    assign hide_section = true
+  endunless
+-%}
+
+{% unless hide_section %}
+  <section class="rosaea-section" {{ section.shopify_attributes }}>
+    <div class="rosaea-container">
+      <div class="rosaea-proof-strip">
+        {%- if has_lab -%}
+          {%- if section.settings.lab_link != blank -%}
+            <a href="{{ section.settings.lab_link }}" class="rosaea-chip rosaea-chip--sage">
+              {{ section.settings.lab_label }}
+            </a>
+          {%- else -%}
+            <span class="rosaea-chip rosaea-chip--sage">{{ section.settings.lab_label }}</span>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if has_shipping -%}
+          <span class="rosaea-chip">{{ section.settings.shipping_label }}</span>
+        {%- endif -%}
+
+        {%- if has_guarantee -%}
+          <span class="rosaea-chip">{{ section.settings.guarantee_label }}</span>
+        {%- endif -%}
+
+        {%- if has_rating -%}
+          <span class="rosaea-chip">{{ section.settings.rating_text }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Proof strip",
+  "tag": "section",
+  "class": "rosaea-proof-strip-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Lab report chip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_lab",
+      "label": "Show lab report chip",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "lab_label",
+      "label": "Lab chip label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "lab_link",
+      "label": "Lab chip link"
+    },
+    {
+      "type": "header",
+      "content": "Shipping chip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping",
+      "label": "Show shipping chip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_label",
+      "label": "Shipping label",
+      "default": "Free tracked shipping"
+    },
+    {
+      "type": "header",
+      "content": "Guarantee chip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_guarantee",
+      "label": "Show guarantee chip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "guarantee_label",
+      "label": "Guarantee label",
+      "default": "100-day money-back guarantee"
+    },
+    {
+      "type": "header",
+      "content": "Rating chip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating chip",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text",
+      "default": ""
+    }
+  ],
+  "presets": [
+    {
+      "name": "Proof strip",
+      "category": "Rosaea"
+    }
+  ]
+}
+{% endschema %}

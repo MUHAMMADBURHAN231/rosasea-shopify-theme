@@ -1,0 +1,43 @@
+{% comment %}
+  Notice block — inline alert for nickel disclosure or other notices.
+  Uses .rosaea-notice token class.
+{% endcomment %}
+
+{%- liquid
+  assign title = block.settings.title
+  assign body  = block.settings.body
+-%}
+
+{% if title != blank or body != blank %}
+  <div class="rosaea-notice" role="note" {{ block.shopify_attributes }}>
+    <div>
+      {% if title != blank %}
+        <p class="rosaea-notice__title">{{ title }}</p>
+      {% endif %}
+      {% if body != blank %}
+        <div class="rosaea-notice__body">{{ body }}</div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Notice",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Nickel disclosure"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>This product is made from stainless steel containing nickel. Brief contact during food preparation is typical. If you have a known nickel allergy, consult your doctor before purchase.</p>"
+    }
+  ]
+}
+{% endschema %}

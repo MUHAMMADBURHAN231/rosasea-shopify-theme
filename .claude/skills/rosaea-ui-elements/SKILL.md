@@ -9,7 +9,7 @@ Ant Design is **visual reference only**. Do not import `antd` or React. Borrow t
 ## Token mapping
 | Ant Design seed | Rosaea CSS variable | Value |
 |---|---|---|
-| colorPrimary | --color-action | #C8553D (verify ≥4.5:1 on white; darken if needed) |
+| colorPrimary | --color-action | #BE513A (meets WCAG AA ≥4.5:1 on white; replaces #C8553D) |
 | colorSuccess | --color-success | #2E7D4F |
 | colorError | --color-alert | #B3261E |
 | colorText | --color-ink | #1F2A2E |

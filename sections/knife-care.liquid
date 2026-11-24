@@ -1,0 +1,95 @@
+{% comment %}
+  Knife & care — accordion with plain-language hardness explanation
+  and care tips. Never claims "knife-safe".
+  Explains that kitchen knives are much harder than annealed 304 sheet;
+  steel boards still roll/chip edges faster than wood because the surface
+  does not give.
+{% endcomment %}
+
+{%- liquid
+  assign heading = section.settings.heading
+  assign has_content = false
+  if heading != blank or section.blocks.size > 0 or section.settings.hardness_text != blank
+    assign has_content = true
+  endif
+-%}
+
+{% if has_content %}
+  <section class="rosaea-section" id="knife-care" {{ section.shopify_attributes }}>
+    <div class="rosaea-container">
+      {% if heading != blank %}
+        <h2 class="rosaea-h2">{{ heading }}</h2>
+      {% endif %}
+
+      <div class="rosaea-accordion">
+        {% if section.settings.hardness_text != blank %}
+          <details>
+            <summary>How does steel affect my knives?</summary>
+            <div class="rosaea-accordion__body">
+              {{ section.settings.hardness_text }}
+            </div>
+          </details>
+        {% endif %}
+
+        {% for block in section.blocks %}
+          {% if block.settings.question != blank and block.settings.answer != blank %}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question }}</summary>
+              <div class="rosaea-accordion__body">
+                {{ block.settings.answer }}
+              </div>
+            </details>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Knife & care",
+  "tag": "section",
+  "class": "rosaea-knife-care-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Knife care & hardness"
+    },
+    {
+      "type": "richtext",
+      "id": "hardness_text",
+      "label": "Hardness explanation",
+      "default": "<p>Kitchen knives (typically 54–62 HRC) are much harder than annealed 304 stainless sheet (~70 HRB). A steel cutting board does not yield the way wood or plastic does, so blades will dull and may chip faster on steel than on a wood board. We recommend honing your knife regularly and using a sharpening service as needed.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tip",
+      "name": "Care tip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I clean my board?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Wash with warm water and mild soap. Place in the dishwasher on a normal cycle. Dry or allow to air-dry.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Knife & care",
+      "category": "Rosaea"
+    }
+  ]
+}
+{% endschema %}

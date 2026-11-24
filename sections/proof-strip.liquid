@@ -1,22 +1,21 @@
 {% comment %}
-  Proof strip — row of trust chips (lab report, shipping, guarantee, rating).
-  Only renders chips that are both enabled AND have non-blank labels.
+  Caraway-style trust bar — full-bleed brand red with icon + label chips.
 {% endcomment %}
 
 {%- liquid
-  assign has_lab      = false
   assign has_shipping = false
   assign has_guarantee = false
-  assign has_rating   = false
+  assign has_lab = false
+  assign has_rating = false
 
-  if section.settings.show_lab and section.settings.lab_label != blank
-    assign has_lab = true
-  endif
   if section.settings.show_shipping and section.settings.shipping_label != blank
     assign has_shipping = true
   endif
   if section.settings.show_guarantee and section.settings.guarantee_label != blank
     assign has_guarantee = true
+  endif
+  if section.settings.show_lab and section.settings.lab_label != blank
+    assign has_lab = true
   endif
   if section.settings.show_rating and section.settings.rating_text != blank
     assign has_rating = true
@@ -28,32 +27,56 @@
 -%}
 
 {% unless hide_section %}
-  <section class="rosaea-section" {{ section.shopify_attributes }}>
-    <div class="rosaea-container">
-      <div class="rosaea-proof-strip">
-        {%- if has_lab -%}
+  <section class="rosaea-trust-bar" {{ section.shopify_attributes }}>
+    <ul class="rosaea-trust-bar__list" role="list">
+      {%- if has_shipping -%}
+        <li class="rosaea-trust-bar__item">
+          <svg class="rosaea-trust-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path>
+            <circle cx="7.5" cy="17.5" r="1.5"></circle>
+            <circle cx="17.5" cy="17.5" r="1.5"></circle>
+          </svg>
+          <span>{{ section.settings.shipping_label }}</span>
+        </li>
+      {%- endif -%}
+
+      {%- if has_guarantee -%}
+        <li class="rosaea-trust-bar__item">
+          <svg class="rosaea-trust-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          <span>{{ section.settings.guarantee_label }}</span>
+        </li>
+      {%- endif -%}
+
+      {%- if has_lab -%}
+        <li class="rosaea-trust-bar__item">
           {%- if section.settings.lab_link != blank -%}
-            <a href="{{ section.settings.lab_link }}" class="rosaea-chip rosaea-chip--sage">
-              {{ section.settings.lab_label }}
+            <a href="{{ section.settings.lab_link }}" class="rosaea-trust-bar__item" style="color: inherit; text-decoration: none;">
+              <svg class="rosaea-trust-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6M10 3v6l-5 9h14l-5-9V3"></path>
+              </svg>
+              <span>{{ section.settings.lab_label }}</span>
             </a>
           {%- else -%}
-            <span class="rosaea-chip rosaea-chip--sage">{{ section.settings.lab_label }}</span>
+            <svg class="rosaea-trust-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6M10 3v6l-5 9h14l-5-9V3"></path>
+            </svg>
+            <span>{{ section.settings.lab_label }}</span>
           {%- endif -%}
-        {%- endif -%}
+        </li>
+      {%- endif -%}
 
-        {%- if has_shipping -%}
-          <span class="rosaea-chip">{{ section.settings.shipping_label }}</span>
-        {%- endif -%}
-
-        {%- if has_guarantee -%}
-          <span class="rosaea-chip">{{ section.settings.guarantee_label }}</span>
-        {%- endif -%}
-
-        {%- if has_rating -%}
-          <span class="rosaea-chip">{{ section.settings.rating_text }}</span>
-        {%- endif -%}
-      </div>
-    </div>
+      {%- if has_rating -%}
+        <li class="rosaea-trust-bar__item">
+          <svg class="rosaea-trust-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z"></path>
+          </svg>
+          <span>{{ section.settings.rating_text }}</span>
+        </li>
+      {%- endif -%}
+    </ul>
   </section>
 {% endunless %}
 
@@ -117,18 +140,19 @@
     },
     {
       "type": "header",
-      "content": "Rating chip"
+      "content": "Third trust item"
     },
     {
       "type": "checkbox",
       "id": "show_rating",
-      "label": "Show rating chip",
-      "default": false
+      "label": "Show third trust item",
+      "default": true
     },
     {
       "type": "text",
       "id": "rating_text",
-      "label": "Rating text"
+      "label": "Third trust label",
+      "default": "Documented material facts"
     }
   ],
   "presets": [

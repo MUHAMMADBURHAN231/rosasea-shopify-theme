@@ -66,7 +66,7 @@
           "type": "button",
           "name": "Shop CTA",
           "settings": {
-            "label": "Shop SafePrep",
+            "label": "Shop SafePrep →",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button",
@@ -81,7 +81,7 @@
           "type": "button",
           "name": "Material facts CTA",
           "settings": {
-            "label": "See material facts",
+            "label": "See material facts →",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-secondary",
@@ -131,8 +131,8 @@
         "shipping_label": "Free tracked shipping",
         "show_guarantee": true,
         "guarantee_label": "100-day money-back guarantee",
-        "show_rating": false,
-        "rating_text": ""
+        "show_rating": true,
+        "rating_text": "Documented material facts"
       }
     },
     "stat_cite": {

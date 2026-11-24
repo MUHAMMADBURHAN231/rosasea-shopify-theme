@@ -76,11 +76,17 @@
     "badge_sold_out_background_color": "{{ settings.color_palette.color2 }}",
     "palette_input_border": "{{ settings.color_palette.color3 }}",
     "palette_variant_border": "{{ settings.color_palette.color3 }}",
+    "palette_primary_button_background": "#B30D26",
+    "palette_primary_button_text": "#FCFCFA",
+    "palette_primary_button_border": "#B30D26",
+    "palette_secondary_button_background": "#E5DAC2",
+    "palette_secondary_button_text": "#1F3438",
+    "palette_secondary_button_border": "#E5DAC2",
     "color_palette": {
-      "background": "#FAF8F4",
-      "foreground": "#1F2A2E",
-      "color1": "#4F6B58",
-      "color2": "#E9E4DB",
+      "background": "#FCFCFA",
+      "foreground": "#1F3438",
+      "color1": "#B30D26",
+      "color2": "#E5DAC2",
       "color3": "#8C979C"
     }
   },
@@ -152,11 +158,17 @@
       "badge_sold_out_background_color": "{{ settings.color_palette.color2 }}",
       "palette_input_border": "{{ settings.color_palette.color3 }}",
       "palette_variant_border": "{{ settings.color_palette.color3 }}",
+      "palette_primary_button_background": "#B30D26",
+      "palette_primary_button_text": "#FCFCFA",
+      "palette_primary_button_border": "#B30D26",
+      "palette_secondary_button_background": "#E5DAC2",
+      "palette_secondary_button_text": "#1F3438",
+      "palette_secondary_button_border": "#E5DAC2",
       "color_palette": {
-        "background": "#FAF8F4",
-        "foreground": "#1F2A2E",
-        "color1": "#4F6B58",
-        "color2": "#E9E4DB",
+        "background": "#FCFCFA",
+        "foreground": "#1F3438",
+        "color1": "#B30D26",
+        "color2": "#E5DAC2",
         "color3": "#8C979C"
       }
     }

@@ -161,7 +161,7 @@
               "settings": {
                 "thickness": 1,
                 "corner_radius": "square",
-                "divider_color": "{{ settings.color_palette.color3 }}",
+                "divider_color": "#8C979C",
                 "width_percent": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0
@@ -449,7 +449,7 @@
       }
     },
     "pdp_use_care": {
-      "type": "steps",
+      "type": "rosaea-steps",
       "name": "Use & care",
       "blocks": {
         "s1": {
@@ -506,7 +506,7 @@
       }
     },
     "pdp_guarantee": {
-      "type": "steps",
+      "type": "rosaea-steps",
       "name": "Guarantee",
       "blocks": {
         "g1": {

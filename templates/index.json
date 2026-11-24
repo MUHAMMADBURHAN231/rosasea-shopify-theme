@@ -14,7 +14,7 @@
           "type": "text",
           "name": "Heading",
           "settings": {
-            "text": "<h1>Prep without the plastic.</h1>",
+            "text": "<h1>Quit plastic boards.</h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -25,7 +25,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.foreground }}",
+            "text_color": "#1F2A2E",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -40,7 +40,7 @@
           "type": "text",
           "name": "Subheading",
           "settings": {
-            "text": "<p>Solid 304 stainless steel. Documented material facts. 100-day guarantee.</p>",
+            "text": "<p>The prep surface with no plastic to shed — documented, not just claimed. 100-day guarantee.</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -51,7 +51,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.foreground }}",
+            "text_color": "#1F2A2E",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -197,6 +197,42 @@
         "intro": "*Only if construction is verified (OQ-1). Rows without sources are editorial placeholders pending CLAIMS_REGISTER evidence."
       }
     },
+    "transparency_standard": {
+      "type": "transparency-standard",
+      "name": "Transparency standard",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "eyebrow": "Surface",
+            "title": "No plastic in the cutting surface",
+            "body": "<p>Claimed only when batch construction is verified. Until then, we do not pretend the proof exists.</p>"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "eyebrow": "Evidence",
+            "title": "Reports when we have them",
+            "body": "<p>Lab reports publish with lab name, number, and date — or the section stays hidden.</p>"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "eyebrow": "Honesty",
+            "title": "Trade-offs included",
+            "body": "<p>Steel wears knife edges faster than wood. 304 contains nickel. We say so up front.</p>"
+          }
+        }
+      },
+      "block_order": ["fact_1", "fact_2", "fact_3"],
+      "settings": {
+        "heading": "Transparency is our standard",
+        "intro": "Caraway-style clarity, Rosaea rules: every claim maps to evidence. Missing evidence means the claim stays off the page.",
+        "cta_label": "Read the checklist"
+      }
+    },
     "standard_checklist": {
       "type": "standard-checklist",
       "name": "The Rosaea Standard",
@@ -304,6 +340,7 @@
     "stat_cite",
     "featured_product",
     "comparison_teaser",
+    "transparency_standard",
     "standard_checklist",
     "trade_offs",
     "lead_magnet",

@@ -1,9 +1,9 @@
-docs/
-final-pack/
-reference/
-.cursor/
-.claude/
-.github/
+docs/*
+final-pack/*
+reference/*
+.cursor/*
+.claude/*
+.github/*
 AGENTS.md
 CLAUDE.md
 .env

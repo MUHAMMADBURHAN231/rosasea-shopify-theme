@@ -13,7 +13,7 @@
 -%}
 
 {% if value != blank or desc != blank %}
-  <section class="rosaea-section rosaea-section--stone" {{ section.shopify_attributes }}>
+  <section class="rosaea-section rosaea-section--campaign" {{ section.shopify_attributes }}>
     <div class="rosaea-container">
       {% if section.settings.heading != blank %}
         <h2 class="rosaea-h2">{{ section.settings.heading }}</h2>
@@ -57,8 +57,7 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
-      "default": ""
+      "label": "Heading"
     },
     {
       "type": "text",
@@ -81,14 +80,12 @@
     {
       "type": "url",
       "id": "cite_url",
-      "label": "Citation URL (DOI)",
-      "default": "https://doi.org/10.1021/acs.est.3c01945"
+      "label": "Citation URL (DOI)"
     },
     {
       "type": "text",
       "id": "cta_label",
-      "label": "CTA button label",
-      "default": ""
+      "label": "CTA button label"
     },
     {
       "type": "url",

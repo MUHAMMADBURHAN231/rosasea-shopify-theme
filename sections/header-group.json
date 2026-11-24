@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Free tracked shipping to AU & US",
+            "text": "Free tracked shipping · AU & US",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",

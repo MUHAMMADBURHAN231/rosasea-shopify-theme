@@ -4,6 +4,35 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-11-24 — Schema fix + Caraway-inspired homepage
+
+**Status:** Upload errors fixed; development theme push succeeded
+
+### Fixed (Shopify schema upload)
+- Removed blank `"default": ""` from Rosaea section/block schemas (Shopify rejects empty defaults)
+- Removed invalid `url` setting defaults
+- Capped `button_border_radius_*` at **100** (999 rejected)
+- Replaced `{{ settings.color_palette.* }}` template interpolations with hex (push rejected “not a resource setting”)
+- Renamed `sections/steps.liquid` → `sections/rosaea-steps.liquid` so PDP template resolves
+- Full push to development theme **#167510835440** — success, 0 upload errors
+
+### Caraway-inspired redesign
+- Homepage hero: “Quit plastic boards.” + proof-first subcopy
+- Trust strip (shipping / guarantee) under hero
+- Stat + citation campaign band (Yadav 2023, qualified)
+- Comparison table with Rosaea column highlight
+- New **Transparency is our standard** dark band (Caraway pattern, ACCC-safe wording)
+- Checklist, trade-offs, lead magnet, FAQ retained
+
+### Preview
+- Local: http://127.0.0.1:9292
+- Remote: https://d0np9p-i0.myshopify.com?preview_theme_id=167510835440
+
+### Note
+- Shop is still branded **Pharma Pak** in admin (store name). Theme content is Rosaea. Rename store / menus separately.
+
+---
+
 ## 2026-11-24 — Initial theme draft (REQ-001 + foundation draft)
 
 **REQ:** REQ-001 (complete locally), REQ-010 / 012 / 020 / 023 / 024 (draft)

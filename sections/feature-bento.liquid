@@ -3,12 +3,12 @@
   <div class="section band--butter feature-bento">
     <div class="container-wide stack-xl">
       {%- if section.settings.heading != blank or section.settings.intro != blank -%}
-        <div class="section-header-center stack-sm">
+        <div class="feature-bento__header stack-sm">
           {%- if section.settings.heading != blank -%}
             <h2 class="type-headline-lg">{{ section.settings.heading | escape }}</h2>
           {%- endif -%}
           {%- if section.settings.intro != blank -%}
-            <p class="type-body-md">{{ section.settings.intro | escape }}</p>
+            <p class="type-body-md feature-bento__intro">{{ section.settings.intro | escape }}</p>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -29,16 +29,22 @@
               assign ratio = 'media--4x5'
             endif
           -%}
-          <li class="bento__tile {% if forloop.first %}bento__tile--main{% endif %} band--mint" {{ block.shopify_attributes }}>
-            <div class="media media--rounded {{ ratio }}">
+          <li class="bento__tile {% if forloop.first %}bento__tile--main{% endif %}" {{ block.shopify_attributes }}>
+            <div class="bento__media media {{ ratio }}">
               {%- if forloop.first -%}
                 {%- render 'slot-image', image: img, asset: asset, alt: block.settings.image_alt, sizes: '(min-width: 750px) 50vw, 100vw' -%}
               {%- else -%}
                 {%- render 'slot-image', image: img, asset: asset, alt: block.settings.image_alt, sizes: '(min-width: 750px) 25vw, 100vw' -%}
               {%- endif -%}
+              {%- if block.settings.label_left != blank or block.settings.label_right != blank -%}
+                <div class="bento__labels" aria-hidden="true">
+                  {%- if block.settings.label_left != blank -%}<span class="bento__label">{{ block.settings.label_left | escape }}</span>{%- endif -%}
+                  {%- if block.settings.label_right != blank -%}<span class="bento__label">{{ block.settings.label_right | escape }}</span>{%- endif -%}
+                </div>
+              {%- endif -%}
             </div>
             {%- if block.settings.caption != blank -%}
-              <p class="bento__caption type-body-sm">{{ block.settings.caption | escape }}</p>
+              <p class="bento__caption type-body-md">{{ block.settings.caption | escape }}</p>
             {%- endif -%}
           </li>
         {%- endfor -%}
@@ -67,7 +73,9 @@
         { "type": "product", "id": "product", "label": "Or use a product image" },
         { "type": "number", "id": "media_position", "label": "Product image position", "default": 1 },
         { "type": "text", "id": "asset", "label": "Or theme asset filename" },
-        { "type": "text", "id": "image_alt", "label": "Image alt text" }
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "text", "id": "label_left", "label": "Image label, left (optional)", "info": "For a side-by-side comparison photo, e.g. the two surfaces being compared." },
+        { "type": "text", "id": "label_right", "label": "Image label, right (optional)" }
       ]
     }
   ],

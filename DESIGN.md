@@ -15,7 +15,7 @@ colors:
   surface-mint: "#E7EBE7"     # soft sage tile background inside bento grids
   sand: "#E5DAC2"             # secondary pill button background
   brand: "#4F6B58"            # Rosaea sage: split-panel backgrounds, eyebrow tags
-  brand-deep: "#2F4A3E"       # announcement bar, trust bar, dark split panels
+  brand-deep: "#2F4A3E"       # announcement bar and dark split panels
   on-brand: "#FCFCFA"
   action: "#EDB23A"           # Add to Cart ONLY (high-visibility amber)
   on-action: "#1F3438"
@@ -171,6 +171,23 @@ components:
     textColor: "{colors.primary}"
     typography: "{typography.label-md}"
     padding: 16px 0
+  offer-card:                 # PDP offer / code card (replaces the old promo card)
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    eyebrowColor: "{colors.sand}"
+    rounded: "{rounded.sm}"
+    padding: 16px 24px
+  offer-code:                 # code box + Copy button inside the offer card
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    buttonBackground: "{colors.sand}"
+    rounded: "{rounded.xs}"
+    height: 48px
+  overlay-panel:              # translucent panel over a full-bleed photo
+    backgroundColor: "rgb(252 252 250 / 0.86)"   # surface at 86%
+    backdropBlur: 16px
+    rounded: "{rounded.sm}"
+    padding: 32px
 ---
 
 # Rosaea Editorial Kitchen — DESIGN.md
@@ -325,29 +342,42 @@ If content for a section is missing, the section does not render.
 - **PDP buy box:** breadcrumb (`label-sm`) above the gallery. Gallery is 1 large image + arrows,
   with a thumbnail strip underneath (active thumb underlined). Buy box order: `sand` tag chip →
   `headline-sm` title + subtitle with the price block aligned right on the same row (desktop) →
-  rating (real reviews only) → hairline → "Select {option}: {value}" variant tiles (2 equal columns,
+  rating (real reviews only) → up to 4 benefit points (sage filled check-circle + `body-md`) and an
+  underlined "Material facts →" link → hairline → "Select {option}: {value}" variant tiles (2 equal columns,
   `rounded.sm`, active has a 2px ink border) → colour/finish
-  swatch → ATC → promo card (`brand-deep`, `rounded.sm`, icon + 2 lines) → "Don't forget these"
+  swatch → ATC → offer card (`offer-card`: ink panel, `sand` uppercase eyebrow, `body-md` 500 title;
+  with a code it adds an `offer-code` box + "Copy" button on the right, stacked below on mobile;
+  only a live code that applies to the product) → "Don't forget these"
   add-on rows (checkbox, thumb, name + "Details ↗" pill, one-line desc, compare/sale price) →
   "Third-party tested • See lab results" line with icon → accordions (Overview open by default,
   with a 2×2 icon-feature grid of line icons + underlined links, then description) → legal
   microcopy in `label-sm`.
-- **Anchor nav (PDP):** between the promo card and the accordions, a `label-sm` "Jump to" line
+- **Anchor nav (PDP):** between the offer card and the accordions, a `label-sm` "Jump to" line
   and a row of hairline pill links (32px tall, `label-sm`), one per accordion with an anchor.
   Following a link opens that accordion.
 - **Sticky ATC bar:** under the header, `surface` background with a bottom hairline. Shows the
   title + stars on the left, the selected swatch + name in the middle, and price + ATC pill on the right.
-- **"Why we made this" card:** contained `rounded.sm` split card inside `container-narrow`, with a
-  `brand` panel on the left (outlined `tag-eyebrow`, `display-lg` title, `body-sm` copy,
-  `button-secondary`) and a photo on the right.
-- **Feature bento:** `surface-butter` band with `headline-lg` title and intro line. Tiles on
-  `surface-mint` have a photo inside and a caption bottom-left in `body-sm`.
+- **"Why we made this" card:** contained `rounded.sm` split card inside `container-wide` (as on
+  Caraway), with a `brand` panel on the left (outlined `tag-eyebrow`, `display-lg` title, `body-md`
+  copy, `button-secondary` ending in "→") and a cover photo on the right.
+- **Feature bento:** `surface-butter` band with a left-aligned `headline-lg` title and intro line.
+  Tiles are `surface` cards (`rounded.sm`): the photo runs edge to edge at the top and the caption
+  sits bottom-left in `body-md`. The main tile spans two rows. A comparison photo can carry two
+  `surface` label chips (left / right) across its top.
+- **Checklist + image:** `headline-lg` title, uppercase `eyebrow` sub-heading, `body-md` copy, then
+  a 2-column check list (sage line check + `body-md`) and an optional underlined link; photo
+  (4:3, `rounded.sm`) on the other side. Stacks on mobile.
+- **Feature overlay:** full-bleed photo with an `overlay-panel` (surface at 86% + blur) on the
+  right or left: sage `eyebrow`, `headline-lg` title, intro line, then a bordered list of up to 3
+  standout features (a serif stat like "304" or a 32px line icon on the left, uppercase
+  `label-md` text on the right, hairlines between) and an optional button. On mobile the photo
+  sits on top (4:3) and the panel overlaps its bottom edge.
 - **What's included tabs:** a row of small product thumbnails with labels acting as tabs (active
   tab underlined across). Below: accordion list on the left, image on the right, specs line and
   a "Weight & dimensions →" link. Tabs use a 72px square thumbnail above the label. Only real items get a tab
   (Care kit waits on OQ-4, Packaging on OQ-1).
 - **Image + accordion:** image left, `headline-md` title + accordion right (first item open).
-- **FAQ band:** `surface-butter` at 50% tint (`#FBF3E0`). Title on the left (`headline-md`, 2
+- **FAQ band:** `surface-butter` at 50% tint (`#FAF8F3`). Title on the left (`headline-md`, 2
   lines), accordion on the right with `title-md` questions and hairline rules.
 - **Circular category carousel:** centred `headline-md` title with arrows on the right. Circles
   (`rounded.full`) show the product on `skeleton`, with a "Shop X →" caption.
@@ -389,14 +419,16 @@ left out of Rosaea.
 5. "Why we made this" card: plastic boards shed particles, here's the alternative
 6. Feature bento: hero tile shows **steel vs knife-scored plastic** side by side; small tiles
    cover the non-porous surface and the feet/grip detail
-7. What's included tabs (Board / Care kit / Packaging)
-8. Image + accordion: "Honest trade-offs" (knife wear, nickel note, weight, noise)
-9. Comparison table: plastic / wood / titanium / Rosaea in a simple 5-column table on `surface`,
+7. Feature overlay: "Documented, not just claimed." with 3 standout features
+8. What's included tabs (Board / Care kit / Packaging)
+9. Checklist + image: material facts in plain language
+10. Image + accordion: "Honest trade-offs" (knife wear, nickel note, weight, noise)
+11. Comparison table: plastic / wood / titanium / Rosaea in a simple 5-column table on `surface`,
    with a hairline on each row and a check/cross/text value in each cell
-10. FAQ band
-11. Reviews (hidden if <3)
-12. Pairs well with rail (hidden if <2 other products)
-13. Footer
+12. FAQ band
+13. Reviews (hidden if <3)
+14. Pairs well with rail (hidden if <2 other products)
+15. Footer
 - (skip) "Kitchenware with high standards" circular category carousel until there are ≥5 categories.
 
 ### Collection, Lab Reports, About, FAQ, Shipping pages

@@ -177,4 +177,34 @@
     }
   }
   customElements.define('content-tabs', ContentTabs);
+
+  /* ---------- copy-code: copies a discount code and confirms in place ---------- */
+  class CopyCode extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('[data-copy]')?.addEventListener('click', () => this.copy());
+    }
+    async copy() {
+      const code = this.dataset.code;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents(this.querySelector('.offer-card__code-value'));
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        document.execCommand('copy');
+      }
+      const label = this.querySelector('[data-copy-label]');
+      const status = this.querySelector('[data-copy-status]');
+      const strings = window.RosaeaStrings || {};
+      if (label) label.textContent = strings.copied || 'Copied';
+      if (status) status.textContent = (strings.codeCopied || 'Code __CODE__ copied').replace('__CODE__', code);
+      this.classList.add('is-copied');
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => {
+        if (label) label.textContent = strings.copy || 'Copy';
+        this.classList.remove('is-copied');
+      }, 2000);
+    }
+  }
+  customElements.define('copy-code', CopyCode);
 })();

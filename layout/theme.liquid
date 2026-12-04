@@ -45,7 +45,10 @@
         added: {{ 'cart.added' | t | json }},
         cartUpdated: {{ 'cart.updated' | t | json }},
         cartLabel: {{ 'sections.header.cart_label' | t: count: '__COUNT__' | json }},
-        error: {{ 'cart.error' | t | json }}
+        error: {{ 'cart.error' | t | json }},
+        copy: {{ 'products.copy_code' | t | json }},
+        copied: {{ 'products.copied' | t | json }},
+        codeCopied: {{ 'products.code_copied' | t: code: '__CODE__' | json }}
       };
     </script>
     <script src="{{ 'global.js' | asset_url }}" defer></script>

@@ -1,0 +1,128 @@
+{%- comment -%}
+  Feature overlay: full-bleed photo with a translucent panel on top. The panel holds an eyebrow,
+  a headline and a bordered list of up to 3 standout features (a short stat or an icon on the
+  left, text on the right). Hidden without a heading, an image and at least one feature.
+{%- endcomment -%}
+{%- liquid
+  assign img = section.settings.image
+  if img == blank and section.settings.product != blank
+    assign pos = section.settings.media_position | minus: 1
+    assign img = section.settings.product.media[pos]
+  endif
+  assign asset = section.settings.asset
+  assign has_image = false
+  if img != blank or asset != blank
+    assign has_image = true
+  endif
+  assign features = section.blocks | where: 'type', 'feature'
+  assign has_features = false
+  for block in features
+    if block.settings.text != blank
+      assign has_features = true
+    endif
+  endfor
+-%}
+{%- if section.settings.heading != blank and has_image and has_features -%}
+  <div class="feature-overlay feature-overlay--{{ section.settings.panel_position }}">
+    <div class="feature-overlay__media">
+      {%- render 'slot-image', image: img, asset: asset, alt: section.settings.image_alt, sizes: '100vw' -%}
+    </div>
+    <div class="feature-overlay__inner container-wide">
+      <div class="feature-overlay__panel stack-lg">
+        <div class="stack-sm">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="type-eyebrow feature-overlay__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="type-headline-lg">{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="type-body-md">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+        <ul role="list" class="feature-overlay__list">
+          {%- for block in features -%}
+            {%- if block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+            <li class="feature-overlay__item" {{ block.shopify_attributes }}>
+              <span class="feature-overlay__mark" aria-hidden="true">
+                {%- if block.settings.stat != blank -%}
+                  <span class="feature-overlay__stat">{{ block.settings.stat | escape }}</span>
+                {%- elsif block.settings.icon_image != blank -%}
+                  {{ block.settings.icon_image | image_url: width: 80 | image_tag: width: 40, height: 40, alt: '', loading: 'lazy', class: 'feature-overlay__icon' }}
+                {%- else -%}
+                  {%- render 'icon', name: block.settings.icon, class: 'feature-overlay__icon' -%}
+                {%- endif -%}
+              </span>
+              <span class="feature-overlay__text">
+                {%- if block.settings.stat != blank -%}<span class="visually-hidden">{{ block.settings.stat | escape }} </span>{%- endif -%}
+                {{- block.settings.text | escape -}}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <p><a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Feature overlay",
+  "tag": "section",
+  "class": "section-feature-overlay",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "text", "label": "Intro line" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Landscape, at least 2000px wide. Keep the subject away from the panel side." },
+    { "type": "product", "id": "product", "label": "Or use a product image" },
+    { "type": "number", "id": "media_position", "label": "Product image position", "default": 1 },
+    { "type": "text", "id": "asset", "label": "Or theme asset filename" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    {
+      "type": "select",
+      "id": "panel_position",
+      "label": "Panel position (desktop)",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "stat", "label": "Short stat (optional)", "info": "e.g. 304. Replaces the icon." },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "layers", "label": "Layers" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "knife", "label": "Knife" },
+            { "value": "info", "label": "Information" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Returns" },
+            { "value": "calendar", "label": "Calendar" },
+            { "value": "gift", "label": "Gift" }
+          ],
+          "default": "layers"
+        },
+        { "type": "image_picker", "id": "icon_image", "label": "Custom icon (optional)" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Feature overlay" }]
+}
+{% endschema %}

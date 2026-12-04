@@ -45,7 +45,10 @@
     "next_image": "Next image",
     "show_image": "Show image {{ number }}",
     "sticky_label": "Quick add to cart",
-    "jump_to": "Jump to"
+    "jump_to": "Jump to",
+    "copy_code": "Copy",
+    "copied": "Copied",
+    "code_copied": "Code {{ code }} copied"
   },
   "collections": {
     "all_title": "Collections",

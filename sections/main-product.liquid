@@ -1,3 +1,4 @@
+{%- comment -%} Product page: gallery, buy box, accordions and sticky ATC. {%- endcomment -%}
 {%- assign current = product.selected_or_first_available_variant -%}
 <div class="pdp" id="MainProduct-{{ section.id }}" data-product-root data-main-product>
   <div class="container-wide">
@@ -30,21 +31,33 @@
           <div class="pdp__price">{%- render 'price', variant: current -%}</div>
         </div>
 
+        {%- capture benefits -%}
+          {%- for i in (1..4) -%}
+            {%- assign key = 'benefit_' | append: i -%}
+            {%- if section.settings[key] != blank -%}
+              <li class="benefit-list__item">{% render 'icon', name: 'check-circle', class: 'benefit-list__icon' %}<span>{{ section.settings[key] | escape }}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if benefits != blank -%}
+          <div class="stack-sm">
+            <ul role="list" class="benefit-list type-body-md">{{ benefits }}</ul>
+            {%- if section.settings.benefits_link_label != blank and section.settings.benefits_link != blank -%}
+              <p><a class="link link--arrow type-body-md" href="{{ section.settings.benefits_link }}">{{ section.settings.benefits_link_label | escape }} <span aria-hidden="true">→</span></a></p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
         <hr class="hairline">
 
         {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true -%}
 
-        {%- if section.settings.promo_title != blank -%}
-          <div class="promo-card band--brand-deep on-dark">
-            {% render 'icon', name: 'shield', class: 'promo-card__icon' %}
-            <div>
-              <p class="type-label-md">{{ section.settings.promo_title | escape }}</p>
-              {%- if section.settings.promo_text != blank -%}
-                <p class="type-label-sm">{{ section.settings.promo_text | escape }}</p>
-              {%- endif -%}
-            </div>
-          </div>
-        {%- endif -%}
+        {%- render 'offer-card',
+          eyebrow: section.settings.offer_eyebrow,
+          title: section.settings.offer_title,
+          code: section.settings.offer_code,
+          id: section.id
+        -%}
 
         {%- if section.settings.proof_text != blank -%}
           <p class="pdp__proof type-body-sm">
@@ -136,9 +149,17 @@
     { "type": "text", "id": "tag", "label": "Tag" },
     { "type": "text", "id": "subtitle", "label": "Subtitle" },
     { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3" },
-    { "type": "header", "content": "Promo card" },
-    { "type": "text", "id": "promo_title", "label": "Title" },
-    { "type": "text", "id": "promo_text", "label": "Text" },
+    { "type": "header", "content": "Benefit points (hidden when empty)" },
+    { "type": "text", "id": "benefit_1", "label": "Point 1" },
+    { "type": "text", "id": "benefit_2", "label": "Point 2" },
+    { "type": "text", "id": "benefit_3", "label": "Point 3" },
+    { "type": "text", "id": "benefit_4", "label": "Point 4" },
+    { "type": "text", "id": "benefits_link_label", "label": "Link label" },
+    { "type": "url", "id": "benefits_link", "label": "Link" },
+    { "type": "header", "content": "Offer card (hidden when title is empty)" },
+    { "type": "text", "id": "offer_eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "offer_title", "label": "Title" },
+    { "type": "text", "id": "offer_code", "label": "Discount code", "info": "Shows a Copy button. Only enter a live code that applies to this product." },
     { "type": "header", "content": "Proof line (hidden when empty)" },
     { "type": "text", "id": "proof_text", "label": "Text" },
     { "type": "text", "id": "proof_link_label", "label": "Link label" },

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Offer card: ink panel with an eyebrow and a title, plus an optional discount code with a
+  Copy button. Renders nothing without a title. Only pass a live code that applies to the product.
+  Params: eyebrow, title, code, id
+{%- endcomment -%}
+{%- if title != blank -%}
+  <div class="offer-card band--ink on-dark">
+    <div class="offer-card__text">
+      {%- if eyebrow != blank -%}
+        <p class="offer-card__eyebrow">{{ eyebrow | escape }}</p>
+      {%- endif -%}
+      <p class="offer-card__title">{{ title | escape }}</p>
+    </div>
+    {%- if code != blank -%}
+      <copy-code class="offer-card__code" data-code="{{ code | escape }}">
+        <span class="offer-card__code-value" id="OfferCode-{{ id }}">{{ code | escape }}</span>
+        <button type="button" class="offer-card__copy" aria-describedby="OfferCode-{{ id }}" data-copy>
+          {% render 'icon', name: 'copy', class: 'offer-card__copy-icon' %}
+          <span data-copy-label>{{ 'products.copy_code' | t }}</span>
+        </button>
+        <span class="visually-hidden" role="status" data-copy-status></span>
+      </copy-code>
+    {%- endif -%}
+  </div>
+{%- endif -%}

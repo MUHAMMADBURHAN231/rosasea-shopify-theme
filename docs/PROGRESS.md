@@ -4,6 +4,32 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-05 — Product page: benefit points, copy-code offer card, checklist + overlay sections
+
+**REQ:** REQ-020 (PDP) · **Branch:** `rebuild/from-scratch` · dev server `http://127.0.0.1:9292`
+
+### Changed
+- **Benefit points:** up to 4 check-circle points under the title plus a "Material facts →" link (all theme-editor settings, hidden when empty).
+- **Offer card** replaces the old green promo card: ink panel, sand eyebrow, title, and an optional discount code with a Copy button (`copy-code` component; clipboard API with a selection fallback, "Copied" state, screen-reader status). Code left blank: the only live code, WELCOME10, covers the "Home page" and "Shop All" collections, and SafePrep is in neither, so it would fail at checkout.
+- **New section `checklist-split`:** heading, eyebrow sub-heading, copy, 2-column check list, link, photo on either side; band option.
+- **New section `feature-overlay`:** full-bleed photo with a translucent blurred panel (left/right), eyebrow, headline, up to 3 bordered feature rows (serif stat or icon + uppercase text), optional button. Mobile: photo on top, panel overlapping it.
+- **Bento:** Caraway-style surface cards (photo edge to edge, `body-md` caption, left-aligned header), optional left/right label chips for a comparison photo; desktop tiles shortened.
+- **Why card:** widened to `container-wide`, `body-md` copy, arrow on the button.
+- DESIGN.md: new `offer-card`, `offer-code`, `overlay-panel` tokens; components and PDP blueprint updated.
+
+### Verified
+- `shopify theme check --fail-level error` → 56 files, 0 offenses.
+- axe-core: 0 violations, PDP 1440 + 390.
+- Copy button (demo code injected in the test page only): clipboard holds the code, label → "Copied", status announced.
+- PDP flow (size → $54.00, ATC drawer, qty → $108.00 USD, Esc, sticky ATC, mobile menu), jump links and tabs pass with 0 page errors. Test cart cleared.
+- Screenshots: `docs/screenshots/step-5/`.
+
+### Notes
+- Dev sync raced on three quick edits to `main-product.liquid`, so the preview served the old schema and dropped the new settings; fixed by forcing a re-upload.
+- Shop Pay's GTStandard font never finishes loading in headless Chrome; screenshot scripts block it (test-only).
+
+---
+
 ## 2026-12-04 — Product page: Caraway-style buy box, jump links, What's included tabs
 
 **REQ:** REQ-020 (PDP) · **Branch:** `rebuild/from-scratch` · dev server `http://127.0.0.1:9292` (store `mav6yr-rp`)

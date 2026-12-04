@@ -6,12 +6,19 @@
         "tag": "304 stainless steel",
         "subtitle": "Non-porous surface is easy to clean.",
         "hidden_media": "2,3",
-        "promo_title": "Material and care notes",
-        "promo_text": "Review steel composition, knife wear and nickel content below.",
         "proof_text": "",
         "proof_link_label": "",
         "proof_link": "",
-        "legal": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use."
+        "legal": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.",
+        "benefit_1": "304 (18/8) stainless steel cutting surface",
+        "benefit_2": "Non-porous surface is easy to clean",
+        "benefit_3": "Two sizes: 40 × 32 cm or 49 × 40 cm",
+        "benefit_4": "Knife wear and nickel content disclosed",
+        "benefits_link_label": "Material facts",
+        "benefits_link": "#material-facts",
+        "offer_eyebrow": "Before you buy",
+        "offer_title": "Steel composition, knife wear and nickel content, explained below.",
+        "offer_code": ""
       },
       "blocks": {
         "overview": {
@@ -268,6 +275,96 @@
       "block_order": [
         "board"
       ]
+    },
+    "overlay": {
+      "type": "feature-overlay",
+      "settings": {
+        "eyebrow": "Why Rosaea",
+        "heading": "Documented, not just claimed.",
+        "text": "A steel cutting surface, sold with its material facts and trade-offs.",
+        "button_label": "See material facts",
+        "button_link": "#material-facts",
+        "asset": "rosaea-board.jpg",
+        "image_alt": "Halved tomatoes, basil and cloves on a white surface",
+        "panel_position": "right"
+      },
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "stat": "304",
+            "icon": "layers",
+            "text": "18/8 stainless steel surface"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "stat": "",
+            "icon": "droplet",
+            "text": "Non-porous, easy to clean"
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "stat": "",
+            "icon": "knife",
+            "text": "Knife wear and nickel, explained"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "checklist": {
+      "type": "checklist-split",
+      "settings": {
+        "heading": "Material facts, in plain language",
+        "subheading": "The Rosaea standard",
+        "text": "<p>304 stainless typically contains about 18–20% chromium and 8–10.5% nickel. We list the trade-offs too: steel is harder on knife edges than wood.</p>",
+        "link_label": "Read the honest trade-offs",
+        "link": "#trade-offs",
+        "asset": "rosaea-kitchen.jpg",
+        "image_alt": "A cook stirring a pot in a bright home kitchen",
+        "image_first": false,
+        "band": "surface"
+      },
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "text": "304 (18/8) stainless steel"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "text": "Non-porous surface"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "text": "Two sizes: 40 × 32 or 49 × 40 cm"
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "text": "Nickel content disclosed"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
     }
   },
   "order": [
@@ -275,7 +372,9 @@
     "trust",
     "why",
     "bento",
+    "overlay",
     "included",
+    "checklist",
     "tradeoffs",
     "faq"
   ]

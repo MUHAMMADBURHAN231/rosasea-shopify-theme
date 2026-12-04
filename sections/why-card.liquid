@@ -12,7 +12,7 @@
 -%}
 {%- if section.settings.heading != blank and has_image -%}
   <div class="section">
-    <div class="container-narrow">
+    <div class="container-wide">
       <div class="why-card">
         <div class="why-card__panel band--brand on-dark stack-lg">
           {%- if section.settings.tag != blank -%}
@@ -20,14 +20,14 @@
           {%- endif -%}
           <h2 class="type-display-lg">{{ section.settings.heading | escape }}</h2>
           {%- if section.settings.text != blank -%}
-            <div class="rte type-body-sm stack-sm">{{ section.settings.text }}</div>
+            <div class="rte type-body-md stack-sm">{{ section.settings.text }}</div>
           {%- endif -%}
           {%- if section.settings.button_label != blank -%}
-            <p><a class="button button--secondary" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a></p>
+            <p><a class="button button--secondary" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a></p>
           {%- endif -%}
         </div>
         <div class="why-card__media media media--1x1">
-          {%- render 'slot-image', image: img, asset: asset, alt: section.settings.image_alt, sizes: '(min-width: 750px) 360px, 100vw' -%}
+          {%- render 'slot-image', image: img, asset: asset, alt: section.settings.image_alt, sizes: '(min-width: 1200px) 600px, (min-width: 750px) 50vw, 100vw' -%}
         </div>
       </div>
     </div>

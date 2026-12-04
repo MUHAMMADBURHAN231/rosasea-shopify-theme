@@ -1,0 +1,21 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": { "type": "menu", "settings": { "title": "Shop", "menu": "main-menu" } },
+        "help": { "type": "menu", "settings": { "title": "Help", "menu": "footer" } }
+      },
+      "block_order": ["shop", "help"],
+      "settings": {
+        "show_newsletter": true,
+        "newsletter_title": "Join our email list",
+        "newsletter_text": "New products and material facts, sent occasionally. Unsubscribe any time.",
+        "disclaimer": ""
+      }
+    }
+  },
+  "order": ["footer"]
+}

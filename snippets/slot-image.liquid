@@ -1,0 +1,65 @@
+{%- comment -%}
+  Renders one image for a DESIGN.md image slot. Outputs nothing when there is no source,
+  so callers check `slot_has_image` first and hide the section.
+  Params:
+    image    - image object (product media, image_picker)
+    asset    - filename in assets/ (lifestyle photos)
+    alt      - alt text (defaults to image.alt)
+    sizes    - sizes attribute
+    eager    - true for the LCP image (eager + fetchpriority high)
+    class    - extra class on the img
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign img_alt = alt | default: image.alt | default: '' | escape
+-%}
+{%- if image != blank -%}
+  {%- if image.preview_image -%}{%- assign image = image.preview_image -%}{%- endif -%}
+  {{- image | image_url: width: 1800 | image_tag:
+      widths: '360, 540, 720, 900, 1080, 1440, 1800',
+      sizes: sizes,
+      loading: loading,
+      fetchpriority: priority,
+      alt: img_alt,
+      class: class
+  -}}
+{%- elsif asset != blank -%}
+  {%- liquid
+    case asset
+      when 'rosaea-board.jpg', 'rosaea-kitchen.jpg'
+        assign w = 1400
+        assign h = 933
+      when 'rosaea-hands.jpg'
+        assign w = 1000
+        assign h = 667
+      when 'rosaea-chop.jpg'
+        assign w = 1200
+        assign h = 1200
+      when 'rosaea-pan.jpg'
+        assign w = 1400
+        assign h = 2100
+      when 'rosaea-table.jpg'
+        assign w = 1000
+        assign h = 1365
+      else
+        assign w = 1000
+        assign h = 1500
+    endcase
+  -%}
+  <img
+    src="{{ asset | asset_img_url: '900x' }}"
+    srcset="{{ asset | asset_img_url: '360x' }} 360w, {{ asset | asset_img_url: '540x' }} 540w, {{ asset | asset_img_url: '720x' }} 720w, {{ asset | asset_img_url: '900x' }} 900w{% if w >= 1200 %}, {{ asset | asset_img_url: '1200x' }} 1200w{% endif %}{% if w >= 1400 %}, {{ asset | asset_img_url: '1400x' }} 1400w{% endif %}"
+    sizes="{{ sizes }}"
+    width="{{ w }}"
+    height="{{ h }}"
+    alt="{{ img_alt }}"
+    loading="{{ loading }}"
+    fetchpriority="{{ priority }}"
+    {% if class %}class="{{ class }}"{% endif %}
+  >
+{%- endif -%}

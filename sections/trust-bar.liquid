@@ -1,0 +1,58 @@
+{%- assign items = section.blocks | where: 'type', 'item' -%}
+{%- if items.size > 0 -%}
+  <div class="trust-bar {% if section.settings.style == 'butter' %}band--butter{% else %}band--brand-deep on-dark{% endif %}">
+    <ul role="list" class="trust-bar__list container-wide">
+      {%- for block in items -%}
+        {%- if block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+        <li class="trust-bar__item type-body-sm" {{ block.shopify_attributes }}>
+          {%- render 'icon', name: block.settings.icon, class: 'trust-bar__icon' -%}
+          <span>{{ block.settings.text | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "tag": "section",
+  "class": "section-trust-bar",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Band",
+      "options": [
+        { "value": "brand-deep", "label": "Brand deep (homepage)" },
+        { "value": "butter", "label": "Butter (product page)" }
+      ],
+      "default": "brand-deep"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "ruler", "label": "Ruler" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Trust bar" }]
+}
+{% endschema %}

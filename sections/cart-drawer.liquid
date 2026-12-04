@@ -1,0 +1,82 @@
+{%- comment -%}
+  Cart drawer. Re-rendered through the Section Rendering API (sections=cart-drawer) after
+  every cart change, so the markup here is the single source of truth.
+{%- endcomment -%}
+<cart-drawer>
+  <dialog class="cart-drawer surface-overlay" id="CartDrawer" aria-labelledby="CartDrawer-title" data-cart-drawer data-count="{{ cart.item_count }}">
+    <div class="cart-drawer__inner" data-cart-drawer-inner>
+      <div class="cart-drawer__head">
+        <h2 class="type-headline-sm" id="CartDrawer-title">{{ 'cart.title' | t }}</h2>
+        <button type="button" class="header__icon" data-cart-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+
+      {%- if section.settings.shipping_line != blank -%}
+        <p class="cart-drawer__shipping type-body-sm">{% render 'icon', name: 'truck' %} {{ section.settings.shipping_line | escape }}</p>
+      {%- endif -%}
+
+      {%- if cart.item_count > 0 -%}
+        <ul role="list" class="cart-drawer__items">
+          {%- for item in cart.items -%}
+            <li class="cart-item" data-line="{{ forloop.index }}">
+              <a href="{{ item.url }}" class="cart-item__media media media--rounded media--1x1" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 192 | image_tag: widths: '96, 192', sizes: '96px', loading: 'lazy', alt: '' }}
+                {%- endif -%}
+              </a>
+              <div class="cart-item__info stack-xs">
+                <a class="type-body-md cart-item__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="type-label-sm text-muted">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <div class="cart-item__row">
+                  <div class="qty" role="group" aria-label="{{ 'cart.quantity_for' | t: title: item.product.title }}">
+                    <button type="button" class="qty__btn" data-qty-change="{{ item.quantity | minus: 1 }}" data-line="{{ forloop.index }}" aria-label="{{ 'cart.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+                    <span class="qty__value type-label-md" aria-live="polite">{{ item.quantity }}</span>
+                    <button type="button" class="qty__btn" data-qty-change="{{ item.quantity | plus: 1 }}" data-line="{{ forloop.index }}" aria-label="{{ 'cart.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+                  </div>
+                  <span class="price">{{ item.final_line_price | money }}</span>
+                </div>
+                <button type="button" class="link type-label-sm cart-item__remove" data-qty-change="0" data-line="{{ forloop.index }}">{{ 'cart.remove' | t }}</button>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cart-drawer__foot stack-md">
+          <div class="cart-drawer__subtotal">
+            <span class="type-label-md">{{ 'cart.subtotal' | t }}</span>
+            <span class="price">{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          <p class="type-label-sm text-muted">{{ 'cart.taxes_note' | t }}</p>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+          </form>
+          {%- if shop.enabled_payment_types.size > 0 -%}
+            <ul role="list" class="cart-drawer__payments" aria-label="{{ 'cart.payment_methods' | t }}">
+              {%- for type in shop.enabled_payment_types -%}
+                <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="cart-drawer__empty stack-md">
+          <p class="type-body-md">{{ 'cart.empty' | t }}</p>
+          <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+        </div>
+      {%- endif -%}
+      <p class="visually-hidden" role="status" data-cart-status></p>
+    </div>
+  </dialog>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "tag": "div",
+  "class": "section-cart-drawer",
+  "settings": [
+    { "type": "text", "id": "shipping_line", "label": "Shipping line", "default": "Free tracked shipping to AU & US" }
+  ]
+}
+{% endschema %}

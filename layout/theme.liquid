@@ -10,6 +10,8 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" href="data:,">
     {%- endif -%}
 
     <title>
@@ -35,14 +37,37 @@
     {% render 'css-variables' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
+    <script>
+      window.RosaeaStrings = {
+        addToCart: {{ 'products.add_to_cart' | t | json }},
+        soldOut: {{ 'products.sold_out' | t | json }},
+        unavailable: {{ 'products.unavailable' | t | json }},
+        added: {{ 'cart.added' | t | json }},
+        cartUpdated: {{ 'cart.updated' | t | json }},
+        cartLabel: {{ 'sections.header.cart_label' | t: count: '__COUNT__' | json }},
+        error: {{ 'cart.error' | t | json }}
+      };
+    </script>
+    <script src="{{ 'global.js' | asset_url }}" defer></script>
+    {%- if template.name == 'product' or template.name == 'index' -%}
+      <script src="{{ 'product.js' | asset_url }}" defer></script>
+    {%- endif -%}
+
     {{ content_for_header }}
   </head>
 
   <body class="template-{{ template.name }}">
     <a class="skip-link button" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
+    <div class="header-group" data-header-group>
+      {% sections 'header-group' %}
+    </div>
+
     <main id="MainContent" tabindex="-1">
       {{ content_for_layout }}
     </main>
+
+    {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
   </body>
 </html>

@@ -1,0 +1,76 @@
+{%- assign tiles = section.blocks | where: 'type', 'tile' -%}
+{%- if tiles.size > 0 -%}
+  <div class="section band--butter feature-bento">
+    <div class="container-wide stack-xl">
+      {%- if section.settings.heading != blank or section.settings.intro != blank -%}
+        <div class="section-header-center stack-sm">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="type-headline-lg">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.intro != blank -%}
+            <p class="type-body-md">{{ section.settings.intro | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <ul role="list" class="bento">
+        {%- for block in tiles -%}
+          {%- liquid
+            assign img = block.settings.image
+            if img == blank and block.settings.product != blank
+              assign pos = block.settings.media_position | minus: 1
+              assign img = block.settings.product.media[pos]
+            endif
+            assign asset = block.settings.asset
+            if img == blank and asset == blank
+              continue
+            endif
+            assign ratio = 'media--1x1'
+            if forloop.first
+              assign ratio = 'media--4x5'
+            endif
+          -%}
+          <li class="bento__tile {% if forloop.first %}bento__tile--main{% endif %} band--mint" {{ block.shopify_attributes }}>
+            <div class="media media--rounded {{ ratio }}">
+              {%- if forloop.first -%}
+                {%- render 'slot-image', image: img, asset: asset, alt: block.settings.image_alt, sizes: '(min-width: 750px) 50vw, 100vw' -%}
+              {%- else -%}
+                {%- render 'slot-image', image: img, asset: asset, alt: block.settings.image_alt, sizes: '(min-width: 750px) 25vw, 100vw' -%}
+              {%- endif -%}
+            </div>
+            {%- if block.settings.caption != blank -%}
+              <p class="bento__caption type-body-sm">{{ block.settings.caption | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Feature bento",
+  "tag": "section",
+  "class": "section-feature-bento",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "intro", "label": "Intro line" }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "product", "id": "product", "label": "Or use a product image" },
+        { "type": "number", "id": "media_position", "label": "Product image position", "default": 1 },
+        { "type": "text", "id": "asset", "label": "Or theme asset filename" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Feature bento" }]
+}
+{% endschema %}

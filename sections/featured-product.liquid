@@ -1,0 +1,42 @@
+{%- assign product = section.settings.product -%}
+{%- if product != blank and product.available != nil -%}
+  {%- assign current = product.selected_or_first_available_variant -%}
+  <div class="section featured-product" data-product-root>
+    <div class="container-wide">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="type-headline-md section-heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="featured-product__grid">
+        {%- render 'product-gallery', product: product, hidden: section.settings.hidden_media, sid: section.id, sizes: '(min-width: 1200px) 580px, (min-width: 750px) 50vw, 100vw' -%}
+        <div class="featured-product__info stack-md">
+          {%- if section.settings.tag != blank -%}
+            <p class="type-eyebrow featured-product__tag">{{ section.settings.tag | escape }}</p>
+          {%- endif -%}
+          <h3 class="type-headline-sm"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+          {%- if section.settings.subtitle != blank -%}
+            <p class="type-body-sm text-muted">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+          {%- render 'price', variant: current -%}
+          {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true -%}
+          <a class="link-cta" href="{{ product.url }}">{{ 'products.view_details' | t }} →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "tag": "section",
+  "class": "section-featured-product",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "tag", "label": "Tag" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3" }
+  ],
+  "presets": [{ "name": "Featured product" }]
+}
+{% endschema %}

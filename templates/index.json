@@ -1,4 +1,158 @@
 {
-  "sections": {},
-  "order": []
+  "sections": {
+    "hero": {
+      "type": "hero-split",
+      "settings": {
+        "eyebrow": "304 stainless steel cutting board",
+        "heading": "Prep without the plastic.",
+        "text": "304 (18/8) stainless steel. 100-day money-back guarantee.",
+        "button_1_label": "See material facts",
+        "button_1_link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts",
+        "button_2_label": "Shop SafePrep",
+        "button_2_link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board",
+        "product": "safeprep™-304-stainless-steel-cutting-board",
+        "media_position": 5,
+        "image_alt": "SafePrep stainless steel cutting board on a kitchen counter",
+        "badge": "304 stainless"
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "settings": {
+        "style": "brand-deep"
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Free tracked shipping to AU & US"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "text": "100-day money-back guarantee"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "layers",
+            "text": "304 (18/8) stainless steel"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "transparency": {
+      "type": "transparency-split",
+      "settings": {
+        "heading": "Documented, not just claimed.",
+        "text": "<p>A 2023 study <a href=\"https://doi.org/10.1021/acs.est.3c01945\" title=\"Yadav et al. 2023, Environmental Science & Technology\">estimated</a> plastic cutting boards can shed tens of millions of microparticles per year. It was a small lab study, so we treat it as an estimate.</p><p>304 (18/8) stainless typically contains about 18–20% chromium and 8–10.5% nickel. We list the trade-offs too: steel is harder on knife edges than wood.</p>",
+        "button_label": "See material facts",
+        "button_link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts",
+        "product": "safeprep™-304-stainless-steel-cutting-board",
+        "media_position": 6,
+        "image_alt": "Rolling dough on the SafePrep steel board"
+      },
+      "blocks": {
+        "c1": {
+          "type": "check",
+          "settings": {
+            "text": "304 (18/8) stainless steel"
+          }
+        },
+        "c2": {
+          "type": "check",
+          "settings": {
+            "text": "Non-porous surface is easy to clean"
+          }
+        },
+        "c3": {
+          "type": "check",
+          "settings": {
+            "text": "Knife wear and nickel content disclosed"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "featured": {
+      "type": "featured-product",
+      "settings": {
+        "product": "safeprep™-304-stainless-steel-cutting-board",
+        "tag": "304 stainless steel",
+        "subtitle": "Two sizes. Non-porous surface is easy to clean.",
+        "hidden_media": "2,3"
+      }
+    },
+    "values": {
+      "type": "value-grid",
+      "settings": {
+        "heading": "The Rosaea standard"
+      },
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "A steel cutting surface",
+            "text": "304 (18/8) stainless steel. The non-porous surface is easy to clean.",
+            "product": "safeprep™-304-stainless-steel-cutting-board",
+            "media_position": 1,
+            "image_alt": "SafePrep steel board on a kitchen counter"
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Documented materials",
+            "text": "304 stainless typically contains about 18–20% chromium and 8–10.5% nickel. If you have a nickel allergy, consult your doctor before use.",
+            "asset": "rosaea-board.jpg",
+            "image_alt": "Tomatoes, herbs and spices on a white surface"
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "Honest trade-offs",
+            "text": "Steel is harder on knife edges than wood. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.",
+            "asset": "rosaea-chop.jpg",
+            "image_alt": "Wooden cutting board with vegetables and a chef's knife"
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "title": "100-day guarantee",
+            "text": "100-day money-back guarantee. Your rights under Australian Consumer Law are not affected.",
+            "asset": "rosaea-kitchen.jpg",
+            "image_alt": "Cooking at home in a bright kitchen"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "transparency",
+    "featured",
+    "values"
+  ]
 }

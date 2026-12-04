@@ -4,6 +4,47 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-04 — Rebuild steps 2–4: global chrome, homepage, product page
+
+**Branch:** `rebuild/from-scratch` · **Store:** `mav6yr-rp.myshopify.com` (Rosaea) · development theme #192659816723 only.
+**Status:** Built in one run, as the user asked. Waiting for review.
+
+### Built
+- **Global:** `announcement-bar` (2 messages, 5s rotation, arrows, pauses on hover/focus), `header` (3 sticky rows: announcement 28 / main 44 / category 34; mega menu for links with children; mobile hamburger `<dialog>` drawer with search), `footer` (newsletter + consent, menu columns, policies, social hidden when empty), `cart-drawer` (`<dialog>`, 420px, Section Rendering API, qty stepper, remove, payment icons). Header and footer live in section groups.
+- **Homepage (`templates/index.json`)**, following the DESIGN.md blueprint order: hero split → trust bar (brand-deep) → transparency split → featured product (mini-PDP) → value grid.
+- **Product page (`templates/product.json`)**: breadcrumb + gallery (arrows + thumbnail strip) + buy box (tag, title, price, size pills, ATC, Shop Pay instalments, promo card, accordions with anchors, nickel microcopy) → sticky ATC → trust bar (butter) → "Why we made this" card → feature bento → image + accordion "Honest trade-offs" → FAQ band (+ FAQPage JSON-LD).
+- JS: `assets/global.js` (announcement, menus, cart drawer) and `assets/product.js` (variant picker, AJAX add, gallery, sticky ATC). Both deferred and vanilla.
+- Images: lifestyle photos copied from `docs/photos/` to `assets/rosaea-*.jpg` (8 unique; 5 were duplicates). Product slots use the store's own SafePrep media through `image_url`/`image_tag`.
+
+### Sections not rendered (no real data, per DESIGN.md / AGENTS.md)
+- Category tiles (fewer than 3 real destinations), product rail (2 online products, needs 4), UGC rail (no creator videos), full-bleed video band (no footage), what's-included tabs (Care Kit unknown, OQ-4), comparison table (PRD v1.1 requires a source per cell; titanium and the Rosaea "no plastic" row are unsourced or blocked), reviews (none), pairs-well rail (<2 other products).
+
+### Verified
+- `shopify theme check --fail-level error` → 0 offenses.
+- Interaction test (Playwright, 1440px, `?country=US`): size switch updates price to $54.00 and `?variant=`; ATC opens the drawer with the right line; + qty → $108.00 USD; Esc closes and returns focus; sticky ATC appears after scroll; mobile menu opens; announcement arrows rotate; 0 page errors. Test cart cleared afterwards.
+- axe-core 4.10 (wcag2a/aa, 2.1aa, 2.2aa, best-practice): 0 violations on home and PDP at 1440 and 390 (fixed: scrollable gallery not focusable, mobile trust bar scroll).
+- Screenshots: `docs/screenshots/step-2/home-1440.png`, `home-390.png`, `product-1440.png`, `product-390.png`.
+- Caraway references captured to `docs/reference/caraway-home-*.png` and `caraway-pdp-*.png` (cutting-board-set PDP).
+
+### Caraway comparison pass (diffs found → fixed)
+- Featured product and value grid sat in a 720px column; Caraway's content column is about 1160px. Moved both to `container-wide`. DESIGN.md's 720px looks like a measurement taken from a half-scale screenshot. **The DESIGN.md token needs a decision.**
+- Footer: Caraway puts the newsletter on its own row above 4 link columns, with stacked bottom rows. Matched.
+- Mobile trust bar: Caraway uses 3 columns with the icon above the text. Matched (was a horizontal scroll). Container lists lost their gutter to the list reset; fixed.
+- Mobile hero CTAs: side by side as on Caraway. Header search pill widened.
+- Bento: main 4:5 tile left a gap under the two 1:1 tiles; columns now 8fr/5fr.
+- **Kept per DESIGN.md (differs from Caraway):** mobile hero puts the photo first (Caraway puts the text panel first). Pills are 48px pills (Caraway PDP option buttons are squarer). PDP title is headline-sm 28px (Caraway's is about 36px). Promo card is brand-deep (Caraway's is red).
+
+### Not met / open
+- **Lighthouse mobile (preview URL):** Home 63, PDP 55; accessibility 97, SEO 92/100. The preview adds a 1.65s `preview_theme_id` redirect and Shopify's preview-bar JS (speed index 26–38s). This does not meet the ≥85 target as measured. A clean measurement needs the theme served without the preview bar.
+- **Storefront availability is market-based.** Visitors outside AU/US see "Sold out" (the product isn't sold to their country). Tested with `?country=US`.
+- **Product admin data has banned claims:** description says "Zero microplastics, zero bacteria, zero odor. COD available across Pakistan." Images 2–3 carry text overlays (one shows "HOMESOLVE"). The theme hides images 2,3 and never renders the description or Product JSON-LD. Fix in admin.
+- Hero H1 "Prep without the plastic." was set at the user's request. It still depends on OQ-1 (no plastic in the cutting surface, feet unverified).
+- 100-day guarantee wording is pending legal review in CLAIMS_REGISTER. "Free tracked shipping to AU & US" comes from PRD §B8.
+- Lifestyle photos are 1000–1400px wide (DESIGN.md asks for ≥1600 for full-bleed slots).
+- Contact/policy pages use legacy template suffixes (`page.contact` etc.) that fall back to `page.json`. Step 5.
+
+---
+
 ## 2026-12-04 — Rebuild step 1: tokens, fonts, styleguide
 
 **Branch:** `rebuild/from-scratch` (Horizon left untouched on `main`)

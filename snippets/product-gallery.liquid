@@ -1,0 +1,45 @@
+{%- comment -%}
+  Gallery: one large image with arrows + thumbnail strip (active thumb underlined).
+  Params: product, hidden (comma list of media positions to skip), sid (section id), sizes, eager
+{%- endcomment -%}
+{%- liquid
+  assign hidden_list = hidden | remove: ' ' | split: ','
+  assign shown = 0
+-%}
+<media-gallery class="gallery" data-gallery>
+  <div class="gallery__viewport">
+    <ul role="list" class="gallery__track" data-track tabindex="0" aria-label="{{ 'products.gallery' | t }}">
+      {%- for media in product.media -%}
+        {%- assign pos = media.position | append: '' -%}
+        {%- if hidden_list contains pos or media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li class="gallery__slide media media--rounded media--1x1" id="Slide-{{ sid }}-{{ media.id }}" data-slide>
+          {%- if shown == 1 and eager -%}
+            {%- render 'slot-image', image: media, sizes: sizes, eager: true -%}
+          {%- else -%}
+            {%- render 'slot-image', image: media, sizes: sizes -%}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if shown > 1 -%}
+      <button type="button" class="gallery__arrow gallery__arrow--prev" data-prev aria-label="{{ 'products.previous_image' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
+      <button type="button" class="gallery__arrow gallery__arrow--next" data-next aria-label="{{ 'products.next_image' | t }}">{% render 'icon', name: 'chevron-right' %}</button>
+    {%- endif -%}
+  </div>
+  {%- if shown > 1 -%}
+    <ul role="list" class="gallery__thumbs">
+      {%- assign n = 0 -%}
+      {%- for media in product.media -%}
+        {%- assign pos = media.position | append: '' -%}
+        {%- if hidden_list contains pos or media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+        <li>
+          <button type="button" class="gallery__thumb media media--1x1" data-thumb="{{ n | minus: 1 }}" aria-label="{{ 'products.show_image' | t: number: n }}" {% if n == 1 %}aria-current="true"{% endif %}>
+            {{ media.preview_image | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '80px', loading: 'lazy', alt: '' }}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</media-gallery>

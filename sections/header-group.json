@@ -1,0 +1,20 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "shipping": { "type": "message", "settings": { "text": "Free tracked shipping to AU & US", "link": "" } },
+        "guarantee": { "type": "message", "settings": { "text": "100-day money-back guarantee", "link": "" } }
+      },
+      "block_order": ["shipping", "guarantee"],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": { "menu": "main-menu", "utility_menu": "" }
+    }
+  },
+  "order": ["announcement", "header"]
+}

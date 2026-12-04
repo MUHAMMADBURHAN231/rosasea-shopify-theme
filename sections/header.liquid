@@ -1,0 +1,130 @@
+{%- liquid
+  assign main_menu = linklists[section.settings.menu]
+  assign utility_menu = linklists[section.settings.utility_menu]
+-%}
+<header class="header" data-header>
+  <div class="header__main">
+    <div class="header__main-inner container-wide">
+      <div class="header__left">
+        <button type="button" class="header__icon header__menu-toggle" aria-controls="MenuDrawer" aria-expanded="false" data-menu-open>
+          {% render 'icon', name: 'menu' %}
+          <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+        </button>
+        {%- if utility_menu.links.size > 0 -%}
+          <ul role="list" class="header__utility">
+            {%- for link in utility_menu.links -%}
+              <li><a class="header__utility-link type-label-sm" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <a class="header__logo" href="{{ routes.root_url }}">
+        {%- if settings.logo != blank -%}
+          {%- assign logo_h = 28 -%}
+          {%- assign logo_w = settings.logo.aspect_ratio | times: logo_h | round -%}
+          {{ settings.logo | image_url: height: 56 | image_tag: height: logo_h, width: logo_w, alt: shop.name, loading: 'eager' }}
+        {%- else -%}
+          <span class="header__wordmark">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      <div class="header__right">
+        <form class="search-pill header__search" action="{{ routes.search_url }}" method="get" role="search">
+          {% render 'icon', name: 'search' %}
+          <label class="visually-hidden" for="HeaderSearch">{{ 'search.label' | t }}</label>
+          <input id="HeaderSearch" type="search" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}" autocomplete="off">
+          <input type="hidden" name="type" value="product">
+        </form>
+        <a class="header__icon header__cart" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'sections.header.cart_label' | t: count: cart.item_count }}">
+          {% render 'icon', name: 'cart' %}
+          <span class="header__cart-count type-label-sm" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- if main_menu.links.size > 0 -%}
+    <nav class="header__categories" aria-label="{{ 'sections.header.categories' | t }}">
+      <ul role="list" class="header__category-list container-wide">
+        {%- for link in main_menu.links -%}
+          {%- if link.url == routes.root_url -%}{%- continue -%}{%- endif -%}
+          <li class="header__category">
+            {%- if link.links.size > 0 -%}
+              <details class="mega" data-mega>
+                <summary class="header__category-link type-label-md">
+                  {{ link.title | escape }} {% render 'icon', name: 'chevron-down', class: 'mega__chevron' %}
+                </summary>
+                <div class="mega__panel surface-overlay">
+                  <div class="mega__inner container-wide">
+                    <ul role="list" class="mega__links">
+                      {%- for child in link.links -%}
+                        <li><a class="link-cta" href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                    <ul role="list" class="mega__tiles">
+                      {%- for child in link.links limit: 3 -%}
+                        {%- assign tile_img = child.object.featured_image | default: child.object.image -%}
+                        {%- if tile_img != blank -%}
+                          <li>
+                            <a href="{{ child.url }}" class="mega__tile">
+                              <span class="media media--rounded media--1x1">{% render 'slot-image', image: tile_img, sizes: '240px' %}</span>
+                              <span class="type-label-md">{{ child.title | escape }} →</span>
+                            </a>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            {%- else -%}
+              <a class="header__category-link type-label-md" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</header>
+
+<dialog class="menu-drawer surface-overlay" id="MenuDrawer" aria-label="{{ 'sections.header.menu' | t }}" data-menu-drawer>
+  <div class="menu-drawer__head">
+    <span class="header__wordmark">{{ shop.name }}</span>
+    <button type="button" class="header__icon" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <form class="search-pill" action="{{ routes.search_url }}" method="get" role="search">
+    {% render 'icon', name: 'search' %}
+    <label class="visually-hidden" for="DrawerSearch">{{ 'search.label' | t }}</label>
+    <input id="DrawerSearch" type="search" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}" autocomplete="off">
+  </form>
+  <ul role="list" class="menu-drawer__list">
+    {%- for link in main_menu.links -%}
+      <li>
+        <a class="menu-drawer__link type-title-md" href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- if link.links.size > 0 -%}
+          <ul role="list" class="menu-drawer__sub">
+            {%- for child in link.links -%}
+              <li><a class="link-cta" href="{{ child.url }}">{{ child.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+    {%- for link in utility_menu.links -%}
+      <li><a class="menu-drawer__link type-body-md" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+    {%- endfor -%}
+  </ul>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Category bar menu", "default": "main-menu" },
+    { "type": "link_list", "id": "utility_menu", "label": "Utility links (left of logo)" }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,7 @@
 {
   "general": {
+    "home": "Home",
+    "close": "Close",
     "page": "Page {{ page }}",
     "404_title": "Page not found",
     "404_body": "The page you were looking for does not exist.",
@@ -8,10 +10,40 @@
   "accessibility": {
     "skip_to_content": "Skip to content"
   },
+  "sections": {
+    "announcement": {
+      "label": "Announcements",
+      "previous": "Previous announcement",
+      "next": "Next announcement"
+    },
+    "header": {
+      "menu": "Menu",
+      "categories": "Shop categories",
+      "search_placeholder": "Search for… cutting board",
+      "cart_label": "Cart ({{ count }})"
+    },
+    "footer": {
+      "email_label": "Email address",
+      "subscribe": "Subscribe",
+      "consent": "I agree to receive marketing emails from Rosaea. Unsubscribe any time.",
+      "newsletter_success": "Thanks, you're on the list."
+    }
+  },
   "products": {
     "variant": "Option",
     "add_to_cart": "Add to cart",
-    "sold_out": "Sold out"
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "regular_price": "Regular price",
+    "sale_price": "Sale price",
+    "save": "Save {{ amount }}",
+    "view_details": "View full details",
+    "breadcrumb": "Breadcrumb",
+    "gallery": "Product images",
+    "previous_image": "Previous image",
+    "next_image": "Next image",
+    "show_image": "Show image {{ number }}",
+    "sticky_label": "Quick add to cart"
   },
   "collections": {
     "all_title": "Collections",
@@ -29,9 +61,18 @@
     "title": "Your cart",
     "empty": "Your cart is empty.",
     "quantity": "Quantity",
+    "quantity_for": "Quantity for {{ title }}",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "remove": "Remove",
     "subtotal": "Subtotal",
     "update": "Update cart",
-    "checkout": "Check out"
+    "checkout": "Check out",
+    "taxes_note": "Taxes and shipping calculated at checkout.",
+    "payment_methods": "Accepted payment methods",
+    "added": "Added to cart.",
+    "updated": "Cart updated.",
+    "error": "Something went wrong. Please try again."
   },
   "customer": {
     "email": "Email",

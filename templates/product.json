@@ -1,6 +1,266 @@
 {
   "sections": {
-    "main": { "type": "main-resource", "settings": {} }
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "tag": "304 stainless steel",
+        "subtitle": "Non-porous surface is easy to clean.",
+        "hidden_media": "2,3",
+        "promo_title": "100-day money-back guarantee",
+        "promo_text": "Free tracked shipping to AU & US.",
+        "proof_text": "",
+        "proof_link_label": "",
+        "proof_link": "",
+        "legal": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use."
+      },
+      "blocks": {
+        "overview": {
+          "type": "overview",
+          "settings": {
+            "title": "Overview",
+            "anchor": "overview",
+            "feature_1_icon": "layers",
+            "feature_1": "304 (18/8) stainless steel",
+            "feature_2_icon": "droplet",
+            "feature_2": "Non-porous surface",
+            "feature_3_icon": "ruler",
+            "feature_3": "40 × 32 cm or 49 × 40 cm",
+            "feature_4_icon": "shield",
+            "feature_4": "100-day money-back guarantee",
+            "content": "<p>A steel cutting surface for everyday prep. Great for raw meat, dough, fish and garlic.</p><p>Steel is harder on knife edges than wood, so use a push-cut and hone regularly.</p>"
+          }
+        },
+        "facts": {
+          "type": "accordion",
+          "settings": {
+            "title": "Material facts",
+            "anchor": "material-facts",
+            "content": "<p>304 (18/8) stainless steel. 304 stainless typically contains about 18–20% chromium and 8–10.5% nickel.</p><p>Sizes: 40 × 32 cm and 49 × 40 cm.</p>"
+          }
+        },
+        "knife": {
+          "type": "accordion",
+          "settings": {
+            "title": "Knife care",
+            "anchor": "knife-care",
+            "content": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>"
+          }
+        },
+        "nickel": {
+          "type": "accordion",
+          "settings": {
+            "title": "Nickel",
+            "anchor": "nickel",
+            "content": "<p>304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</p><p>One 2013 study measured nickel and chromium in acidic sauces cooked for hours in stainless cookware. Brief, unheated contact on a board is different, and we do not claim zero leaching.</p>"
+          }
+        },
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "title": "Use & care",
+            "anchor": "use-and-care",
+            "content": "<p>Non-porous surface is easy to clean. Wash with warm soapy water and dry.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "overview",
+        "facts",
+        "knife",
+        "nickel",
+        "care"
+      ]
+    },
+    "trust": {
+      "type": "trust-bar",
+      "settings": {
+        "style": "butter"
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Free tracked shipping to AU & US"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "text": "100-day money-back guarantee"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "layers",
+            "text": "304 (18/8) stainless steel"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "why": {
+      "type": "why-card",
+      "settings": {
+        "tag": "Why we made this",
+        "heading": "Proof you can read",
+        "text": "<p>A 2023 study <a href=\"https://doi.org/10.1021/acs.est.3c01945\" title=\"Yadav et al. 2023, Environmental Science & Technology\">estimated</a> plastic cutting boards can shed tens of millions of microparticles per year. Wood boards were measured too.</p><p>SafePrep is a 304 stainless steel board, sold with its trade-offs listed: it is harder on knife edges than wood, and 304 contains nickel.</p>",
+        "button_label": "See material facts",
+        "button_link": "#material-facts",
+        "product": "safeprep™-304-stainless-steel-cutting-board",
+        "media_position": 4,
+        "image_alt": "Diced raw beef and a knife on the SafePrep steel board"
+      }
+    },
+    "bento": {
+      "type": "feature-bento",
+      "settings": {
+        "heading": "Built to last, easy to clean",
+        "intro": "Non-porous surface is easy to clean."
+      },
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "caption": "Raw meat and fish",
+            "product": "safeprep™-304-stainless-steel-cutting-board",
+            "media_position": 7,
+            "image_alt": "Slicing raw beef on the SafePrep steel board"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "caption": "Dough",
+            "product": "safeprep™-304-stainless-steel-cutting-board",
+            "media_position": 6,
+            "image_alt": "Rolling dough on the SafePrep steel board"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "caption": "304 (18/8) stainless steel",
+            "product": "safeprep™-304-stainless-steel-cutting-board",
+            "media_position": 1,
+            "image_alt": "SafePrep steel board on a kitchen counter"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "tradeoffs": {
+      "type": "image-accordion",
+      "settings": {
+        "heading": "Honest trade-offs",
+        "anchor": "trade-offs",
+        "asset": "rosaea-chop.jpg",
+        "image_alt": "Wooden cutting board with vegetables and a chef's knife"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "title": "Knife wear",
+            "content": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "title": "When to choose wood",
+            "content": "<p>Keep your finest Japanese knives on wood. Steel is harder on fine edges than wood.</p>"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "title": "Nickel",
+            "content": "<p>304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "faq": {
+      "type": "faq-band",
+      "settings": {
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Will it dull my knives?",
+            "answer": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Does 304 stainless contain nickel?",
+            "answer": "<p>304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean it?",
+            "answer": "<p>Non-porous surface is easy to clean. Wash with warm soapy water and dry.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What sizes are available?",
+            "answer": "<p>40 × 32 cm and 49 × 40 cm.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What is the guarantee?",
+            "answer": "<p>100-day money-back guarantee. Your rights under Australian Consumer Law are not affected.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>Free tracked shipping to AU & US.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    }
   },
-  "order": ["main"]
+  "order": [
+    "main",
+    "trust",
+    "why",
+    "bento",
+    "tradeoffs",
+    "faq"
+  ]
 }

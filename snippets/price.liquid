@@ -1,0 +1,13 @@
+{%- comment -%} Price block: compare-at (muted, struck), sale price, Save pill. Param: variant {%- endcomment -%}
+<div class="price-block" data-price-block>
+  {%- if variant.compare_at_price > variant.price -%}
+    {%- assign saving = variant.compare_at_price | minus: variant.price | money_without_trailing_zeros -%}
+    <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+    <s class="price price--compare">{{ variant.compare_at_price | money }}</s>
+    <span class="visually-hidden">{{ 'products.sale_price' | t }}</span>
+    <span class="price price--sale">{{ variant.price | money }}</span>
+    <span class="pill-save">{{ 'products.save' | t: amount: saving }}</span>
+  {%- else -%}
+    <span class="price">{{ variant.price | money }}</span>
+  {%- endif -%}
+</div>

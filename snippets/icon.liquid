@@ -1,14 +1,47 @@
 {%- comment -%}
-  Line icons (UI glyphs only, never product drawings).
-  Usage: {% render 'icon', name: 'check-circle', class: 'checklist__icon' %}
+  Line icons (UI glyphs only, never product drawings). 1.5 stroke, currentColor.
+  Usage: {% render 'icon', name: 'cart', class: 'icon' %}
 {%- endcomment -%}
+{%- capture attrs -%}class="icon {{ class }}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"{%- endcapture -%}
 {%- case name -%}
   {%- when 'check-circle' -%}
     <svg class="{{ class }}" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.2l2.8 2.8 5.6-5.8" fill="none" stroke="var(--color-on-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   {%- when 'plus-minus' -%}
-    <svg class="{{ class }}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="accordion__icon-v" d="M8 2v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M2 8h12"/><path class="accordion__icon-v" d="M8 2v12"/></svg>
+  {%- when 'plus' -%}
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M2 8h12M8 2v12"/></svg>
+  {%- when 'minus' -%}
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M2 8h12"/></svg>
   {%- when 'arrow-right' -%}
-    <svg class="{{ class }}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+  {%- when 'chevron-left' -%}
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
+  {%- when 'chevron-right' -%}
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+  {%- when 'chevron-down' -%}
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg>
   {%- when 'search' -%}
-    <svg class="{{ class }}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg {{ attrs }} viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+  {%- when 'cart' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  {%- when 'menu' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+  {%- when 'close' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  {%- when 'truck' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+  {%- when 'shield' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+  {%- when 'layers' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+  {%- when 'droplet' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+  {%- when 'ruler' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>
+  {%- when 'info' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+  {%- when 'gift' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12"/><path d="M12 9S10.5 4 8 4.5 7 9 12 9zM12 9s1.5-5 4-4.5S17 9 12 9z"/></svg>
+  {%- when 'external' -%}
+    <svg {{ attrs }} viewBox="0 0 16 16"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9"/></svg>
 {%- endcase -%}

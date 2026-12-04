@@ -16,9 +16,11 @@
         "benefit_4": "Knife wear and nickel content disclosed",
         "benefits_link_label": "Material facts",
         "benefits_link": "#material-facts",
-        "offer_eyebrow": "Before you buy",
-        "offer_title": "Steel composition, knife wear and nickel content, explained below.",
-        "offer_code": ""
+        "offer_eyebrow": "Welcome offer",
+        "offer_title": "Extra 10% off with code",
+        "offer_code": "ROSAEA10",
+        "assurance_icon": "shield",
+        "assurance_text": "<p><strong>Know before you buy:</strong> steel composition, knife wear and nickel content are all explained below.</p>"
       },
       "blocks": {
         "overview": {

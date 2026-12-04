@@ -343,11 +343,13 @@ If content for a section is missing, the section does not render.
   with a thumbnail strip underneath (active thumb underlined). Buy box order: `sand` tag chip →
   `headline-sm` title + subtitle with the price block aligned right on the same row (desktop) →
   rating (real reviews only) → up to 4 benefit points (sage filled check-circle + `body-md`) and an
-  underlined "Material facts →" link → hairline → "Select {option}: {value}" variant tiles (2 equal columns,
+  underlined "Material facts →" link → offer card → hairline → "Select {option}: {value}" variant tiles (2 equal columns,
   `rounded.sm`, active has a 2px ink border) → colour/finish
-  swatch → ATC → offer card (`offer-card`: ink panel, `sand` uppercase eyebrow, `body-md` 500 title;
-  with a code it adds an `offer-code` box + "Copy" button on the right, stacked below on mobile;
-  only a live code that applies to the product) → "Don't forget these"
+  swatch → ATC → instalments line → reassurance box (`surface-mint`, `rounded.sm`, 48px line icon +
+  `body-md` text with one bold phrase; guarantee or delivery wording only once approved) →
+  (offer card = `offer-card`: ink panel, `sand` uppercase eyebrow, `body-md` 500 title; with a code
+  it adds an `offer-code` box + "Copy" button on the right, stacked below on mobile; only a live
+  code that applies to the product) → "Don't forget these"
   add-on rows (checkbox, thumb, name + "Details ↗" pill, one-line desc, compare/sale price) →
   "Third-party tested • See lab results" line with icon → accordions (Overview open by default,
   with a 2×2 icon-feature grid of line icons + underlined links, then description) → legal

@@ -4,6 +4,18 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-05 — Product page: code card after the points, reassurance box
+
+**REQ:** REQ-020 (PDP) · **Branch:** `rebuild/from-scratch`
+
+- Offer card moved directly under the benefit points. **Preview-only code `ROSAEA10`** ("Welcome offer · Extra 10% off with code") set at the owner's request. It is not a live Shopify discount and must be replaced with a real code (or blanked) before this theme is published.
+- New reassurance box under Add to cart / instalments: sage-tint card, 48px icon (list or upload), rich text with a bold lead. Content uses approved copy only ("Know before you buy: …"); guarantee and delivery-date wording wait on approval (OQ-7, guarantee pending).
+- Buy box order verified: head → points → offer card → hairline → sizes / ATC / instalments → reassurance box → jump links → accordions.
+- Verified: theme check 0 offenses; axe 0 violations at 1440 + 390; Copy puts ROSAEA10 on the clipboard and shows "Copied", 0 page errors. Screenshots: `docs/screenshots/step-5/buy-box-full-1440.png`, `buy-box-full-390.png`.
+- Gotcha: Shopify rejects schema `header` content over 50 characters, and `theme check` does not flag it. The upload failed, the preview returned 500, and the template's new settings were dropped until it was re-sent.
+
+---
+
 ## 2026-12-05 — Product page: benefit points, copy-code offer card, checklist + overlay sections
 
 **REQ:** REQ-020 (PDP) · **Branch:** `rebuild/from-scratch` · dev server `http://127.0.0.1:9292`

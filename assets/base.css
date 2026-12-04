@@ -719,6 +719,16 @@ dialog.cart-drawer::backdrop { background: var(--color-backdrop); }
 .benefit-list__icon { width: var(--space-lg); height: var(--space-lg); flex: none; color: var(--color-brand); }
 .link--arrow { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--space-lg); }
 
+/* Reassurance box under Add to cart: soft sage tint, icon + body-md text */
+.assurance-box {
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-mint);
+}
+.assurance-box__icon { width: var(--space-xxl); height: var(--space-xxl); flex: none; stroke-width: 1.25; color: var(--color-brand-deep); object-fit: contain; }
+.assurance-box__text strong { font-weight: var(--font-weight-medium); }
+
 /* Offer card: ink panel, sand eyebrow, optional code + Copy */
 .offer-card {
   display: grid; gap: var(--space-md); align-items: center;

@@ -48,16 +48,27 @@
           </div>
         {%- endif -%}
 
-        <hr class="hairline">
-
-        {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true -%}
-
         {%- render 'offer-card',
           eyebrow: section.settings.offer_eyebrow,
           title: section.settings.offer_title,
           code: section.settings.offer_code,
           id: section.id
         -%}
+
+        <hr class="hairline">
+
+        {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true -%}
+
+        {%- if section.settings.assurance_text != blank -%}
+          <div class="assurance-box">
+            {%- if section.settings.assurance_icon_image != blank -%}
+              {{ section.settings.assurance_icon_image | image_url: width: 96 | image_tag: width: 48, height: 48, alt: '', loading: 'lazy', class: 'assurance-box__icon' }}
+            {%- else -%}
+              {%- render 'icon', name: section.settings.assurance_icon, class: 'assurance-box__icon' -%}
+            {%- endif -%}
+            <div class="assurance-box__text rte type-body-md">{{ section.settings.assurance_text }}</div>
+          </div>
+        {%- endif -%}
 
         {%- if section.settings.proof_text != blank -%}
           <p class="pdp__proof type-body-sm">
@@ -160,6 +171,25 @@
     { "type": "text", "id": "offer_eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "offer_title", "label": "Title" },
     { "type": "text", "id": "offer_code", "label": "Discount code", "info": "Shows a Copy button. Only enter a live code that applies to this product." },
+    { "type": "header", "content": "Reassurance box (hidden when empty)" },
+    {
+      "type": "select",
+      "id": "assurance_icon",
+      "label": "Icon",
+      "options": [
+        { "value": "shield", "label": "Shield" },
+        { "value": "info", "label": "Information" },
+        { "value": "return", "label": "Returns" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "calendar", "label": "Calendar" },
+        { "value": "layers", "label": "Layers" },
+        { "value": "knife", "label": "Knife" },
+        { "value": "gift", "label": "Gift" }
+      ],
+      "default": "shield"
+    },
+    { "type": "image_picker", "id": "assurance_icon_image", "label": "Custom icon (optional)" },
+    { "type": "richtext", "id": "assurance_text", "label": "Text", "info": "Bold a phrase for emphasis. Only promises you can stand behind (guarantee, delivery)." },
     { "type": "header", "content": "Proof line (hidden when empty)" },
     { "type": "text", "id": "proof_text", "label": "Text" },
     { "type": "text", "id": "proof_link_label", "label": "Link label" },

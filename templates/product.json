@@ -237,6 +237,37 @@
         "q3",
         "q4"
       ]
+    },
+    "included": {
+      "type": "whats-included",
+      "settings": {
+        "heading": "What's included",
+        "anchor": "whats-included",
+        "product": "safeprep™-304-stainless-steel-cutting-board"
+      },
+      "blocks": {
+        "board": {
+          "type": "tab",
+          "settings": {
+            "label": "SafePrep board",
+            "thumb_position": 1,
+            "image_position": 5,
+            "image_alt": "SafePrep steel board on a kitchen counter",
+            "row_1_title": "304 (18/8) stainless steel",
+            "row_1_text": "<p>304 stainless typically contains about 18–20% chromium and 8–10.5% nickel.</p>",
+            "row_2_title": "Non-porous surface",
+            "row_2_text": "<p>Non-porous surface is easy to clean. Wash with warm soapy water and dry.</p>",
+            "row_3_title": "Knife care",
+            "row_3_text": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>",
+            "specs": "Sizes: 40 × 32 cm and 49 × 40 cm",
+            "link_label": "Material facts",
+            "link": "#material-facts"
+          }
+        }
+      },
+      "block_order": [
+        "board"
+      ]
     }
   },
   "order": [
@@ -244,6 +275,7 @@
     "trust",
     "why",
     "bento",
+    "included",
     "tradeoffs",
     "faq"
   ]

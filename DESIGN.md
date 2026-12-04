@@ -10,15 +10,16 @@ colors:
   on-primary: "#FCFCFA"
   surface: "#FCFCFA"          # page background (warm off-white, never pure #FFF)
   surface-alt: "#F4F3EC"      # stone band: footer, transparency band, FAQ band
-  surface-butter: "#F7E6C1"   # warm feature band (bento section, trust bar on PDP)
-  surface-mint: "#DAE4DF"     # tile background inside bento grids
+  surface-butter: "#F5F2EA"   # muted warm feature band
+  surface-butter-50: "#FAF8F3" # light FAQ band tint
+  surface-mint: "#E7EBE7"     # soft sage tile background inside bento grids
   sand: "#E5DAC2"             # secondary pill button background
   brand: "#4F6B58"            # Rosaea sage: split-panel backgrounds, eyebrow tags
   brand-deep: "#2F4A3E"       # announcement bar, trust bar, dark split panels
   on-brand: "#FCFCFA"
   action: "#EDB23A"           # Add to Cart ONLY (high-visibility amber)
   on-action: "#1F3438"
-  seasonal: "#5C2433"         # campaign-only hero panel (e.g. holiday); everyday pages stay brand green
+  seasonal: "#5C2433"         # wine contrast for homepage benefits and optional campaign heroes
   sale: "#B3261E"             # sale price, "Save $x" pill, badge circles
   on-sale: "#FCFCFA"
   muted: "#5C6B6E"            # secondary text, review counts, captions
@@ -29,30 +30,30 @@ colors:
 typography:
   display-xl:                 # homepage hero H1, "Customer Reviews" heading
     fontFamily: Newsreader
-    fontSize: 68px
+    fontSize: 58px
     fontWeight: 400
-    lineHeight: 84px
-    letterSpacing: -0.01em
+    lineHeight: 66px
+    letterSpacing: -0.02em
   display-lg:                 # split-card headline ("Why we made this" title)
     fontFamily: Newsreader
-    fontSize: 48px
+    fontSize: 44px
     fontWeight: 400
-    lineHeight: 64px
+    lineHeight: 52px
   headline-lg:                # band headings ("Everyday boards, elevated")
     fontFamily: Newsreader
-    fontSize: 36px
+    fontSize: 34px
     fontWeight: 400
-    lineHeight: 48px
+    lineHeight: 42px
   headline-md:                # standard section H2
     fontFamily: Newsreader
-    fontSize: 32px
+    fontSize: 30px
     fontWeight: 400
-    lineHeight: 44px
+    lineHeight: 38px
   headline-sm:                # PDP product title, footer column heads (16px there)
     fontFamily: Newsreader
-    fontSize: 28px
+    fontSize: 26px
     fontWeight: 400
-    lineHeight: 40px
+    lineHeight: 34px
   title-md:                   # FAQ questions, card titles
     fontFamily: Inter
     fontSize: 20px
@@ -80,10 +81,10 @@ typography:
     lineHeight: 16px
   eyebrow:                    # small caps line above hero/section titles
     fontFamily: Inter
-    fontSize: 16px
+    fontSize: 12px
     fontWeight: 400
-    lineHeight: 24px
-    letterSpacing: 0.1em
+    lineHeight: 16px
+    letterSpacing: 0.12em
 rounded:
   none: 0px                   # full-bleed images, split panels, bands
   xs: 4px                     # small tags ("LIMITED", "NEW"), checkbox
@@ -187,7 +188,7 @@ must keep them:
 2. **Two type voices.** A light editorial serif (weight 400, never bold) for headings and a
    neutral sans for everything functional. No bold serif headlines anywhere.
 3. **Warm off-white canvas, colour arrives in bands.** The page is `surface`; full-width
-   bands of `surface-alt`, `surface-butter`, `brand` or `brand-deep` mark section changes.
+   bands of `surface-alt`, muted `surface-butter`, `brand`, `brand-deep` or wine mark section changes.
 4. **Narrow centred content column.** Editorial content sits in a ~720px centred column, while
    images and bands run full width. Most of the "premium" feel comes from this contrast.
 5. **Pill buttons, one loud colour.** Every button is a 48px pill. Amber (`action`) appears
@@ -200,10 +201,12 @@ Do not reuse anything from the Horizon theme. This file is the only design sourc
 ## Colors
 
 - `primary` (#1F3438, deep teal-ink) is the text colour on light surfaces. Never use pure black.
-- `surface` (#FCFCFA) is the page. `surface-alt` (#F4F3EC) is used for the footer, transparency
-  and FAQ bands. `surface-butter` (#F7E6C1) is the warm feature band on the PDP.
+- `surface` (#FCFCFA) is the page. `surface-alt` (#F4F3EC) is used for footer and transparency
+  bands. Muted `surface-butter` (#F5F2EA) and `surface-butter-50` (#FAF8F3) add quiet warmth to
+  PDP feature and FAQ bands.
 - `brand` (#4F6B58, sage) fills split-panel colour blocks and the "Why we made this" card.
-  `brand-deep` (#2F4A3E) is for the announcement bar and trust bars, with `on-brand` text.
+  `brand-deep` (#2F4A3E) is for the announcement bar and dark split panels, with `on-brand` text.
+- `seasonal` (#5C2433) is the wine contrast band for homepage benefits and optional campaign heroes.
 - `action` (#EDB23A) is reserved for Add to Cart and the sticky ATC. Nothing else may use it.
 - `sale` (#B3261E) is only for sale price, the "Save $x" pill and badge circles.
 - `sand` (#E5DAC2) is the secondary button background, mainly on coloured panels.
@@ -218,9 +221,9 @@ Do not reuse anything from the Horizon theme. This file is the only design sourc
 - Max 2 families and 3 font files on first view.
 - Sentence case for headings on Rosaea ("Prep without the plastic"). Use title case only for
   product names.
-- The eyebrow (`eyebrow`, uppercase, 0.1em tracking) sits directly above hero and split-card titles.
-- Mobile scale: display-xl → 40/48, display-lg → 34/42, headline-lg → 28/36,
-  headline-md → 26/34, headline-sm → 24/32. Body sizes do not change.
+- The eyebrow (`eyebrow`, 12/16, uppercase, 0.12em tracking) sits directly above hero and split-card titles.
+- Mobile scale: display-xl → 36/42, display-lg → 30/38, headline-lg → 28/36,
+  headline-md → 24/32, headline-sm → 22/30. Body sizes do not change.
 - Prices: `body-md` weight 500. Compare-at price uses `muted` with strikethrough, and sale price uses `sale`.
 
 ## Layout
@@ -290,9 +293,9 @@ If content for a section is missing, the section does not render.
   full-bleed photo that covers the column, with an optional `badge-circle` top right. On mobile
   the photo goes on top.
 - **Trust bar:** its own full-width band that must differ in colour from the sections above
-  and below it: `primary`/ink on the homepage (under a green hero), `surface-butter` on the PDP.
-  3 items in equal columns, each a 40px line icon (or an uploaded square icon) + `body-md` text,
-  `space.lg` vertical padding on desktop. On mobile the icon sits above the text, 3 columns.
+  and below it: wine on the homepage (under a green hero), `surface-butter` on the PDP.
+  3 items in equal columns on desktop, each a 32px line icon (or uploaded square icon) + `body-md` text.
+  On mobile, use three compact, left-aligned rows with the icon beside the text.
 - **Category tiles:** full-bleed row of 3–4 square photos, each with a `badge-circle` (optional)
   and a label bar beneath it ("Shop cutting boards" in `headline-sm`).
 - **Product rail:** section header with tabs (e.g. "Best sellers / New") as underlined text
@@ -320,13 +323,18 @@ If content for a section is missing, the section does not render.
   link columns (`headline-sm` 16px heads, `body-sm` links, 12px row gap). Bottom row: shipping
   disclaimer, legal links separated by "•", social icons and © line.
 - **PDP buy box:** breadcrumb (`label-sm`) above the gallery. Gallery is 1 large image + arrows,
-  with a thumbnail strip underneath (active thumb underlined). Buy box order: tag → title →
-  rating → price block → variant pills (2 options, active has a 2px ink border) → colour/finish
+  with a thumbnail strip underneath (active thumb underlined). Buy box order: `sand` tag chip →
+  `headline-sm` title + subtitle with the price block aligned right on the same row (desktop) →
+  rating (real reviews only) → hairline → "Select {option}: {value}" variant tiles (2 equal columns,
+  `rounded.sm`, active has a 2px ink border) → colour/finish
   swatch → ATC → promo card (`brand-deep`, `rounded.sm`, icon + 2 lines) → "Don't forget these"
   add-on rows (checkbox, thumb, name + "Details ↗" pill, one-line desc, compare/sale price) →
   "Third-party tested • See lab results" line with icon → accordions (Overview open by default,
   with a 2×2 icon-feature grid of line icons + underlined links, then description) → legal
   microcopy in `label-sm`.
+- **Anchor nav (PDP):** between the promo card and the accordions, a `label-sm` "Jump to" line
+  and a row of hairline pill links (32px tall, `label-sm`), one per accordion with an anchor.
+  Following a link opens that accordion.
 - **Sticky ATC bar:** under the header, `surface` background with a bottom hairline. Shows the
   title + stars on the left, the selected swatch + name in the middle, and price + ATC pill on the right.
 - **"Why we made this" card:** contained `rounded.sm` split card inside `container-narrow`, with a
@@ -336,7 +344,8 @@ If content for a section is missing, the section does not render.
   `surface-mint` have a photo inside and a caption bottom-left in `body-sm`.
 - **What's included tabs:** a row of small product thumbnails with labels acting as tabs (active
   tab underlined across). Below: accordion list on the left, image on the right, specs line and
-  a "Weight & dimensions →" link.
+  a "Weight & dimensions →" link. Tabs use a 72px square thumbnail above the label. Only real items get a tab
+  (Care kit waits on OQ-4, Packaging on OQ-1).
 - **Image + accordion:** image left, `headline-md` title + accordion right (first item open).
 - **FAQ band:** `surface-butter` at 50% tint (`#FBF3E0`). Title on the left (`headline-md`, 2
   lines), accordion on the right with `title-md` questions and hairline rules.
@@ -359,7 +368,7 @@ left out of Rosaea.
 1. Announcement bar
 2. Header (main bar + category bar)
 3. Hero split
-4. Trust bar (brand-deep)
+4. Trust bar (wine)
 5. Category tiles — "Shop by use": Raw meat & fish, Everyday chopping, Bundles, Care
    (render only once there are ≥3 real destinations; otherwise skip)
 6. Product rail with tabs (render only with ≥4 products; otherwise use Featured product)

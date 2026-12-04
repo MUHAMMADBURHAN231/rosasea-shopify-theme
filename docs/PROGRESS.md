@@ -4,6 +4,31 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-04 — Product page: Caraway-style buy box, jump links, What's included tabs
+
+**REQ:** REQ-020 (PDP) · **Branch:** `rebuild/from-scratch` · dev server `http://127.0.0.1:9292` (store `mav6yr-rp`)
+
+### Changed
+- **Buy box:** sand tag chip, title with the price aligned right on the same row (desktop), hairline, "Select Size" as two equal-width tiles, centred instalments line.
+- **Jump links (PRD v1.1 anchor nav):** "Jump to" pills built from the accordion anchors (Material facts, Knife care, Nickel, Use & care). A link opens its accordion and scrolls to it.
+- **New section `whats-included`:** thumbnail tabs (arrow keys / Home / End), accordion left, specs line + "Material facts →" link, photo right. One tab (SafePrep board) for now: Care kit waits on OQ-4, Packaging on OQ-1. Placed between the bento and Honest trade-offs per the DESIGN.md blueprint.
+- **Overview icons:** the feature icon list now includes knife, info, returns, calendar and gift (the template already used "knife").
+- **Tokens synced from the uncommitted DESIGN.md edits:** muted `surface-butter` (#F5F2EA), `surface-butter-50` (#FAF8F3), `surface-mint` (#E7EBE7), smaller display/headline scale, eyebrow 12/16 at 0.12em. Trust bar now uses 32px icons and compact left-aligned rows on mobile; homepage trust bar is wine.
+- **Not applied:** DESIGN.md now lists `body-md` as 12px/24px. Kept 16px pending confirmation; 12px would shrink every paragraph site-wide.
+
+### Verified
+- `shopify theme check --fail-level error` → 53 files, 0 offenses.
+- axe-core: 0 violations, PDP + home, 1440 + 390 (fixed one target-size issue on the What's included link).
+- Playwright: jump link opens #nickel and scrolls it into view (1440 + 390); tab selected and panel visible; size tiles in 2 columns; full PDP flow (49 × 40 cm → $54.00, ATC drawer, qty → $108.00 USD, Esc, sticky ATC hidden at top / shown on scroll, mobile menu) with 0 page errors. Test cart cleared.
+- Screenshots: `docs/screenshots/step-4/product-1440.png`, `product-390.png`, `home-1440.png`, `home-390.png`.
+
+### Blocked / hidden (missing data)
+- Comparison table (plastic / wood / titanium / Rosaea): the PRD needs ≥9 rows with a source per cell; only 3 approved claims exist.
+- "Don't forget these" add-ons: the only other product is a pillow, not a pairing. Care kit is OQ-4.
+- Lab-results line and reviews: OQ-2 / OQ-10.
+
+---
+
 ## 2026-12-04 — Homepage polish: everyday hero, distinct icon bar, Caraway-style product card, story grid
 
 **REQ:** REQ-024 (homepage), REQ-020 (shared buy box) · **Branch:** `rebuild/from-scratch` · dev server `http://127.0.0.1:9292` (store `mav6yr-rp`)

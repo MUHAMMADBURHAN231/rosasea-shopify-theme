@@ -44,7 +44,8 @@
     "previous_image": "Previous image",
     "next_image": "Next image",
     "show_image": "Show image {{ number }}",
-    "sticky_label": "Quick add to cart"
+    "sticky_label": "Quick add to cart",
+    "jump_to": "Jump to"
   },
   "collections": {
     "all_title": "Collections",

@@ -20,7 +20,7 @@
     "trust": {
       "type": "trust-bar",
       "settings": {
-        "style": "ink"
+        "style": "seasonal"
       },
       "blocks": {
         "t1": {

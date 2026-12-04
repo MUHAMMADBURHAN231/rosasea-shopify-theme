@@ -1,0 +1,277 @@
+{% comment %}
+  Homepage laid out like Caraway: dark hero, offer row, photo categories,
+  product cards, lifestyle splits, mosaic, full-bleed image, email.
+  Photos live in assets/rosaesa-*.jpg
+{% endcomment %}
+
+{%- liquid
+  assign hero = 'rosaesa-board.jpg' | asset_url
+  assign chop = 'rosaesa-chop2.jpg' | asset_url
+  assign kitchen = 'rosaesa-kitchen2.jpg' | asset_url
+  assign herbs = 'rosaesa-herbs2.jpg' | asset_url
+  assign pan = 'rosaesa-pan2.jpg' | asset_url
+  assign hands = 'rosaesa-hands.jpg' | asset_url
+  assign prep = 'rosaesa-prep2.jpg' | asset_url
+  assign table = 'rosaesa-table.jpg' | asset_url
+-%}
+
+<div class="rx" {{ section.shopify_attributes }}>
+  <section class="rx-hero">
+    <div class="rx-hero__copy">
+      <p class="rx-kicker">Rosaesa</p>
+      <h1>Quit plastic boards.</h1>
+      <p>A 304 stainless prep surface. Documented material facts. Honest about knives and nickel.</p>
+      <div class="rx-actions">
+        <a class="rx-btn rx-btn--light" href="#shop">Shop the board →</a>
+        <a class="rx-btn rx-btn--ghost" href="#story">See how it’s used →</a>
+      </div>
+    </div>
+    <div class="rx-hero__media">
+      <img src="{{ hero }}" alt="Overhead view of a cutting board in a kitchen" width="1400" height="1600" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="rx-offers">
+    <p class="rx-offers__label">What you actually get</p>
+    <ul>
+      <li><strong>304</strong><span>Stainless cutting surface</span></li>
+      <li><strong>100 days</strong><span>Money-back guarantee</span></li>
+      <li><strong>Tracked</strong><span>Shipping to AU &amp; US</span></li>
+    </ul>
+    <img src="{{ pan }}" alt="Food in a pan beside a prep board" width="1200" height="900" loading="lazy">
+  </section>
+
+  <section class="rx-cats" id="shop" aria-label="Shop Rosaesa">
+    <a href="#shop">
+      <img src="{{ chop }}" alt="" width="700" height="700" loading="lazy">
+      <span>Cutting board</span>
+    </a>
+    <a href="#shop">
+      <img src="{{ herbs }}" alt="" width="700" height="700" loading="lazy">
+      <span>Everyday prep</span>
+    </a>
+    <a href="#story">
+      <img src="{{ hands }}" alt="" width="700" height="700" loading="lazy">
+      <span>Care</span>
+    </a>
+    <a href="#kitchens">
+      <img src="{{ prep }}" alt="" width="700" height="700" loading="lazy">
+      <span>In the kitchen</span>
+    </a>
+  </section>
+
+  <section class="rx-grid">
+    <header>
+      <h2>The setups</h2>
+      <p>Board, care, or two boards. Not a supplement shelf.</p>
+    </header>
+    <ul>
+      <li>
+        <img src="{{ kitchen }}" alt="A kitchen counter set for prep" width="800" height="800" loading="lazy">
+        <h3>The board</h3>
+        <p>One 304 stainless surface for daily cutting.</p>
+        <a href="#compare">Compare materials →</a>
+      </li>
+      <li>
+        <img src="{{ pan }}" alt="Food cooking in a pan" width="800" height="800" loading="lazy">
+        <h3>Board + care</h3>
+        <p>The board plus a hone-and-cloth kit.</p>
+        <a href="#story">See care notes →</a>
+      </li>
+      <li>
+        <img src="{{ table }}" alt="Food laid out for prep" width="800" height="800" loading="lazy">
+        <h3>Two boards</h3>
+        <p>Separate raw and ready prep.</p>
+        <a href="#compare">Why two surfaces →</a>
+      </li>
+      <li>
+        <img src="{{ chop }}" alt="Chopping vegetables" width="800" height="800" loading="lazy">
+        <h3>Raw-meat prep</h3>
+        <p>Non-porous surface. Wash it. Dry it.</p>
+        <a href="#story">Use and care →</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="rx-split" id="story">
+    <img src="{{ kitchen }}" alt="A working kitchen counter" width="1400" height="1000" loading="lazy">
+    <div>
+      <p class="rx-kicker">The standard</p>
+      <h2>Documented, not just claimed.</h2>
+      <ul>
+        <li>No plastic in the cutting surface — only once the batch is verified.</li>
+        <li>Lab reports go up with a name, number, and date, or they stay off the page.</li>
+        <li>Steel wears knife edges faster than wood. We say that before you buy.</li>
+        <li>304 contains nickel. Ask your doctor if you have a nickel allergy.</li>
+      </ul>
+      <a class="rx-btn rx-btn--red" href="#compare">Read the comparison →</a>
+    </div>
+  </section>
+
+  <section class="rx-feature">
+    <img src="{{ hands }}" alt="Hands preparing food" width="900" height="1100" loading="lazy">
+    <div>
+      <p class="rx-kicker">Knives</p>
+      <h2>Harder on fine edges. Better for a washable surface.</h2>
+      <p>Kitchen knives are much harder than annealed 304, but a steel board still rolls edges faster than wood because the surface does not give. Keep premium Japanese knives on wood. Use this board for the prep you want to wash hard.</p>
+      <a class="rx-btn rx-btn--red" href="#shop">Shop the board →</a>
+    </div>
+  </section>
+
+  <section class="rx-mosaic" id="kitchens" aria-label="Kitchen photos">
+    <h2>In the kitchen</h2>
+    <div class="rx-mosaic__grid">
+      <figure><img src="{{ chop }}" alt="Chopping vegetables" width="800" height="1000" loading="lazy"><figcaption>Vegetables</figcaption></figure>
+      <figure><img src="{{ herbs }}" alt="Herbs on a board" width="800" height="800" loading="lazy"><figcaption>Herbs</figcaption></figure>
+      <figure><img src="{{ prep }}" alt="Ingredients ready to cook" width="800" height="800" loading="lazy"><figcaption>Mise en place</figcaption></figure>
+      <figure><img src="{{ table }}" alt="A table set for cooking" width="800" height="800" loading="lazy"><figcaption>The table</figcaption></figure>
+      <figure><img src="{{ pan }}" alt="Food cooking in a pan" width="800" height="1000" loading="lazy"><figcaption>After the board</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="rx-bleed">
+    <img src="{{ pan }}" alt="A pan on the stove" width="1600" height="900" loading="lazy">
+    <div>
+      <h2>Prep without the plastic.</h2>
+      <a class="rx-btn rx-btn--light" href="#shop">Shop Rosaesa →</a>
+    </div>
+  </section>
+
+  <section class="rx-mail" id="compare">
+    <div>
+      <h2>How it compares</h2>
+      <table>
+        <thead>
+          <tr><th scope="col"> </th><th scope="col">Plastic</th><th scope="col">Wood</th><th scope="col">Rosaesa</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Shedding</th>
+            <td>A 2023 lab study estimated millions of plastic particles a year</td>
+            <td>Can shed wood particles</td>
+            <td>No plastic in the cutting surface, once verified</td>
+          </tr>
+          <tr>
+            <th scope="row">Knife edges</th>
+            <td>Gentler</td>
+            <td>Gentler</td>
+            <td>Wears edges faster than wood</td>
+          </tr>
+          <tr>
+            <th scope="row">Wash</th>
+            <td>Scores and holds smell</td>
+            <td>Hand wash, oil</td>
+            <td>Non-porous. Dishwasher only if verified.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="rx-cite">Shedding figure: Yadav et al., Environ. Sci. Technol. 2023. An estimate from a small lab study, not a health claim.</p>
+    </div>
+  </section>
+
+  <section class="rx-news">
+    {% form 'customer', class: 'rx-news__form' %}
+      <h2>Get the plastic-free kitchen checklist</h2>
+      <p>One email. A room-by-room list. Unsubscribe any time.</p>
+      <input type="hidden" name="contact[tags]" value="newsletter,checklist">
+      <label class="visually-hidden" for="rx-email-{{ section.id }}">Email</label>
+      <input id="rx-email-{{ section.id }}" type="email" name="contact[email]" required placeholder="Email address" autocomplete="email">
+      <button type="submit">Email me the checklist</button>
+    {% endform %}
+  </section>
+</div>
+
+{% stylesheet %}
+  .rx { background: #fcfcfa; color: #1f3438; }
+  .rx-kicker { margin: 0 0 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.75rem; font-weight: 700; color: #e5dac2; }
+  .rx h1, .rx h2, .rx h3 { font-family: var(--font-heading--family); letter-spacing: -0.03em; margin: 0; }
+  .rx h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.92; color: #fcfcfa; max-width: 10ch; }
+  .rx h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; }
+  .rx-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 650; }
+  .rx-btn--light { background: #fcfcfa; color: #1f3438; }
+  .rx-btn--ghost { background: transparent; color: #fcfcfa; border: 1px solid rgba(252,252,250,.45); }
+  .rx-btn--red { background: #b30d26; color: #fcfcfa; }
+
+  .rx-hero { display: grid; background: #6e1020; align-items: stretch; }
+  @media (min-width: 900px) {
+    .rx-hero { grid-template-columns: 1.05fr 0.95fr; min-height: calc(100vh - 96px); }
+    .rx-hero__copy, .rx-hero__media { min-height: calc(100vh - 96px); }
+  }
+  .rx-hero__copy { padding: 64px 32px 56px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .rx-hero__copy > p:not(.rx-kicker) { color: #f4efe6; max-width: 34rem; font-size: 1.125rem; line-height: 1.5; }
+  .rx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .rx-hero__media, .rx-cats a, .rx-grid li, .rx-bleed { background: #1f3438; }
+  .rx-hero__media { min-height: 420px; position: relative; }
+  .rx-hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rx-cats img, .rx-grid img, .rx-split img, .rx-feature img, .rx-mosaic img, .rx-bleed img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .rx-offers { display: grid; gap: 16px; padding: 28px 20px; background: #f6f1e8; align-items: center; }
+  @media (min-width: 900px) { .rx-offers { grid-template-columns: 180px 1fr 280px; padding: 36px 40px; } }
+  .rx-offers__label { margin: 0; font-weight: 700; }
+  .rx-offers ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; }
+  .rx-offers li { background: #fff; border-radius: 18px; padding: 18px 12px; text-align: center; }
+  .rx-offers strong { display: block; color: #b30d26; font-family: var(--font-heading--family); font-size: clamp(1.05rem, 4.4vw, 1.6rem); white-space: nowrap; }
+  .rx-offers span { display: block; font-size: 0.85rem; margin-top: 4px; }
+  .rx-offers img { width: 100%; height: 160px; object-fit: cover; border-radius: 18px; }
+
+  .rx-cats { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 800px) { .rx-cats { grid-template-columns: repeat(4, 1fr); } }
+  .rx-cats a { position: relative; display: block; min-height: 280px; color: #fff; text-decoration: none; overflow: hidden; }
+  .rx-cats img { position: absolute; inset: 0; }
+  .rx-cats span, .rx-mosaic figcaption { position: absolute; left: 12px; bottom: 12px; z-index: 1; color: #fcfcfa; font-weight: 700; background: rgba(31, 52, 56, 0.82); padding: 6px 10px; border-radius: 4px; }
+
+  .rx-grid, .rx-mail, .rx-split, .rx-feature { max-width: 1200px; margin: 0 auto; padding: 56px 20px; }
+  .rx-grid header p { margin: 8px 0 0; }
+  .rx-grid ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 16px; }
+  @media (min-width: 800px) { .rx-grid ul { grid-template-columns: repeat(4, 1fr); } }
+  .rx-grid li { background: #fff; padding-bottom: 16px; }
+  .rx-grid img { aspect-ratio: 1; }
+  .rx-grid h3, .rx-grid p, .rx-grid a { margin-left: 4px; margin-right: 4px; }
+  .rx-grid h3 { margin-top: 14px; margin-bottom: 6px; font-size: 1.25rem; }
+  .rx-grid p { margin-bottom: 10px; font-size: 0.95rem; line-height: 1.45; }
+  .rx-grid a { color: #b30d26; font-weight: 700; text-decoration: none; }
+
+  .rx-split, .rx-feature { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) {
+    .rx-split, .rx-feature { grid-template-columns: 1.1fr 0.9fr; padding-inline: 20px; }
+    .rx-feature { grid-template-columns: 0.8fr 1.2fr; }
+  }
+  .rx-split img, .rx-feature img { border-radius: 8px; max-height: 560px; }
+  .rx-split .rx-kicker, .rx-feature .rx-kicker { color: #b30d26; }
+  .rx-split ul { padding-left: 18px; line-height: 1.5; }
+  .rx-split p, .rx-feature p { line-height: 1.5; }
+
+  .rx-mosaic { padding: 20px 20px 56px; max-width: 1200px; margin: 0 auto; }
+  .rx-mosaic__grid { margin-top: 16px; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 800px) { .rx-mosaic__grid { grid-template-columns: 1.2fr 1fr 1fr; } }
+  .rx-mosaic figure { margin: 0; position: relative; }
+  .rx-mosaic img { aspect-ratio: 4/5; border-radius: 8px; }
+  .rx-mail { overflow-x: auto; }
+
+  .rx-bleed { position: relative; min-height: 460px; }
+  .rx-bleed img { position: absolute; inset: 0; }
+  .rx-bleed div { position: relative; z-index: 1; min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 40px 28px; background: linear-gradient(transparent, rgba(31,52,56,.55)); color: #fff; }
+  .rx-bleed h2 { color: #fff; }
+
+  .rx-mail { background: #f6f1e8; max-width: none; }
+  .rx-mail table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.92rem; background: #fff; }
+  .rx-mail th, .rx-mail td { text-align: left; padding: 12px; border-bottom: 1px solid #e5dac2; vertical-align: top; }
+  .rx-mail thead th { background: #1f3438; color: #fcfcfa; }
+  .rx-cite { font-size: 0.8rem; opacity: 0.7; }
+  .rx-news { background: #fcfcfa; padding: 64px 20px 80px; text-align: center; }
+  .rx-news__form { max-width: 520px; margin: 0 auto; display: grid; gap: 12px; }
+  .rx-news input[type="email"] { min-height: 48px; border-radius: 999px; border: 1px solid #1f3438; padding: 0 16px; }
+  .rx-news button { min-height: 48px; border: 0; border-radius: 999px; background: #b30d26; color: #fff; font-weight: 700; cursor: pointer; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rosaesa landing",
+  "tag": "section",
+  "class": "rosaesa-landing",
+  "settings": [],
+  "presets": [
+    { "name": "Rosaesa landing", "category": "Rosaesa" }
+  ]
+}
+{% endschema %}

@@ -34,7 +34,7 @@
   style="
     {% render 'size-style', settings: block_settings %}
     {% render 'spacing-style', settings: block_settings %}
-    --font-family: var(--font-body--family);
+    --font-family: var(--font-heading--family);
     --font-style: var(--font-body--style);
     --font-weight: 600;
   "
@@ -55,14 +55,7 @@
     {% endif %}
     data-testid="header-logo"
   >
-    {% render 'image',
-      image: settings.logo,
-      class: 'header-logo__image',
-      height: settings.logo_height,
-      alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
-      style: logo_style
-    %}
+    <span class="header-logo__wordmark">Rosaesa</span>
   </span>
 
   {% if use_inverse_logo %}
@@ -70,14 +63,7 @@
       class="header-logo__transparent-header-image-container"
       data-testid="header-logo-inverse"
     >
-      {% render 'image',
-        image: inverse_logo,
-        class: 'header-logo__image',
-        height: settings.logo_height,
-        alt_text_fallback: alt_text_fallback,
-        text_fallback: shop.name,
-        style: inverse_logo_style
-      %}
+      <span class="header-logo__wordmark">Rosaesa</span>
     </span>
   {% endif %}
 </a>

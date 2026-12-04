@@ -4,6 +4,35 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-11-25 — Store note, theme install reverted
+
+**Status:** Development theme uploaded to mav6yr-rp was deleted. Local preview is back on the previous dev shop.
+
+- mav6yr-rp.myshopify.com is the Rosaea shop. Connector only. Do not theme-push or theme-dev there unless asked.
+- Removed development theme **Development (2127b0-LAPTOP-JUPLDQN7)** (#192327024915) from that shop.
+- Left in place: live **main theme** (#190535106835) and unpublished **Refresh** (#190569546003).
+- Local `SHOPIFY_FLAG_STORE` is `d0np9p-i0.myshopify.com` again so theme dev stays on the previous development theme.
+
+---
+
+## 2026-11-24 — Photo homepage in the Caraway scroll
+
+**Status:** Local preview updated. Not committed.
+
+### What changed
+- Homepage is now one photo layout (`sections/rosaesa-landing.liquid`) in Caraway’s order: dark hero, offer row, category photos, setup cards, lifestyle splits, mosaic, full-bleed image, comparison, email.
+- Kitchen photos live in `assets/rosaesa-*.jpg` (hero eager, the rest lazy).
+- Footer copyright reads Rosaesa. Homepage does not render the Pharma Pak catalog.
+- `shopify theme check --fail-level error` → 0 errors (27 existing warnings).
+
+### Verified
+- http://127.0.0.1:9292 at 1440px and 375px: hero, offer row, category strip, and setup cards render with photos. No gummy/supplement copy in the page tree.
+
+### Not tested
+- Lighthouse. Real Rosaesa SKUs (cards are editorial until products exist). Store admin name is still Pharma Pak.
+
+---
+
 ## 2026-11-24 — Schema fix + Caraway-inspired homepage
 
 **Status:** Upload errors fixed; development theme push succeeded

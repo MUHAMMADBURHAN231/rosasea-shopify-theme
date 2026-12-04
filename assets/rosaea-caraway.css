@@ -49,6 +49,22 @@ a.button-secondary:hover {
   opacity: 0.88;
 }
 
+.header-logo__wordmark {
+  font-family: var(--font-heading--family);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #1f3438;
+  line-height: 1;
+}
+
+/* Hide this shop's unrelated catalog menu (Pharma Pak). */
+#header-group nav[aria-label='Primary'],
+#header-group .header-menu,
+#header-group header-menu {
+  display: none !important;
+}
+
 /* Announcement = Caraway burgundy strip */
 .announcement-bar.color-custom-rosaea-red,
 .announcement-bar.rosaea-announce-red,

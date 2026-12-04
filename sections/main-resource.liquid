@@ -1,0 +1,151 @@
+{%- comment -%}
+  Minimal functional output for every core template until the DESIGN.md page builds
+  (steps 3-5) replace it. Semantic markup only; uses base.css classes and tokens.
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    {%- case template.name -%}
+      {%- when 'product' -%}
+        <h1 class="type-headline-sm">{{ product.title | escape }}</h1>
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        <p>
+          {%- if variant.compare_at_price > variant.price -%}
+            <s class="price price--compare">{{ variant.compare_at_price | money }}</s>
+            <span class="price price--sale">{{ variant.price | money }}</span>
+          {%- else -%}
+            <span class="price">{{ variant.price | money }}</span>
+          {%- endif -%}
+        </p>
+        {%- form 'product', product, class: 'stack-md' -%}
+          {%- if product.has_only_default_variant -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+          {%- else -%}
+            <div class="field">
+              <label class="field__label" for="Variant-{{ section.id }}">{{ 'products.variant' | t }}</label>
+              <select class="input-pill" id="Variant-{{ section.id }}" name="id">
+                {%- for v in product.variants -%}
+                  <option value="{{ v.id }}" {% if v == variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>
+                    {{ v.title | escape }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+          <button type="submit" class="button button--atc" {% unless variant.available %}disabled{% endunless %}>
+            {%- if variant.available -%}
+              {{ 'products.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.sold_out' | t }}
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+        {%- if product.description != blank -%}
+          <div class="rte type-body-sm">{{ product.description }}</div>
+        {%- endif -%}
+
+      {%- when 'collection' -%}
+        <h1 class="type-headline-lg">{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="rte">{{ collection.description }}</div>
+        {%- endif -%}
+        {%- paginate collection.products by 24 -%}
+          <ul role="list" class="stack-sm">
+            {%- for item in collection.products -%}
+              <li><a class="link" href="{{ item.url }}">{{ item.title | escape }}</a> <span class="price">{{ item.price | money }}</span></li>
+            {%- else -%}
+              <li>{{ 'collections.empty' | t }}</li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+        {%- endpaginate -%}
+
+      {%- when 'list-collections' -%}
+        <h1 class="type-headline-lg">{{ 'collections.all_title' | t }}</h1>
+        <ul role="list" class="stack-sm">
+          {%- for item in collections -%}
+            <li><a class="link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+
+      {%- when 'blog' -%}
+        <h1 class="type-headline-lg">{{ blog.title | escape }}</h1>
+        {%- paginate blog.articles by 12 -%}
+          <ul role="list" class="stack-sm">
+            {%- for article in blog.articles -%}
+              <li><a class="link" href="{{ article.url }}">{{ article.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+        {%- endpaginate -%}
+
+      {%- when 'article' -%}
+        <h1 class="type-headline-lg">{{ article.title | escape }}</h1>
+        <p class="type-label-sm text-muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+        <div class="rte">{{ article.content }}</div>
+
+      {%- when 'page' -%}
+        <h1 class="type-headline-lg">{{ page.title | escape }}</h1>
+        <div class="rte">{{ page.content }}</div>
+
+      {%- when 'search' -%}
+        <h1 class="type-headline-lg">{{ 'search.title' | t }}</h1>
+        <form action="{{ routes.search_url }}" method="get" role="search">
+          <label class="search-pill">
+            <span class="visually-hidden">{{ 'search.label' | t }}</span>
+            <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.label' | t }}">
+          </label>
+        </form>
+        {%- if search.performed -%}
+          <p class="text-muted">{{ 'search.results_count' | t: count: search.results_count }}</p>
+          <ul role="list" class="stack-sm">
+            {%- for item in search.results -%}
+              <li><a class="link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+      {%- when '404' -%}
+        <h1 class="type-headline-lg">{{ 'general.404_title' | t }}</h1>
+        <p>{{ 'general.404_body' | t }}</p>
+        <p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></p>
+
+      {%- when 'cart' -%}
+        <h1 class="type-headline-lg">{{ 'cart.title' | t }}</h1>
+        {%- if cart.item_count > 0 -%}
+          <form action="{{ routes.cart_url }}" method="post" class="stack-lg">
+            <ul role="list" class="stack-md">
+              {%- for item in cart.items -%}
+                <li class="stack-xs">
+                  <a class="link" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="type-label-sm text-muted">{{ item.variant.title | escape }}</p>
+                  {%- endunless -%}
+                  <div class="field">
+                    <label class="field__label" for="Qty-{{ item.key }}">{{ 'cart.quantity' | t }}</label>
+                    <input class="input-pill" id="Qty-{{ item.key }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                  </div>
+                  <span class="price">{{ item.final_line_price | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <hr class="hairline">
+            <p class="price">{{ 'cart.subtotal' | t }}: {{ cart.total_price | money_with_currency }}</p>
+            <button type="submit" name="update" class="button button--secondary">{{ 'cart.update' | t }}</button>
+            <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+          </form>
+        {%- else -%}
+          <p>{{ 'cart.empty' | t }}</p>
+          <p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></p>
+        {%- endif -%}
+    {%- endcase -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main content",
+  "tag": "section",
+  "class": "section-main-resource",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,369 @@
+{%- comment -%}
+  Internal styleguide (/pages/styleguide). Shows every DESIGN.md token, type style,
+  button and form control. Sample copy comes from docs/PRD.md and docs/CLAIMS_REGISTER.md.
+{%- endcomment -%}
+{%- liquid
+  assign colors = 'primary|#1F3438|on-primary|Text, headings, dark buttons;on-primary|#FCFCFA|primary|Text on ink;surface|#FCFCFA|primary|Page background;surface-alt|#F4F3EC|primary|Footer, transparency, FAQ bands;surface-butter|#F7E6C1|primary|Warm feature band;surface-butter-50|#FBF3E0|primary|FAQ band tint;surface-mint|#DAE4DF|primary|Bento tiles;sand|#E5DAC2|primary|Secondary button;brand|#4F6B58|on-brand|Split panels, eyebrow tags;brand-deep|#2F4A3E|on-brand|Announcement and trust bars;on-brand|#FCFCFA|brand-deep|Text on sage;action|#EDB23A|on-action|Add to Cart only;on-action|#1F3438|action|Text on amber;sale|#B3261E|on-sale|Sale price, Save pill, badges;on-sale|#FCFCFA|sale|Text on sale;muted|#5C6B6E|surface|Secondary text, captions;hairline|#D9D6CC|primary|Dividers, rules, borders;skeleton|#F2F2F0|primary|Loading placeholders;error|#B3261E|on-sale|Form errors;success|#2E7D4F|on-sale|Form success' | split: ';'
+  assign type_styles = 'display-xl|Newsreader 400 · 68/84 desktop · 40/48 mobile · -0.01em|Documented, not just claimed.~display-lg|Newsreader 400 · 48/64 desktop · 34/42 mobile|Proof you can read~headline-lg|Newsreader 400 · 36/48 desktop · 28/36 mobile|Honest trade-offs~headline-md|Newsreader 400 · 32/44 desktop · 26/34 mobile|Built to last, easy to clean~headline-sm|Newsreader 400 · 28/40 desktop · 24/32 mobile|Proof you can read~title-md|Inter 500 · 20/28|Honest trade-offs~body-md|Inter 400 · 16/24|Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster.~body-sm|Inter 400 · 14/20|Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.~label-md|Inter 500 · 14/20|See material facts~label-sm|Inter 400 · 12/16|304 stainless contains nickel.~eyebrow|Inter 400 · 16/24 · 0.1em · uppercase|Why we made this' | split: '~'
+  assign spaces = 'xxs|4px;xs|8px;sm|12px;md|16px;lg|24px;xl|32px;xxl|48px;section-y-mobile|48px;section-y-desktop|72px;gutter-mobile|16px;gutter-desktop|24px' | split: ';'
+  assign radii = 'none|0px;xs|4px;sm|8px;lg|24px;full|9999px' | split: ';'
+  assign bands = 'surface|primary;surface-alt|primary;surface-butter|primary;surface-butter-50|primary;surface-mint|primary;brand|on-brand;brand-deep|on-brand' | split: ';'
+  assign slots = 'hero-split|4x3-4x5|4:3 / 4:5;category-tile|1x1|1:1;product-card|1x1|1:1;transparency|3x4|3:4;pdp-gallery|1x1|1:1;why-card|1x1|1:1;bento-main|4x5|4:5;value-grid|1x1|1:1;ugc|9x16|9:16;video-band|16x9-4x5|16:9 / 4:5' | split: ';'
+  assign motions = 'state-change|150ms|ease-out|Button and link hover;surface-enter|250ms|cubic-bezier(0.2, 0, 0, 1)|Accordion open, drawer in;surface-exit|200ms|ease-in|Accordion close, drawer out' | split: ';'
+  assign sample_product = collections.all.products.first
+-%}
+
+<div class="sg">
+  <header class="section band--alt">
+    <div class="container-wide stack-sm">
+      <p class="type-eyebrow">Styleguide</p>
+      <h1 class="type-display-xl">Rosaea Editorial Kitchen</h1>
+      <p class="type-body-md text-muted">Every token, type style, button and form control from DESIGN.md.</p>
+    </div>
+  </header>
+
+  {%- comment -%} Colours {%- endcomment -%}
+  <section class="section" aria-labelledby="sg-colors">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-colors" class="type-headline-md">Colours</h2>
+      <ul role="list" class="sg-grid">
+        {%- for entry in colors -%}
+          {%- assign c = entry | split: '|' -%}
+          <li class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--color-{{ c[0] }}); color: var(--color-{{ c[2] }});">
+              <span class="type-title-md">Aa</span>
+            </div>
+            <div class="stack-xs">
+              <p class="type-label-md">{{ c[0] }}</p>
+              <p class="type-label-sm text-muted"><code>--color-{{ c[0] }}</code> · {{ c[1] }}</p>
+              <p class="type-label-sm text-muted">{{ c[3] }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+        <li class="sg-swatch">
+          <div class="sg-swatch__chip backdrop"></div>
+          <div class="stack-xs">
+            <p class="type-label-md">backdrop</p>
+            <p class="type-label-sm text-muted"><code>--color-backdrop</code> · ink 40%</p>
+            <p class="type-label-sm text-muted">Drawer and modal backdrop</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Typography {%- endcomment -%}
+  <section class="section band--surface section--same-bg" aria-labelledby="sg-type">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-type" class="type-headline-md">Typography</h2>
+      <ul role="list" class="sg-type">
+        {%- for entry in type_styles -%}
+          {%- assign t = entry | split: '|' -%}
+          <li class="sg-type__row">
+            <div class="stack-xs">
+              <p class="type-label-md">{{ t[0] }}</p>
+              <p class="type-label-sm text-muted">{{ t[1] }}</p>
+            </div>
+            <p class="type-{{ t[0] }}">{{ t[2] }}</p>
+          </li>
+        {%- endfor -%}
+        <li class="sg-type__row">
+          <div class="stack-xs">
+            <p class="type-label-md">price</p>
+            <p class="type-label-sm text-muted">body-md 500 · compare-at muted + strikethrough · sale in sale red</p>
+          </div>
+          {%- if sample_product != blank -%}
+            {%- assign v = sample_product.selected_or_first_available_variant -%}
+            <p class="sg-row">
+              {%- if v.compare_at_price > v.price -%}
+                <s class="price price--compare">{{ v.compare_at_price | money }}</s>
+                <span class="price price--sale">{{ v.price | money }}</span>
+                <span class="pill-save">Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</span>
+              {%- else -%}
+                <span class="price">{{ v.price | money }}</span>
+              {%- endif -%}
+            </p>
+          {%- else -%}
+            <p class="type-label-sm text-muted">No product in the store yet, so the price block is hidden.</p>
+          {%- endif -%}
+        </li>
+        <li class="sg-type__row">
+          <div class="stack-xs">
+            <p class="type-label-md">links</p>
+            <p class="type-label-sm text-muted">Underline offset 3px · text CTAs end with an arrow</p>
+          </div>
+          <p class="sg-row">
+            <a class="link" href="#sg-type">Inline link</a>
+            <a class="link-cta" href="#sg-type">See material facts →</a>
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Spacing, radius, motion {%- endcomment -%}
+  <section class="section band--alt" aria-labelledby="sg-space">
+    <div class="container-wide sg-cols">
+      <div class="stack-lg">
+        <h2 id="sg-space" class="type-headline-md">Spacing</h2>
+        <ul role="list" class="stack-sm">
+          {%- for entry in spaces -%}
+            {%- assign s = entry | split: '|' -%}
+            <li class="sg-space">
+              <span class="type-label-sm sg-space__name"><code>--space-{{ s[0] }}</code> {{ s[1] }}</span>
+              <span class="sg-space__bar" style="width: var(--space-{{ s[0] }});"></span>
+            </li>
+          {%- endfor -%}
+          <li class="type-label-sm text-muted">container-narrow 720px · container-wide 1200px</li>
+        </ul>
+      </div>
+      <div class="stack-xl">
+        <div class="stack-lg">
+          <h2 class="type-headline-md">Radius</h2>
+          <ul role="list" class="sg-row">
+            {%- for entry in radii -%}
+              {%- assign r = entry | split: '|' -%}
+              <li class="stack-xs">
+                <div class="sg-radius" style="border-radius: var(--radius-{{ r[0] }});"></div>
+                <p class="type-label-sm"><code>{{ r[0] }}</code> {{ r[1] }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div class="stack-lg">
+          <h2 class="type-headline-md">Motion</h2>
+          <ul role="list" class="stack-sm">
+            {%- for entry in motions -%}
+              {%- assign m = entry | split: '|' -%}
+              <li class="type-body-sm"><span class="type-label-md">{{ m[0] }}</span> · {{ m[1] }} {{ m[2] }} <span class="text-muted">· {{ m[3] }}</span></li>
+            {%- endfor -%}
+            <li class="type-label-sm text-muted">All set to 0ms under prefers-reduced-motion.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Buttons {%- endcomment -%}
+  <section class="section" aria-labelledby="sg-buttons">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-buttons" class="type-headline-md">Buttons</h2>
+      <div class="sg-cols">
+        <div class="stack-md">
+          <p class="type-label-sm text-muted">On surface · 48px pill · hover darkens 6%</p>
+          <div class="sg-row">
+            <a class="button" href="#sg-buttons">See material facts</a>
+          </div>
+          <div class="sg-atc">
+            <p class="type-label-sm text-muted">button-atc · amber, Add to Cart only</p>
+            <button class="button button--atc" type="button">Add to cart</button>
+          </div>
+        </div>
+        <div class="band--brand-deep on-dark sg-panel stack-md">
+          <p class="type-label-sm">On brand-deep panel · secondary sand + primary</p>
+          <div class="sg-row">
+            <a class="button button--secondary" href="#sg-buttons">See material facts</a>
+            <a class="button" href="#sg-buttons">Honest trade-offs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Tags and badges {%- endcomment -%}
+  <section class="section band--alt" aria-labelledby="sg-tags">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-tags" class="type-headline-md">Tags and badges</h2>
+      <div class="sg-row sg-row--top">
+        <div class="stack-xs">
+          <span class="pill-save">Save</span>
+          <p class="type-label-sm text-muted">pill-save · amount comes from compare-at price</p>
+        </div>
+        <div class="stack-xs">
+          <span class="badge-circle">304 stainless</span>
+          <p class="type-label-sm text-muted">badge-circle · 104px</p>
+        </div>
+        <div class="stack-xs">
+          <div class="band--brand on-dark sg-panel sg-panel--tight"><span class="tag-eyebrow">Why we made this</span></div>
+          <p class="type-label-sm text-muted">tag-eyebrow · on brand panel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Form controls {%- endcomment -%}
+  <section class="section" aria-labelledby="sg-forms">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-forms" class="type-headline-md">Form controls</h2>
+      <div class="sg-cols">
+        <div class="stack-lg">
+          <div class="field">
+            <label class="field__label" for="sg-email">Email</label>
+            <input class="input-pill" id="sg-email" type="email" placeholder="you@example.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-email-error">Email (error state)</label>
+            <input class="input-pill" id="sg-email-error" type="email" value="not-an-email" aria-invalid="true" aria-describedby="sg-email-error-msg" autocomplete="off">
+            <p class="field__error" id="sg-email-error-msg">Enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-newsletter">Newsletter (input-pill + round arrow submit)</label>
+            <div class="input-submit">
+              <input class="input-pill" id="sg-newsletter" type="email" placeholder="Email address" autocomplete="off">
+              <button class="input-submit__button" type="button" aria-label="Subscribe">{% render 'icon', name: 'arrow-right' %}</button>
+            </div>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" checked>
+            <span>Checkbox · 4px radius</span>
+          </label>
+        </div>
+        <div class="stack-lg">
+          <div class="field">
+            <span class="field__label" id="sg-search-label">Search pill · 32px</span>
+            <label class="search-pill">
+              {% render 'icon', name: 'search' %}
+              <span class="visually-hidden">Search</span>
+              <input type="search" placeholder="Search for… cutting board" aria-describedby="sg-search-label">
+            </label>
+          </div>
+          <div>
+            <fieldset class="variant-pills">
+              <legend class="field__label">Variant pills · active has a 2px ink border</legend>
+              <label class="variant-pill"><input type="radio" name="sg-variant" value="a" checked><span>Option A</span></label>
+              <label class="variant-pill"><input type="radio" name="sg-variant" value="b"><span>Option B</span></label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Accordion + checklist {%- endcomment -%}
+  <section class="section band--butter-50" aria-labelledby="sg-accordion">
+    <div class="container-wide sg-cols">
+      <div class="stack-lg">
+        <h2 id="sg-accordion" class="type-headline-md">Accordion</h2>
+        <div class="accordion accordion--faq">
+          <details class="accordion__item" open>
+            <summary class="accordion__summary">Knife care {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
+            <div class="accordion__content">Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</div>
+          </details>
+          <details class="accordion__item">
+            <summary class="accordion__summary">Nickel {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
+            <div class="accordion__content">304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</div>
+          </details>
+          <details class="accordion__item">
+            <summary class="accordion__summary">Cleaning {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
+            <div class="accordion__content">Non-porous surface is easy to clean.</div>
+          </details>
+        </div>
+      </div>
+      <div class="stack-lg">
+        <h2 class="type-headline-md">Checklist</h2>
+        <ul role="list" class="checklist">
+          <li class="checklist__item">{% render 'icon', name: 'check-circle', class: 'checklist__icon' %}<span>Documented, not just claimed</span></li>
+          <li class="checklist__item">{% render 'icon', name: 'check-circle', class: 'checklist__icon' %}<span>Honest trade-offs, including knife wear</span></li>
+          <li class="checklist__item">{% render 'icon', name: 'check-circle', class: 'checklist__icon' %}<span>Non-porous surface is easy to clean</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Bands {%- endcomment -%}
+  <section aria-labelledby="sg-bands">
+    <div class="container-wide section">
+      <h2 id="sg-bands" class="type-headline-md">Bands</h2>
+    </div>
+    {%- for entry in bands -%}
+      {%- assign b = entry | split: '|' -%}
+      <div class="sg-band" style="background: var(--color-{{ b[0] }}); color: var(--color-{{ b[1] }});">
+        <div class="container-wide type-label-md">{{ b[0] }}</div>
+      </div>
+    {%- endfor -%}
+  </section>
+
+  {%- comment -%} Image slots {%- endcomment -%}
+  <section class="section" aria-labelledby="sg-slots">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-slots" class="type-headline-md">Image slots</h2>
+      <p class="type-body-sm text-muted">Skeleton placeholders with the slot name show in development only. In production a section with a missing image is hidden.</p>
+      <ul role="list" class="sg-grid sg-grid--slots">
+        {%- for entry in slots -%}
+          {%- assign s = entry | split: '|' -%}
+          <li class="stack-xs">
+            <div class="media media--rounded media--{{ s[1] }}"><span class="media__slot-name">{{ s[0] }}</span></div>
+            <p class="type-label-sm text-muted">{{ s[2] }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Elevation {%- endcomment -%}
+  <section class="section band--alt" aria-labelledby="sg-elevation">
+    <div class="container-wide stack-lg">
+      <h2 id="sg-elevation" class="type-headline-md">Elevation</h2>
+      <p class="type-body-sm text-muted">Flat by default. Only the cart drawer and modals get the overlay shadow on a 40% ink backdrop.</p>
+      <div class="backdrop sg-panel">
+        <div class="surface-overlay sg-panel stack-xs">
+          <p class="type-title-md">Overlay surface</p>
+          <p class="type-label-sm text-muted"><code>--shadow-overlay</code> 0 8px 32px ink 16%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% stylesheet %}
+  .sg code { font-family: inherit; }
+  .sg-grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-xxl) * 3), 1fr));
+  }
+  .sg-grid--slots { align-items: end; }
+  .sg-swatch { display: grid; gap: var(--space-sm); align-content: start; }
+  .sg-swatch__chip {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    border: var(--border-hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+  }
+  .sg-type { display: grid; }
+  .sg-type__row {
+    display: grid;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+    border-bottom: var(--border-hairline) solid var(--color-hairline);
+  }
+  .sg-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+  .sg-row--top { align-items: flex-start; gap: var(--space-xl); }
+  .sg-cols { display: grid; gap: var(--space-xxl); }
+  .sg-atc { display: grid; gap: var(--space-xs); max-width: calc(var(--space-container-narrow) / 2); }
+  .sg-panel { padding: var(--space-xl); border-radius: var(--radius-sm); }
+  .sg-panel--tight { padding: var(--space-md); }
+  .sg-space { display: grid; grid-template-columns: calc(var(--space-xxl) * 4) 1fr; align-items: center; gap: var(--space-md); }
+  .sg-space__bar { display: block; height: var(--space-xs); background: var(--color-brand); }
+  .sg-radius {
+    width: var(--space-xxl);
+    height: var(--space-xxl);
+    background: var(--color-surface-mint);
+    border: var(--border-hairline) solid var(--color-brand);
+  }
+  .sg-band { padding-block: var(--space-md); }
+
+  @media screen and (min-width: 750px) {
+    .sg-type__row { grid-template-columns: calc(var(--space-container-narrow) / 2) 1fr; align-items: baseline; }
+    .sg-cols { grid-template-columns: 1fr 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Styleguide",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

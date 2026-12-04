@@ -1,0 +1,118 @@
+{%- comment -%} Classic customer account templates (used only if legacy accounts are enabled). {%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    {%- case template.name -%}
+      {%- when 'customers/login' -%}
+        <h1 class="type-headline-lg">{{ 'customer.login.title' | t }}</h1>
+        {%- form 'customer_login', class: 'stack-md' -%}
+          {{ form.errors | default_errors }}
+          <div class="field">
+            <label class="field__label" for="CustomerEmail">{{ 'customer.email' | t }}</label>
+            <input class="input-pill" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="CustomerPassword">{{ 'customer.password' | t }}</label>
+            <input class="input-pill" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+          </div>
+          <button class="button" type="submit">{{ 'customer.login.submit' | t }}</button>
+        {%- endform -%}
+        {%- form 'recover_customer_password', class: 'stack-md' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="field__success" role="status">{{ 'customer.recover.success' | t }}</p>
+          {%- endif -%}
+          <div class="field">
+            <label class="field__label" for="RecoverEmail">{{ 'customer.recover.title' | t }}</label>
+            <input class="input-pill" type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+          </div>
+          <button class="button button--secondary" type="submit">{{ 'customer.recover.submit' | t }}</button>
+        {%- endform -%}
+        <p><a class="link" href="{{ routes.account_register_url }}">{{ 'customer.register.title' | t }}</a></p>
+
+      {%- when 'customers/register' -%}
+        <h1 class="type-headline-lg">{{ 'customer.register.title' | t }}</h1>
+        {%- form 'create_customer', class: 'stack-md' -%}
+          {{ form.errors | default_errors }}
+          <div class="field">
+            <label class="field__label" for="RegisterFirst">{{ 'customer.first_name' | t }}</label>
+            <input class="input-pill" type="text" name="customer[first_name]" id="RegisterFirst" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label class="field__label" for="RegisterLast">{{ 'customer.last_name' | t }}</label>
+            <input class="input-pill" type="text" name="customer[last_name]" id="RegisterLast" autocomplete="family-name">
+          </div>
+          <div class="field">
+            <label class="field__label" for="RegisterEmail">{{ 'customer.email' | t }}</label>
+            <input class="input-pill" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="RegisterPassword">{{ 'customer.password' | t }}</label>
+            <input class="input-pill" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required>
+          </div>
+          <button class="button" type="submit">{{ 'customer.register.submit' | t }}</button>
+        {%- endform -%}
+
+      {%- when 'customers/reset_password', 'customers/activate_account' -%}
+        {%- if template.name == 'customers/reset_password' -%}
+          {%- assign form_type = 'reset_customer_password' -%}
+        {%- else -%}
+          {%- assign form_type = 'activate_customer_password' -%}
+        {%- endif -%}
+        <h1 class="type-headline-lg">{{ 'customer.reset.title' | t }}</h1>
+        {%- form form_type, class: 'stack-md' -%}
+          {{ form.errors | default_errors }}
+          <div class="field">
+            <label class="field__label" for="NewPassword">{{ 'customer.password' | t }}</label>
+            <input class="input-pill" type="password" name="customer[password]" id="NewPassword" autocomplete="new-password" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ConfirmPassword">{{ 'customer.password_confirm' | t }}</label>
+            <input class="input-pill" type="password" name="customer[password_confirmation]" id="ConfirmPassword" autocomplete="new-password" required>
+          </div>
+          <button class="button" type="submit">{{ 'customer.reset.submit' | t }}</button>
+        {%- endform -%}
+
+      {%- when 'customers/account' -%}
+        <h1 class="type-headline-lg">{{ 'customer.account.title' | t }}</h1>
+        <p><a class="link" href="{{ routes.account_logout_url }}">{{ 'customer.account.logout' | t }}</a></p>
+        <h2 class="type-headline-sm">{{ 'customer.account.orders' | t }}</h2>
+        {%- paginate customer.orders by 20 -%}
+          <ul role="list" class="stack-sm">
+            {%- for order in customer.orders -%}
+              <li><a class="link" href="{{ order.customer_url }}">{{ order.name }}</a> &middot; {{ order.created_at | time_tag: format: 'date' }} &middot; {{ order.total_price | money }}</li>
+            {%- else -%}
+              <li>{{ 'customer.account.no_orders' | t }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endpaginate -%}
+        <p><a class="link" href="{{ routes.account_addresses_url }}">{{ 'customer.addresses.title' | t }}</a></p>
+
+      {%- when 'customers/order' -%}
+        <h1 class="type-headline-lg">{{ order.name }}</h1>
+        <p class="text-muted">{{ order.created_at | time_tag: format: 'date' }}</p>
+        <ul role="list" class="stack-sm">
+          {%- for line in order.line_items -%}
+            <li>{{ line.title | escape }} &times; {{ line.quantity }} &middot; {{ line.final_line_price | money }}</li>
+          {%- endfor -%}
+        </ul>
+        <p class="price">{{ order.total_price | money_with_currency }}</p>
+        <p><a class="link" href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a></p>
+
+      {%- when 'customers/addresses' -%}
+        <h1 class="type-headline-lg">{{ 'customer.addresses.title' | t }}</h1>
+        <ul role="list" class="stack-md">
+          {%- for address in customer.addresses -%}
+            <li>{{ address | format_address }}</li>
+          {%- endfor -%}
+        </ul>
+        <p><a class="link" href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a></p>
+    {%- endcase -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

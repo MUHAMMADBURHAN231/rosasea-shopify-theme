@@ -4,6 +4,44 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-04 — Rebuild step 1: tokens, fonts, styleguide
+
+**Branch:** `rebuild/from-scratch` (Horizon left untouched on `main`)
+**Store:** `mav6yr-rp.myshopify.com`. Storefront `<title>` reads **Rosaea**. The user named it as the dev store on 2026-12-04. `theme dev` uses development theme #192659816723 only; the live theme was not touched.
+**Status:** Step 1 done locally. Waiting for review.
+
+### What changed
+- Snapshot commit of the pre-rebuild working tree (Horizon edits, DESIGN.md, untracked sections). The `rosaesa-*.jpg` photos moved to `docs/photos/`.
+- Removed Horizon `sections/`, `blocks/`, `snippets/`, `assets/`, templates, locales and config. Rewrote the minimum OS 2.0 skeleton from scratch: `layout/theme.liquid`, `layout/password.liquid`, `config/settings_schema.json` (theme_info + logo/favicon), `config/settings_data.json`, `locales/en.default.json`, and every required template. They render through `main-resource`, `main-customer` and `main-password`, which steps 3–5 will replace.
+- `snippets/css-variables.liquid` covers every DESIGN.md token: `--color-*`, `--font-*` (mobile scale by default, desktop at ≥750px), `--space-*`, `--radius-*`, `--motion-*`, `--shadow-overlay`, plus component sizes (button 48, input 44, search 32, badge 104, header rows 28/44/34, trust bar 56/48, drawer 420).
+- Self-hosted fonts from Fontsource (OFL): `assets/newsreader-400.woff2` (22 KB, preloaded) and `assets/inter-var.woff2` (48 KB, weights 400/500). Two font files on first view.
+- `assets/base.css`: type classes, containers, bands, buttons (primary/secondary/ATC), pill-save, badge-circle, tag-eyebrow, input-pill, input with round submit, search-pill, checkbox, variant pills, accordion, checklist, image-slot skeletons, overlay surface, focus ring, reduced motion.
+- `sections/styleguide.liquid` + `templates/page.styleguide.json` (noindex).
+
+### Verified
+- `shopify theme check --fail-level error` → 32 files, 0 offenses.
+- Preview at `http://127.0.0.1:9292/pages/contact?view=styleguide` (no `styleguide` page exists in admin yet). 1440px: display-xl 68px. 390px: 40px. No horizontal overflow. Newsreader 400 and Inter 100–900 loaded.
+- axe-core 4.10 (wcag2a/aa, 2.1aa, 2.2aa, best-practice): 0 violations at 1440 and 390.
+- Console: no theme errors. Remaining entries come from Shopify's injected scripts on the local proxy (origin_trials CORS, shop.app frame-ancestors) and a `/favicon.ico` 404 (no favicon set).
+- Screenshots: `docs/screenshots/step-1/styleguide-1440.png`, `docs/screenshots/step-1/styleguide-390.png`.
+
+### Fixed during the visual check
+- The body-md sample contained a `;` that split it into a stray row. Changed the list delimiter.
+- Variant pills had no top spacing under the search pill (fieldset margin reset beat the stack margin).
+- Removed the "Disabled" button demo. DESIGN.md has no disabled token.
+
+### Values reused because DESIGN.md has no exact token (review)
+- Focus ring: `--border-active` 2px ink, offset `--link-underline-offset` 3px (on-brand colour on dark panels).
+- Checkbox size: `--space-md` 16px. Newsletter round submit: `--input-height` 44px circle.
+- Hover darken uses `color-mix(… #000 6%)`.
+
+### Open
+- `docs/reference/` (Caraway 1440/390 screenshots) does not exist. It's needed for the per-section loop from step 2.
+- Amber conflict: DESIGN.md `action` #EDB23A (used) vs PRD v1.1 #BE513A. DESIGN.md also allows an amber "NEW" tag in the category bar, which conflicts with "amber only on Add to Cart".
+- Lighthouse not run (the styleguide isn't a scored page; Home/PDP come in steps 3–4).
+
+---
+
 ## 2026-11-25 — Store note, theme install reverted
 
 **Status:** Development theme uploaded to mav6yr-rp was deleted. Local preview is back on the previous dev shop.

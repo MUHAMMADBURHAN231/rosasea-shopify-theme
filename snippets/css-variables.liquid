@@ -1,0 +1,161 @@
+{%- comment -%}
+  Design tokens generated from DESIGN.md (front matter). This file is the only place raw
+  values live; base.css and every section read these custom properties.
+  Mobile first: base values are the mobile scale, the 750px query restores desktop sizes.
+{%- endcomment -%}
+<style>
+  @font-face {
+    font-family: 'Newsreader';
+    src: url('{{ 'newsreader-400.woff2' | asset_url }}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('{{ 'inter-var.woff2' | asset_url }}') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    /* colors */
+    --color-primary: #1F3438;
+    --color-on-primary: #FCFCFA;
+    --color-surface: #FCFCFA;
+    --color-surface-alt: #F4F3EC;
+    --color-surface-butter: #F7E6C1;
+    --color-surface-butter-50: #FBF3E0;
+    --color-surface-mint: #DAE4DF;
+    --color-sand: #E5DAC2;
+    --color-brand: #4F6B58;
+    --color-brand-deep: #2F4A3E;
+    --color-on-brand: #FCFCFA;
+    --color-action: #EDB23A;
+    --color-on-action: #1F3438;
+    --color-sale: #B3261E;
+    --color-on-sale: #FCFCFA;
+    --color-muted: #5C6B6E;
+    --color-hairline: #D9D6CC;
+    --color-skeleton: #F2F2F0;
+    --color-error: #B3261E;
+    --color-success: #2E7D4F;
+    --color-backdrop: rgb(31 52 56 / 0.4);
+
+    /* font families */
+    --font-heading-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-body-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* type scale: mobile values (DESIGN.md Typography, mobile scale) */
+    --font-display-xl-size: 40px;
+    --font-display-xl-line-height: 48px;
+    --font-display-xl-tracking: -0.01em;
+    --font-display-lg-size: 34px;
+    --font-display-lg-line-height: 42px;
+    --font-headline-lg-size: 28px;
+    --font-headline-lg-line-height: 36px;
+    --font-headline-md-size: 26px;
+    --font-headline-md-line-height: 34px;
+    --font-headline-sm-size: 24px;
+    --font-headline-sm-line-height: 32px;
+    --font-title-md-size: 20px;
+    --font-title-md-line-height: 28px;
+    --font-body-md-size: 16px;
+    --font-body-md-line-height: 24px;
+    --font-body-sm-size: 14px;
+    --font-body-sm-line-height: 20px;
+    --font-label-md-size: 14px;
+    --font-label-md-line-height: 20px;
+    --font-label-sm-size: 12px;
+    --font-label-sm-line-height: 16px;
+    --font-eyebrow-size: 16px;
+    --font-eyebrow-line-height: 24px;
+    --font-eyebrow-tracking: 0.1em;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+
+    /* spacing */
+    --space-base: 8px;
+    --space-xxs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+    --space-section-y-desktop: 72px;
+    --space-section-y-mobile: 48px;
+    --space-section-y: var(--space-section-y-mobile);
+    --space-container-narrow: 720px;
+    --space-container-wide: 1200px;
+    --space-gutter-desktop: 24px;
+    --space-gutter-mobile: 16px;
+    --space-gutter: var(--space-gutter-mobile);
+
+    /* radius */
+    --radius-none: 0px;
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    /* motion */
+    --motion-state-change-duration: 150ms;
+    --motion-state-change-easing: ease-out;
+    --motion-surface-enter-duration: 250ms;
+    --motion-surface-enter-easing: cubic-bezier(0.2, 0, 0, 1);
+    --motion-surface-exit-duration: 200ms;
+    --motion-surface-exit-easing: ease-in;
+
+    /* elevation (drawer + modal only) */
+    --shadow-overlay: 0 8px 32px rgb(31 52 56 / 0.16);
+
+    /* component tokens */
+    --button-height: 48px;
+    --button-padding-block: 12px;
+    --button-padding-inline: 32px;
+    --input-height: 44px;
+    --input-padding-inline: 16px;
+    --search-pill-height: 32px;
+    --pill-save-padding: 2px 6px;
+    --tag-eyebrow-padding: 4px 6px;
+    --badge-circle-size: 104px;
+    --accordion-row-padding-block: 16px;
+    --border-hairline: 1px;
+    --border-active: 2px;
+    --link-underline-offset: 3px;
+    --hover-darken: 6%;
+    --header-announcement-height: 28px;
+    --header-main-height: 44px;
+    --header-category-height: 34px;
+    --trust-bar-height: 56px;
+    --trust-bar-gap: 48px;
+    --cart-drawer-width: 420px;
+  }
+
+  @media screen and (min-width: 750px) {
+    :root {
+      --font-display-xl-size: 68px;
+      --font-display-xl-line-height: 84px;
+      --font-display-lg-size: 48px;
+      --font-display-lg-line-height: 64px;
+      --font-headline-lg-size: 36px;
+      --font-headline-lg-line-height: 48px;
+      --font-headline-md-size: 32px;
+      --font-headline-md-line-height: 44px;
+      --font-headline-sm-size: 28px;
+      --font-headline-sm-line-height: 40px;
+      --space-section-y: var(--space-section-y-desktop);
+      --space-gutter: var(--space-gutter-desktop);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-state-change-duration: 0ms;
+      --motion-surface-enter-duration: 0ms;
+      --motion-surface-exit-duration: 0ms;
+    }
+  }
+</style>

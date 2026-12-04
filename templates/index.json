@@ -1,12 +1,4 @@
-/*
- * Rosaesa homepage — Caraway-style photo layout.
- */
 {
-  "sections": {
-    "landing": {
-      "type": "rosaesa-landing",
-      "settings": {}
-    }
-  },
-  "order": ["landing"]
+  "sections": {},
+  "order": []
 }

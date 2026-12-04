@@ -10,6 +10,18 @@
     assign has_image = true
   endif
 -%}
+{%- liquid
+  case section.settings.tone
+    when 'seasonal'
+      assign panel_class = 'band--seasonal'
+    when 'sage'
+      assign panel_class = 'band--brand'
+    when 'ink'
+      assign panel_class = 'band--ink'
+    else
+      assign panel_class = 'band--brand-deep'
+  endcase
+-%}
 {%- if section.settings.heading != blank and has_image -%}
   <div class="hero-split">
     <div class="hero-split__media media media--4x3-4x5">
@@ -18,7 +30,7 @@
         <span class="badge-circle hero-split__badge">{{ section.settings.badge | escape }}</span>
       {%- endif -%}
     </div>
-    <div class="hero-split__panel band--brand-deep on-dark">
+    <div class="hero-split__panel {{ panel_class }} on-dark">
       <div class="hero-split__content stack-lg">
         {%- if section.settings.eyebrow != blank -%}
           <p class="type-eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -30,12 +42,15 @@
         {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
           <div class="button-row">
             {%- if section.settings.button_1_label != blank -%}
-              <a class="button button--secondary" href="{{ section.settings.button_1_link | default: '#' }}">{{ section.settings.button_1_label | escape }}</a>
+              <a class="button button--secondary" href="{{ section.settings.button_1_link | default: '#' }}">{{ section.settings.button_1_label | escape }} <span aria-hidden="true">→</span></a>
             {%- endif -%}
             {%- if section.settings.button_2_label != blank -%}
-              <a class="button" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+              <a class="button" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }} <span aria-hidden="true">→</span></a>
             {%- endif -%}
           </div>
+        {%- endif -%}
+        {%- if section.settings.small_link_label != blank and section.settings.small_link != blank -%}
+          <p class="type-label-sm"><a class="link" href="{{ section.settings.small_link }}">{{ section.settings.small_link_label | escape }}</a></p>
         {%- endif -%}
       </div>
     </div>
@@ -48,6 +63,19 @@
   "tag": "section",
   "class": "section-hero-split",
   "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Panel",
+      "info": "Everyday (brand green), Sage or Ink are year-round. Seasonal is the wine panel for a holiday campaign; change the eyebrow and heading when you turn it off.",
+      "options": [
+        { "value": "everyday", "label": "Everyday (brand green)" },
+        { "value": "sage", "label": "Sage" },
+        { "value": "ink", "label": "Ink (dark teal)" },
+        { "value": "seasonal", "label": "Seasonal (wine)" }
+      ],
+      "default": "everyday"
+    },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
@@ -55,6 +83,8 @@
     { "type": "url", "id": "button_1_link", "label": "Secondary button link" },
     { "type": "text", "id": "button_2_label", "label": "Primary button label" },
     { "type": "url", "id": "button_2_link", "label": "Primary button link" },
+    { "type": "text", "id": "small_link_label", "label": "Small link under buttons", "info": "For example, offer terms. Hidden when empty." },
+    { "type": "url", "id": "small_link", "label": "Small link URL" },
     { "type": "header", "content": "Image (4:3 desktop, 4:5 mobile)" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "product", "id": "product", "label": "Or use a product image" },

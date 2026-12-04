@@ -6,8 +6,8 @@
         "tag": "304 stainless steel",
         "subtitle": "Non-porous surface is easy to clean.",
         "hidden_media": "2,3",
-        "promo_title": "100-day money-back guarantee",
-        "promo_text": "Free tracked shipping to AU & US.",
+        "promo_title": "Material and care notes",
+        "promo_text": "Review steel composition, knife wear and nickel content below.",
         "proof_text": "",
         "proof_link_label": "",
         "proof_link": "",
@@ -25,9 +25,9 @@
             "feature_2": "Non-porous surface",
             "feature_3_icon": "ruler",
             "feature_3": "40 × 32 cm or 49 × 40 cm",
-            "feature_4_icon": "shield",
-            "feature_4": "100-day money-back guarantee",
-            "content": "<p>A steel cutting surface for everyday prep. Great for raw meat, dough, fish and garlic.</p><p>Steel is harder on knife edges than wood, so use a push-cut and hone regularly.</p>"
+            "feature_4_icon": "knife",
+            "feature_4": "Knife wear and nickel disclosed",
+            "content": "<p>A steel cutting surface for everyday prep.</p><p>Steel is harder on knife edges than wood, so use a push-cut and hone regularly.</p>"
           }
         },
         "facts": {
@@ -80,22 +80,22 @@
         "t1": {
           "type": "item",
           "settings": {
-            "icon": "truck",
-            "text": "Free tracked shipping to AU & US"
+            "icon": "layers",
+            "text": "304 (18/8) stainless steel"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
-            "icon": "shield",
-            "text": "100-day money-back guarantee"
+            "icon": "knife",
+            "text": "Knife wear explained"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
-            "icon": "layers",
-            "text": "304 (18/8) stainless steel"
+            "icon": "info",
+            "text": "Nickel content disclosed"
           }
         }
       },
@@ -229,29 +229,13 @@
             "question": "What sizes are available?",
             "answer": "<p>40 × 32 cm and 49 × 40 cm.</p>"
           }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "What is the guarantee?",
-            "answer": "<p>100-day money-back guarantee. Your rights under Australian Consumer Law are not affected.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "Where do you ship?",
-            "answer": "<p>Free tracked shipping to AU & US.</p>"
-          }
         }
       },
       "block_order": [
         "q1",
         "q2",
         "q3",
-        "q4",
-        "q5",
-        "q6"
+        "q4"
       ]
     }
   },

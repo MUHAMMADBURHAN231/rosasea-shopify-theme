@@ -7,18 +7,32 @@
         <h2 class="type-headline-md section-heading">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
       <div class="featured-product__grid">
-        {%- render 'product-gallery', product: product, hidden: section.settings.hidden_media, sid: section.id, sizes: '(min-width: 1200px) 580px, (min-width: 750px) 50vw, 100vw' -%}
-        <div class="featured-product__info stack-md">
-          {%- if section.settings.tag != blank -%}
-            <p class="type-eyebrow featured-product__tag">{{ section.settings.tag | escape }}</p>
+        <div class="featured-product__gallery">
+          {%- render 'product-gallery', product: product, hidden: section.settings.hidden_media, sid: section.id, sizes: '(min-width: 1200px) 580px, (min-width: 750px) 50vw, 100vw' -%}
+          {%- if section.settings.badge != blank -%}
+            <span class="badge-circle featured-product__badge">{{ section.settings.badge | escape }}</span>
           {%- endif -%}
-          <h3 class="type-headline-sm"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
-          {%- if section.settings.subtitle != blank -%}
-            <p class="type-body-sm text-muted">{{ section.settings.subtitle | escape }}</p>
-          {%- endif -%}
-          {%- render 'price', variant: current -%}
-          {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true -%}
-          <a class="link-cta" href="{{ product.url }}">{{ 'products.view_details' | t }} →</a>
+        </div>
+        <div class="featured-product__info stack-lg">
+          <div class="featured-product__head">
+            <div class="stack-sm">
+              {%- if section.settings.tag != blank -%}
+                <p><span class="tag-chip">{{ section.settings.tag | escape }}</span></p>
+              {%- endif -%}
+              {%- if section.settings.heading != blank -%}
+                <h3 class="type-headline-md"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+              {%- else -%}
+                <h2 class="type-headline-md"><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
+              {%- endif -%}
+              {%- if section.settings.subtitle != blank -%}
+                <p class="type-body-md text-muted">{{ section.settings.subtitle | escape }}</p>
+              {%- endif -%}
+            </div>
+            <div class="featured-product__price">{%- render 'price', variant: current -%}</div>
+          </div>
+          <hr class="hairline">
+          {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true, note: section.settings.note -%}
+          <p class="featured-product__details"><a class="link" href="{{ product.url }}">{{ 'products.view_details' | t }}</a></p>
         </div>
       </div>
     </div>
@@ -35,7 +49,9 @@
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "tag", "label": "Tag" },
     { "type": "text", "id": "subtitle", "label": "Subtitle" },
-    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3" }
+    { "type": "text", "id": "badge", "label": "Image badge", "info": "Leave blank to hide. Do not use a countdown or a made-up offer." },
+    { "type": "text", "id": "note", "label": "Note under the options", "info": "Optional. Use only a delivery window you can stand behind. Leave blank to hide." },
+    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3. Size choices come from the product's options." }
   ],
   "presets": [{ "name": "Featured product" }]
 }

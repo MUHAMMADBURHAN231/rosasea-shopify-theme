@@ -4,6 +4,88 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-04 — Homepage polish: everyday hero, distinct icon bar, Caraway-style product card, story grid
+
+**REQ:** REQ-024 (homepage), REQ-020 (shared buy box) · **Branch:** `rebuild/from-scratch` · dev server `http://127.0.0.1:9292` (store `mav6yr-rp`)
+
+### Changed
+- **Hero:** year-round by default. Panel setting now Everyday / Sage / Ink / Seasonal (wine only for campaigns). Buttons end in "→". Optional small link under the buttons (offer terms), hidden when empty.
+- **Trust bar:** new Ink band (homepage) so it no longer blends into the green hero or the stone band below. 40px icons, `body-md` text, more height. Each item takes an uploaded custom icon, falling back to the built-in icon list.
+- **Featured product:** sand tag chip, larger title, price on the same row (right), hairline, "Select Size: 40 × 32 cm" pills, ATC, centred instalments and "View full details".
+- **Story grid:** text up to `body-md`; spacing fixed.
+- **Spacing bug fixed site-wide:** component lists, the hairline and the variant fieldset reset `margin`, which cancelled `stack-*` spacing (trust bar was 48px tall, divider and intro touched content). Removed those resets; `hr` margin now reset at element level.
+- **Mobile hero buttons** wrap to a second row instead of splitting the label.
+- DESIGN.md updated: `seasonal` colour, hero panel options, trust bar, featured product, story grid.
+
+### Verified
+- `shopify theme check --fail-level error` → 0 offenses.
+- axe-core: 0 violations, home + PDP, 1440 + 390.
+- Playwright: homepage card size switch → label "49 × 40 cm", $54.00, ATC adds that size; PDP flow (variant, ATC drawer, qty → $108.00, Esc, sticky ATC, mobile menu) passes with 0 page errors. Test carts cleared.
+- Screenshots: `docs/screenshots/step-3/home-1440.png`, `home-390.png`, `product-1440.png`, `product-390.png`.
+
+### Not changed / open
+- Hero copy is the evergreen pass ("A different kind of cutting board."). "Prep without the plastic." is one setting away and still depends on OQ-1.
+- Featured-product badge left blank (setting exists). Estimated ship date stays hidden until OQ-7.
+
+---
+
+## 2026-12-04 — Evergreen first-draft storefront pass
+
+**Scope:** REQ-012 shared announcement copy, REQ-020 product-page draft, REQ-023 cart messaging, REQ-024 homepage. **No REQ marked complete.**
+
+### Updated
+- Added root `skills.md` as the project design/build skill pack and added it to the UI planning read-first sequence in `AGENTS.md`.
+- Made the homepage evergreen and material-led, replaced unverified shipping/guarantee messages with product facts, and varied the fourth story tile with SafePrep product media.
+- Reworked shared announcements and product-page trust/FAQ messaging to remove free-shipping and 100-day-guarantee claims that remain pending in `CLAIMS_REGISTER.md`.
+- Removed the cart drawer’s unverified shipping promise. Shipping can be added back when the market terms are confirmed.
+
+### Checked
+- Read the provided design-skill directories, Figma’s official skill guide, Caraway’s current storefront, Rosaea’s design/claims docs, and the relevant local Shopify skills.
+- Manually reviewed the changed template content and confirmed the homepage and product-page draft no longer use the unverified shipping/guarantee copy.
+
+### Not verified
+- Shopify Theme Check, local Shopify preview, responsive browser views, and browser console. Port 9292 is not running in this workspace, so existing screenshots are not evidence for this revision.
+- This is a local first draft only; no theme was pushed or published.
+
+---
+
+## 2026-12-04 — Homepage layout pass toward the Caraway reference
+
+**REQ:** REQ-024 · **Branch:** `rebuild/from-scratch` · preview `http://127.0.0.1:9292`
+**Status:** Visual pass on the sections already built. Claims unchanged.
+
+### What changed
+- Hero photo now covers the whole right column (the white gap under the board is gone). The red “304 stainless” sticker is off the homepage. Copy column is capped at 65 characters.
+- Trust bar is a slimmer strip: 24px icons, no translucent seam on the dark bands. Homepage stays brand green under the wine hero.
+- Featured product title and price are larger, and the chosen size sits next to “Select size”.
+- Story grid sits on the stone band so it separates from the product block above it.
+
+### Verified
+- `shopify theme check --fail-level error` → 52 files, 0 offenses.
+- Preview at 1440: hero fills, icon bar is its own strip, product buy box and four story cards read as separate sections.
+- Preview at 390: no horizontal overflow (`scrollWidth` 390). Photo, then the wine panel.
+
+---
+
+## 2026-12-04 — Homepage: seasonal hero, separated icon bar, size label, story grid
+
+**REQ:** REQ-024 (homepage, still in progress) · **Branch:** `rebuild/from-scratch`
+**Status:** Local sections updated. Preview not opened: `shopify theme dev` exited before a URL (CLI asked to log in, then the token request failed with `socket hang up`).
+
+### Built
+- **Hero** (`sections/hero-split.liquid`): Panel setting **Seasonal** (wine `#5C2433`) or **Everyday** (brand green). Homepage is Seasonal, with editable eyebrow and heading. No invented discount.
+- **Trust bar**: Own band with a hairline and three even columns. Icons are truck, returns, and layers, each selectable. Homepage band stays brand green so it does not blend into the wine hero. Paper and Seasonal bands are also in the editor.
+- **Featured product + PDP buy box**: Option rows read “Select {name}” and show the chosen value (sizes, when the product has them). Optional image badge and a note under the options; both stay blank unless filled in.
+- **Story grid** (`sections/value-grid.liquid`): Centered heading, intro, 4:5 images, optional link. Homepage copy stays on the claims register.
+
+### Verified
+- `shopify theme check --fail-level error` → 52 files, 0 offenses.
+
+### Not met
+- No preview URL, no 375/1440 pass, no console check. Blocked on Shopify CLI login.
+
+---
+
 ## 2026-12-04 — Rebuild steps 2–4: global chrome, homepage, product page
 
 **Branch:** `rebuild/from-scratch` · **Store:** `mav6yr-rp.myshopify.com` (Rosaea) · development theme #192659816723 only.

@@ -18,6 +18,7 @@ colors:
   on-brand: "#FCFCFA"
   action: "#EDB23A"           # Add to Cart ONLY (high-visibility amber)
   on-action: "#1F3438"
+  seasonal: "#5C2433"         # campaign-only hero panel (e.g. holiday); everyday pages stay brand green
   sale: "#B3261E"             # sale price, "Save $x" pill, badge circles
   on-sale: "#FCFCFA"
   muted: "#5C6B6E"            # secondary text, review counts, captions
@@ -282,12 +283,16 @@ If content for a section is missing, the section does not render.
   `search-pill` (rotating placeholder: "Search for… cutting board") and a cart icon with a count.
 - **Category bar:** centred `label-md` links with chevrons that open a mega menu (image tiles plus
   link list). A "NEW" tag (`rounded.xs`, amber background) is allowed on one item.
-- **Hero split:** left 45% is a `brand-deep` colour panel with eyebrow, `display-xl` headline
-  (2–4 short lines) and 2 pill CTAs (sand secondary + primary), with optional decorative dots.
-  Right 55% is a full-bleed photo with an optional `badge-circle` top right. On mobile the photo
-  goes on top.
-- **Trust bar:** full-width `brand-deep` (homepage) or `surface-butter` (PDP) band, 56px tall.
-  3 items, each a line icon + `body-sm` text, centred, 48px gap.
+- **Hero split:** left 5/12 is a colour panel with eyebrow, `display-xl` headline (2–4 short
+  lines), 2 pill CTAs ending in "→" (sand secondary + primary) and an optional small link under
+  them (offer terms). Panel is a setting: Everyday (`brand-deep`, default), Sage (`brand`), Ink
+  (`primary`) or Seasonal (`seasonal`, campaign only). No decorative dots. Right 7/12 is a
+  full-bleed photo that covers the column, with an optional `badge-circle` top right. On mobile
+  the photo goes on top.
+- **Trust bar:** its own full-width band that must differ in colour from the sections above
+  and below it: `primary`/ink on the homepage (under a green hero), `surface-butter` on the PDP.
+  3 items in equal columns, each a 40px line icon (or an uploaded square icon) + `body-md` text,
+  `space.lg` vertical padding on desktop. On mobile the icon sits above the text, 3 columns.
 - **Category tiles:** full-bleed row of 3–4 square photos, each with a `badge-circle` (optional)
   and a label bar beneath it ("Shop cutting boards" in `headline-sm`).
 - **Product rail:** section header with tabs (e.g. "Best sellers / New") as underlined text
@@ -296,15 +301,19 @@ If content for a section is missing, the section does not render.
 - **Transparency split:** 50/50 full-bleed. Lifestyle photo left, `surface-alt` panel right with
   `headline-md` title, 2 short paragraphs (one with an underlined link to the lab-report page),
   a 3-item checklist (filled ink circle-check icon + `body-sm`), and a `button-primary`.
-- **Featured product (mini-PDP):** inside `container-narrow`. Gallery with arrows and a thumbnail
-  strip on the left. On the right: tag, `headline-sm` title, subtitle, stars + count, price block
-  (compare-at, sale, "Save $x" pill), swatches, "Estimated ship date", ATC, an instalments line
-  and a "View full details" link.
+- **Featured product (mini-PDP):** inside `container-wide` (Caraway's column measures ~1160px).
+  Gallery with arrows and a thumbnail strip on the left, optional `badge-circle` top left. On the
+  right: `sand` tag chip (uppercase `label-sm`), `headline-md` title, subtitle, and the price
+  block aligned right on the same row (compare-at, sale, "Save $x" pill), then a hairline,
+  "Select {option}: {value}" pills (sizes), optional note (ship date only when real), ATC, a
+  centred instalments line and a centred underlined "View full details" link. Stars only with
+  real reviews.
 - **UGC video rail:** left column has a `label-sm` follower count + handle and a `headline-md`
   title with arrows. Right side shows 9:16 video cards with a play icon, a name chip at the
   bottom and a "Shop [product] →" link underneath.
-- **Value grid:** `headline-md` section title, then 4 columns. Each has a 1:1 photo (`rounded.sm`),
-  a `title-md` heading and 3–4 lines of `body-sm`.
+- **Value grid (story grid):** `container-wide` on a `surface-alt` band. Centred `headline-md`
+  title and an intro line, then 4 columns. Each has a photo (`rounded.sm`), a `title-md` heading,
+  3–4 lines of `body-md` and an optional underlined link.
 - **Full-bleed video band:** 16:9 desktop / 4:5 mobile, with pause and mute controls.
 - **Footer:** `surface-alt`. A 5-column grid: newsletter (gift icon + `headline-sm` title, copy,
   `input-pill` with round arrow submit, consent checkbox), then Shop / Company / Help / Contact

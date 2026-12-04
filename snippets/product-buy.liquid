@@ -1,6 +1,6 @@
 {%- comment -%}
   Variant pills + Add to Cart. Used by main-product and featured-product.
-  Params: product, sid (section id), show_payment_terms (bool)
+  Params: product, sid (section id), show_payment_terms (bool), note (optional line under the options)
 {%- endcomment -%}
 {%- assign current = product.selected_or_first_available_variant -%}
 {%- assign form_id = 'ProductForm-' | append: sid -%}
@@ -11,7 +11,10 @@
     {%- unless product.has_only_default_variant -%}
       {%- for option in product.options_with_values -%}
         <fieldset class="variant-pills">
-          <legend class="field__label">{{ option.name | escape }}</legend>
+          <legend class="field__label variant-pills__legend">
+            <span>{{ 'products.select_option' | t: name: option.name }}</span>
+            <span class="variant-pills__current" data-option-current="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span>
+          </legend>
           {%- for value in option.values -%}
             <label class="variant-pill">
               <input
@@ -27,6 +30,10 @@
         </fieldset>
       {%- endfor -%}
     {%- endunless -%}
+
+    {%- if note != blank -%}
+      <p class="type-body-sm text-muted">{{ note | escape }}</p>
+    {%- endif -%}
 
     <button
       type="submit"

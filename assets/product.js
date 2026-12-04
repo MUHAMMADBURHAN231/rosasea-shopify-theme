@@ -32,6 +32,10 @@
         return;
       }
       this.idInput.value = variant.id;
+      this.querySelectorAll('[data-option-index]:checked').forEach((input) => {
+        const current = this.querySelector(`[data-option-current="${input.dataset.optionIndex}"]`);
+        if (current) current.textContent = input.value;
+      });
       this.button.disabled = !variant.available;
       this.label.textContent = variant.available ? strings.addToCart : strings.soldOut;
       const tpl = this.querySelector(`[data-price-for="${variant.id}"]`);

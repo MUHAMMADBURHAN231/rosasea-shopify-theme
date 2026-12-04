@@ -1,8 +1,9 @@
 # AGENTS.md — Rosaea Shopify Theme
 
 ## Read first
-1. docs/PRD.md (full, once) → docs/TASKS.md → docs/PROGRESS.md (last entry).
-2. One REQ at a time, in phase order. Stop at phase checkpoints for human approval.
+1. For UI planning/build/review, read `skills.md` and work through its planning sequence one item at a time.
+2. docs/PRD.md (full, once) → docs/TASKS.md → docs/PROGRESS.md (last entry).
+3. One REQ at a time, in phase order. Stop at phase checkpoints for human approval.
 
 ## Stack
 Shopify OS 2.0, Horizon base theme, Liquid, JSON templates, theme blocks, vanilla JS (web components),

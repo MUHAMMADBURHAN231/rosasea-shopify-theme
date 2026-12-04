@@ -5,10 +5,10 @@
     "announcement": {
       "type": "announcement-bar",
       "blocks": {
-        "shipping": { "type": "message", "settings": { "text": "Free tracked shipping to AU & US", "link": "" } },
-        "guarantee": { "type": "message", "settings": { "text": "100-day money-back guarantee", "link": "" } }
+        "facts": { "type": "message", "settings": { "text": "Material facts, in plain language", "link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts" } },
+        "care": { "type": "message", "settings": { "text": "Knife care, explained", "link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#knife-care" } }
       },
-      "block_order": ["shipping", "guarantee"],
+      "block_order": ["facts", "care"],
       "settings": {}
     },
     "header": {

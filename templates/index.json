@@ -3,9 +3,10 @@
     "hero": {
       "type": "hero-split",
       "settings": {
-        "eyebrow": "304 stainless steel cutting board",
-        "heading": "Prep without the plastic.",
-        "text": "304 (18/8) stainless steel. 100-day money-back guarantee.",
+        "tone": "everyday",
+        "eyebrow": "A considered surface for daily prep",
+        "heading": "A different kind of cutting board.",
+        "text": "304 (18/8) stainless steel. Material details and knife-care trade-offs, set out before you buy.",
         "button_1_label": "See material facts",
         "button_1_link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts",
         "button_2_label": "Shop SafePrep",
@@ -13,34 +14,34 @@
         "product": "safeprep™-304-stainless-steel-cutting-board",
         "media_position": 5,
         "image_alt": "SafePrep stainless steel cutting board on a kitchen counter",
-        "badge": "304 stainless"
+        "badge": ""
       }
     },
     "trust": {
       "type": "trust-bar",
       "settings": {
-        "style": "brand-deep"
+        "style": "ink"
       },
       "blocks": {
         "t1": {
           "type": "item",
           "settings": {
-            "icon": "truck",
-            "text": "Free tracked shipping to AU & US"
+            "icon": "layers",
+            "text": "304 (18/8) stainless steel"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
-            "icon": "shield",
-            "text": "100-day money-back guarantee"
+            "icon": "ruler",
+            "text": "Two board sizes"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
-            "icon": "layers",
-            "text": "304 (18/8) stainless steel"
+            "icon": "knife",
+            "text": "Knife wear and nickel, explained"
           }
         }
       },
@@ -53,7 +54,7 @@
     "transparency": {
       "type": "transparency-split",
       "settings": {
-        "heading": "Documented, not just claimed.",
+        "heading": "Start with the material facts.",
         "text": "<p>A 2023 study <a href=\"https://doi.org/10.1021/acs.est.3c01945\" title=\"Yadav et al. 2023, Environmental Science & Technology\">estimated</a> plastic cutting boards can shed tens of millions of microparticles per year. It was a small lab study, so we treat it as an estimate.</p><p>304 (18/8) stainless typically contains about 18–20% chromium and 8–10.5% nickel. We list the trade-offs too: steel is harder on knife edges than wood.</p>",
         "button_label": "See material facts",
         "button_link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts",
@@ -77,7 +78,7 @@
         "c3": {
           "type": "check",
           "settings": {
-            "text": "Knife wear and nickel content disclosed"
+            "text": "Knife wear and nickel, explained"
           }
         }
       },
@@ -99,7 +100,8 @@
     "values": {
       "type": "value-grid",
       "settings": {
-        "heading": "The Rosaea standard"
+        "heading": "The Rosaea standard",
+        "intro": "The board, the material, and the trade-offs, written down before you buy."
       },
       "blocks": {
         "v1": {
@@ -115,8 +117,10 @@
         "v2": {
           "type": "value",
           "settings": {
-            "title": "Documented materials",
+            "title": "Material details",
             "text": "304 stainless typically contains about 18–20% chromium and 8–10.5% nickel. If you have a nickel allergy, consult your doctor before use.",
+            "link_label": "See material facts",
+            "link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts",
             "asset": "rosaea-board.jpg",
             "image_alt": "Tomatoes, herbs and spices on a white surface"
           }
@@ -133,10 +137,11 @@
         "v4": {
           "type": "value",
           "settings": {
-            "title": "100-day guarantee",
-            "text": "100-day money-back guarantee. Your rights under Australian Consumer Law are not affected.",
-            "asset": "rosaea-kitchen.jpg",
-            "image_alt": "Cooking at home in a bright kitchen"
+            "title": "A closer look at SafePrep",
+            "text": "Explore the board’s dimensions, material details and care notes before choosing a size.",
+            "product": "safeprep™-304-stainless-steel-cutting-board",
+            "media_position": 4,
+            "image_alt": "Diced raw beef and a knife on the SafePrep steel board"
           }
         }
       },

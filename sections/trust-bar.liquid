@@ -1,12 +1,32 @@
-{%- assign items = section.blocks | where: 'type', 'item' -%}
+{%- liquid
+  assign items = section.blocks | where: 'type', 'item'
+  case section.settings.style
+    when 'butter'
+      assign band = 'band--butter'
+    when 'surface'
+      assign band = 'band--surface'
+    when 'seasonal'
+      assign band = 'band--seasonal on-dark'
+    when 'ink'
+      assign band = 'band--ink on-dark'
+    when 'brand'
+      assign band = 'band--brand on-dark'
+    else
+      assign band = 'band--brand-deep on-dark'
+  endcase
+-%}
 {%- if items.size > 0 -%}
-  <div class="trust-bar {% if section.settings.style == 'butter' %}band--butter{% else %}band--brand-deep on-dark{% endif %}">
+  <div class="trust-bar {{ band }}">
     <ul role="list" class="trust-bar__list container-wide">
       {%- for block in items -%}
         {%- if block.settings.text == blank -%}{%- continue -%}{%- endif -%}
-        <li class="trust-bar__item type-body-sm" {{ block.shopify_attributes }}>
-          {%- render 'icon', name: block.settings.icon, class: 'trust-bar__icon' -%}
-          <span>{{ block.settings.text | escape }}</span>
+        <li class="trust-bar__item type-body-md" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon_image != blank -%}
+            {{ block.settings.icon_image | image_url: width: 96 | image_tag: class: 'trust-bar__icon trust-bar__icon--image', width: 48, height: 48, alt: '', loading: 'lazy' }}
+          {%- else -%}
+            {%- render 'icon', name: block.settings.icon, class: 'trust-bar__icon' -%}
+          {%- endif -%}
+          <span class="trust-bar__text">{{ block.settings.text | escape }}</span>
         </li>
       {%- endfor -%}
     </ul>
@@ -24,10 +44,15 @@
       "id": "style",
       "label": "Band",
       "options": [
-        { "value": "brand-deep", "label": "Brand deep (homepage)" },
-        { "value": "butter", "label": "Butter (product page)" }
+        { "value": "ink", "label": "Ink (dark teal)" },
+        { "value": "brand-deep", "label": "Brand deep" },
+        { "value": "brand", "label": "Sage" },
+        { "value": "butter", "label": "Butter" },
+        { "value": "surface", "label": "Paper" },
+        { "value": "seasonal", "label": "Seasonal" }
       ],
-      "default": "brand-deep"
+      "default": "ink",
+      "info": "Pick a band that differs from the section above and below it."
     }
   ],
   "max_blocks": 3,
@@ -42,12 +67,23 @@
           "label": "Icon",
           "options": [
             { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Returns" },
+            { "value": "calendar", "label": "Calendar" },
             { "value": "shield", "label": "Shield" },
             { "value": "layers", "label": "Layers" },
+            { "value": "knife", "label": "Knife" },
+            { "value": "info", "label": "Information" },
             { "value": "droplet", "label": "Droplet" },
-            { "value": "ruler", "label": "Ruler" }
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "gift", "label": "Gift" }
           ],
           "default": "truck"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Custom icon (optional)",
+          "info": "Square SVG or PNG, line style. Replaces the icon above."
         },
         { "type": "text", "id": "text", "label": "Text" }
       ]

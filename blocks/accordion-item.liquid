@@ -14,38 +14,38 @@
 
 {% schema %}
 {
-  "name": "Accordion row",
+  "name": "t:blocks.accordion_item.name",
   "tag": null,
   "settings": [
     {
       "type": "text",
       "id": "title",
-      "label": "Title",
+      "label": "t:blocks.accordion_item.settings.title.label",
       "default": "Row title"
     },
     {
       "type": "text",
       "id": "anchor",
-      "label": "Anchor id",
-      "info": "Lets links like #material-facts open this row. Also listed in Jump links."
+      "label": "t:blocks.accordion_item.settings.anchor.label",
+      "info": "t:blocks.accordion_item.settings.anchor.info"
     },
     {
       "type": "checkbox",
       "id": "jump_link",
-      "label": "List in Jump links",
-      "info": "Product page only. Needs an anchor id.",
+      "label": "t:blocks.accordion_item.settings.jump_link.label",
+      "info": "t:blocks.accordion_item.settings.jump_link.info",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "open",
-      "label": "Open by default",
+      "label": "t:blocks.accordion_item.settings.open.label",
       "default": false
     },
     {
       "type": "richtext",
       "id": "content",
-      "label": "Content"
+      "label": "t:blocks.accordion_item.settings.content.label"
     }
   ],
   "blocks": [
@@ -55,7 +55,7 @@
   ],
   "presets": [
     {
-      "name": "Accordion row"
+      "name": "t:blocks.accordion_item.presets.preset_1.name"
     }
   ]
 }

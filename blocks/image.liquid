@@ -6,35 +6,35 @@
 
 {% schema %}
 {
-  "name": "Image",
+  "name": "t:blocks.image.name",
   "tag": null,
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Image",
-      "info": "Set alt text on the image in Files."
+      "label": "t:blocks.image.settings.image.label",
+      "info": "t:blocks.image.settings.image.info"
     },
     {
       "type": "select",
       "id": "ratio",
-      "label": "Shape",
+      "label": "t:blocks.image.settings.ratio.label",
       "options": [
         {
           "value": "1x1",
-          "label": "Square"
+          "label": "t:blocks.image.settings.ratio.options__1.label"
         },
         {
           "value": "4x3",
-          "label": "Landscape"
+          "label": "t:blocks.image.settings.ratio.options__2.label"
         },
         {
           "value": "4x5",
-          "label": "Portrait"
+          "label": "t:blocks.image.settings.ratio.options__3.label"
         },
         {
           "value": "3x4",
-          "label": "Tall"
+          "label": "t:blocks.image.settings.ratio.options__4.label"
         }
       ],
       "default": "4x3"
@@ -42,13 +42,13 @@
     {
       "type": "checkbox",
       "id": "rounded",
-      "label": "Rounded corners",
+      "label": "t:blocks.image.settings.rounded.label",
       "default": true
     }
   ],
   "presets": [
     {
-      "name": "Image"
+      "name": "t:blocks.image.presets.preset_1.name"
     }
   ]
 }

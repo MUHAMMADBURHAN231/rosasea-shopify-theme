@@ -10,18 +10,18 @@
 
 {% schema %}
 {
-  "name": "Video",
+  "name": "t:blocks.video.name",
   "tag": null,
   "settings": [
     {
       "type": "video",
       "id": "video",
-      "label": "Video file"
+      "label": "t:blocks.video.settings.video.label"
     },
     {
       "type": "video_url",
       "id": "video_url",
-      "label": "Or YouTube / Vimeo link",
+      "label": "t:blocks.video.settings.video_url.label",
       "accept": [
         "youtube",
         "vimeo"
@@ -30,35 +30,35 @@
     {
       "type": "text",
       "id": "title",
-      "label": "Video title (for screen readers)",
+      "label": "t:blocks.video.settings.title.label",
       "default": "Video"
     },
     {
       "type": "checkbox",
       "id": "autoplay",
-      "label": "Autoplay muted and loop (video file only)",
+      "label": "t:blocks.video.settings.autoplay.label",
       "default": false
     },
     {
       "type": "select",
       "id": "ratio",
-      "label": "Shape",
+      "label": "t:blocks.video.settings.ratio.label",
       "options": [
         {
           "value": "16x9-4x5",
-          "label": "Landscape, portrait on mobile"
+          "label": "t:blocks.video.settings.ratio.options__1.label"
         },
         {
           "value": "4x3",
-          "label": "Landscape"
+          "label": "t:blocks.video.settings.ratio.options__2.label"
         },
         {
           "value": "1x1",
-          "label": "Square"
+          "label": "t:blocks.video.settings.ratio.options__3.label"
         },
         {
           "value": "9x16",
-          "label": "Vertical"
+          "label": "t:blocks.video.settings.ratio.options__4.label"
         }
       ],
       "default": "4x3"
@@ -66,7 +66,7 @@
   ],
   "presets": [
     {
-      "name": "Video"
+      "name": "t:blocks.video.presets.preset_1.name"
     }
   ]
 }

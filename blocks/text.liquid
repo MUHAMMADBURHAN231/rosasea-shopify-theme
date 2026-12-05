@@ -4,31 +4,31 @@
 
 {% schema %}
 {
-  "name": "Text",
+  "name": "t:blocks.text.name",
   "tag": null,
   "settings": [
     {
       "type": "richtext",
       "id": "text",
-      "label": "Text",
+      "label": "t:blocks.text.settings.text.label",
       "default": "<p>Share a fact customers should know.</p>"
     },
     {
       "type": "select",
       "id": "style",
-      "label": "Size",
+      "label": "t:blocks.text.settings.style.label",
       "options": [
         {
           "value": "body-md",
-          "label": "Body"
+          "label": "t:blocks.text.settings.style.options__1.label"
         },
         {
           "value": "body-sm",
-          "label": "Small"
+          "label": "t:blocks.text.settings.style.options__2.label"
         },
         {
           "value": "label-sm",
-          "label": "Fine print"
+          "label": "t:blocks.text.settings.style.options__3.label"
         }
       ],
       "default": "body-md"
@@ -36,21 +36,21 @@
     {
       "type": "checkbox",
       "id": "muted",
-      "label": "Muted colour",
+      "label": "t:blocks.text.settings.muted.label",
       "default": false
     },
     {
       "type": "select",
       "id": "alignment",
-      "label": "Alignment",
+      "label": "t:blocks.text.settings.alignment.label",
       "options": [
         {
           "value": "start",
-          "label": "Left"
+          "label": "t:blocks.text.settings.alignment.options__1.label"
         },
         {
           "value": "center",
-          "label": "Center"
+          "label": "t:blocks.text.settings.alignment.options__2.label"
         }
       ],
       "default": "start"
@@ -58,7 +58,7 @@
   ],
   "presets": [
     {
-      "name": "Text"
+      "name": "t:blocks.text.presets.preset_1.name"
     }
   ]
 }

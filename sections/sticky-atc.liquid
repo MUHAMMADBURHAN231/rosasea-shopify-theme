@@ -24,13 +24,26 @@
 
 {% schema %}
 {
-  "name": "Sticky add to cart",
+  "name": "t:sections.sticky_atc.name",
   "tag": "div",
   "class": "section-sticky-atc",
-  "enabled_on": { "templates": ["product"] },
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
   "settings": [
-    { "type": "checkbox", "id": "show_variant", "label": "Show selected option", "default": true }
+    {
+      "type": "checkbox",
+      "id": "show_variant",
+      "label": "t:sections.sticky_atc.settings.show_variant.label",
+      "default": true
+    }
   ],
-  "presets": [{ "name": "Sticky add to cart" }]
+  "presets": [
+    {
+      "name": "t:sections.sticky_atc.presets.preset_1.name"
+    }
+  ]
 }
 {% endschema %}

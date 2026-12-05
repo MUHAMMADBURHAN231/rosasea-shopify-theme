@@ -55,51 +55,51 @@
 
 {% schema %}
 {
-  "name": "Feature bento",
+  "name": "t:sections.feature_bento.name",
   "tag": "section",
   "class": "section-feature-bento",
   "settings": [
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.feature_bento.settings.color_scheme.label",
+      "info": "t:sections.feature_bento.settings.color_scheme.info",
       "default": "butter"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading"
+      "label": "t:sections.feature_bento.settings.heading.label"
     },
     {
       "type": "text",
       "id": "intro",
-      "label": "Intro line"
+      "label": "t:sections.feature_bento.settings.intro.label"
     },
     {
       "type": "header",
-      "content": "Section spacing"
+      "content": "t:sections.feature_bento.settings.header_1.content"
     },
     {
       "type": "select",
       "id": "padding_top",
-      "label": "Top padding",
+      "label": "t:sections.feature_bento.settings.padding_top.label",
       "options": [
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:sections.feature_bento.settings.padding_top.options__1.label"
         },
         {
           "value": "medium",
-          "label": "Medium"
+          "label": "t:sections.feature_bento.settings.padding_top.options__2.label"
         },
         {
           "value": "small",
-          "label": "Small"
+          "label": "t:sections.feature_bento.settings.padding_top.options__3.label"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.feature_bento.settings.padding_top.options__4.label"
         }
       ],
       "default": "default"
@@ -107,23 +107,23 @@
     {
       "type": "select",
       "id": "padding_bottom",
-      "label": "Bottom padding",
+      "label": "t:sections.feature_bento.settings.padding_bottom.label",
       "options": [
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:sections.feature_bento.settings.padding_bottom.options__1.label"
         },
         {
           "value": "medium",
-          "label": "Medium"
+          "label": "t:sections.feature_bento.settings.padding_bottom.options__2.label"
         },
         {
           "value": "small",
-          "label": "Small"
+          "label": "t:sections.feature_bento.settings.padding_bottom.options__3.label"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.feature_bento.settings.padding_bottom.options__4.label"
         }
       ],
       "default": "default"
@@ -133,56 +133,56 @@
   "blocks": [
     {
       "type": "tile",
-      "name": "Tile",
+      "name": "t:sections.feature_bento.blocks.tile.name",
       "settings": [
         {
           "type": "text",
           "id": "caption",
-          "label": "Caption"
+          "label": "t:sections.feature_bento.blocks.tile.settings.caption.label"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "t:sections.feature_bento.blocks.tile.settings.image.label"
         },
         {
           "type": "product",
           "id": "product",
-          "label": "Or use a product image"
+          "label": "t:sections.feature_bento.blocks.tile.settings.product.label"
         },
         {
           "type": "number",
           "id": "media_position",
-          "label": "Product image position",
+          "label": "t:sections.feature_bento.blocks.tile.settings.media_position.label",
           "default": 1
         },
         {
           "type": "text",
           "id": "asset",
-          "label": "Or theme asset filename"
+          "label": "t:sections.feature_bento.blocks.tile.settings.asset.label"
         },
         {
           "type": "text",
           "id": "image_alt",
-          "label": "Image alt text"
+          "label": "t:sections.feature_bento.blocks.tile.settings.image_alt.label"
         },
         {
           "type": "text",
           "id": "label_left",
-          "label": "Image label, left (optional)",
-          "info": "For a side-by-side comparison photo, e.g. the two surfaces being compared."
+          "label": "t:sections.feature_bento.blocks.tile.settings.label_left.label",
+          "info": "t:sections.feature_bento.blocks.tile.settings.label_left.info"
         },
         {
           "type": "text",
           "id": "label_right",
-          "label": "Image label, right (optional)"
+          "label": "t:sections.feature_bento.blocks.tile.settings.label_right.label"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Feature bento"
+      "name": "t:sections.feature_bento.presets.preset_1.name"
     }
   ]
 }

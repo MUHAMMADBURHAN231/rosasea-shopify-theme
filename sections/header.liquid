@@ -119,27 +119,27 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "t:sections.header.name",
   "tag": "div",
   "class": "section-header",
   "settings": [
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.header.settings.color_scheme.label",
+      "info": "t:sections.header.settings.color_scheme.info",
       "default": "surface"
     },
     {
       "type": "link_list",
       "id": "menu",
-      "label": "Category bar menu",
+      "label": "t:sections.header.settings.menu.label",
       "default": "main-menu"
     },
     {
       "type": "link_list",
       "id": "utility_menu",
-      "label": "Utility links (left of logo)"
+      "label": "t:sections.header.settings.utility_menu.label"
     }
   ]
 }

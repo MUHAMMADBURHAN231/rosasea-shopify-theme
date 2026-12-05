@@ -112,63 +112,63 @@
 
 {% schema %}
 {
-  "name": "What's included",
+  "name": "t:sections.whats_included.name",
   "tag": "section",
   "class": "section-whats-included",
   "settings": [
     {
       "type": "checkbox",
       "id": "open_first",
-      "label": "Open the first row in each tab",
+      "label": "t:sections.whats_included.settings.open_first.label",
       "default": true
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.whats_included.settings.color_scheme.label",
+      "info": "t:sections.whats_included.settings.color_scheme.info",
       "default": "surface"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.whats_included.settings.heading.label",
       "default": "What's included"
     },
     {
       "type": "text",
       "id": "anchor",
-      "label": "Anchor id"
+      "label": "t:sections.whats_included.settings.anchor.label"
     },
     {
       "type": "product",
       "id": "product",
-      "label": "Product (for images)"
+      "label": "t:sections.whats_included.settings.product.label"
     },
     {
       "type": "header",
-      "content": "Section spacing"
+      "content": "t:sections.whats_included.settings.header_1.content"
     },
     {
       "type": "select",
       "id": "padding_top",
-      "label": "Top padding",
+      "label": "t:sections.whats_included.settings.padding_top.label",
       "options": [
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:sections.whats_included.settings.padding_top.options__1.label"
         },
         {
           "value": "medium",
-          "label": "Medium"
+          "label": "t:sections.whats_included.settings.padding_top.options__2.label"
         },
         {
           "value": "small",
-          "label": "Small"
+          "label": "t:sections.whats_included.settings.padding_top.options__3.label"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.whats_included.settings.padding_top.options__4.label"
         }
       ],
       "default": "default"
@@ -176,23 +176,23 @@
     {
       "type": "select",
       "id": "padding_bottom",
-      "label": "Bottom padding",
+      "label": "t:sections.whats_included.settings.padding_bottom.label",
       "options": [
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:sections.whats_included.settings.padding_bottom.options__1.label"
         },
         {
           "value": "medium",
-          "label": "Medium"
+          "label": "t:sections.whats_included.settings.padding_bottom.options__2.label"
         },
         {
           "value": "small",
-          "label": "Small"
+          "label": "t:sections.whats_included.settings.padding_bottom.options__3.label"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.whats_included.settings.padding_bottom.options__4.label"
         }
       ],
       "default": "default"
@@ -202,102 +202,102 @@
   "blocks": [
     {
       "type": "tab",
-      "name": "Item",
+      "name": "t:sections.whats_included.blocks.tab.name",
       "settings": [
         {
           "type": "text",
           "id": "label",
-          "label": "Tab label"
+          "label": "t:sections.whats_included.blocks.tab.settings.label.label"
         },
         {
           "type": "image_picker",
           "id": "thumb",
-          "label": "Tab photo",
-          "info": "Square, product on a plain background."
+          "label": "t:sections.whats_included.blocks.tab.settings.thumb.label",
+          "info": "t:sections.whats_included.blocks.tab.settings.thumb.info"
         },
         {
           "type": "number",
           "id": "thumb_position",
-          "label": "Or product image position for the tab photo",
+          "label": "t:sections.whats_included.blocks.tab.settings.thumb_position.label",
           "default": 1
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Panel image"
+          "label": "t:sections.whats_included.blocks.tab.settings.image.label"
         },
         {
           "type": "number",
           "id": "image_position",
-          "label": "Or product image position for the panel",
+          "label": "t:sections.whats_included.blocks.tab.settings.image_position.label",
           "default": 1
         },
         {
           "type": "text",
           "id": "image_alt",
-          "label": "Panel image alt text"
+          "label": "t:sections.whats_included.blocks.tab.settings.image_alt.label"
         },
         {
           "type": "text",
           "id": "row_1_title",
-          "label": "Row 1 title"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_1_title.label"
         },
         {
           "type": "richtext",
           "id": "row_1_text",
-          "label": "Row 1 text"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_1_text.label"
         },
         {
           "type": "text",
           "id": "row_2_title",
-          "label": "Row 2 title"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_2_title.label"
         },
         {
           "type": "richtext",
           "id": "row_2_text",
-          "label": "Row 2 text"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_2_text.label"
         },
         {
           "type": "text",
           "id": "row_3_title",
-          "label": "Row 3 title"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_3_title.label"
         },
         {
           "type": "richtext",
           "id": "row_3_text",
-          "label": "Row 3 text"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_3_text.label"
         },
         {
           "type": "text",
           "id": "row_4_title",
-          "label": "Row 4 title"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_4_title.label"
         },
         {
           "type": "richtext",
           "id": "row_4_text",
-          "label": "Row 4 text"
+          "label": "t:sections.whats_included.blocks.tab.settings.row_4_text.label"
         },
         {
           "type": "text",
           "id": "specs",
-          "label": "Specs line"
+          "label": "t:sections.whats_included.blocks.tab.settings.specs.label"
         },
         {
           "type": "text",
           "id": "link_label",
-          "label": "Link label"
+          "label": "t:sections.whats_included.blocks.tab.settings.link_label.label"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Link"
+          "label": "t:sections.whats_included.blocks.tab.settings.link.label"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "What's included"
+      "name": "t:sections.whats_included.presets.preset_1.name"
     }
   ]
 }

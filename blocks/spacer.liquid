@@ -6,35 +6,35 @@
 
 {% schema %}
 {
-  "name": "Spacer",
+  "name": "t:blocks.spacer.name",
   "tag": null,
   "settings": [
     {
       "type": "checkbox",
       "id": "line",
-      "label": "Show a hairline",
+      "label": "t:blocks.spacer.settings.line.label",
       "default": false
     },
     {
       "type": "select",
       "id": "size",
-      "label": "Height",
+      "label": "t:blocks.spacer.settings.size.label",
       "options": [
         {
           "value": "sm",
-          "label": "Small"
+          "label": "t:blocks.spacer.settings.size.options__1.label"
         },
         {
           "value": "md",
-          "label": "Medium"
+          "label": "t:blocks.spacer.settings.size.options__2.label"
         },
         {
           "value": "lg",
-          "label": "Large"
+          "label": "t:blocks.spacer.settings.size.options__3.label"
         },
         {
           "value": "xl",
-          "label": "Extra large"
+          "label": "t:blocks.spacer.settings.size.options__4.label"
         }
       ],
       "default": "md"
@@ -42,10 +42,10 @@
   ],
   "presets": [
     {
-      "name": "Spacer"
+      "name": "t:blocks.spacer.presets.preset_1.name"
     },
     {
-      "name": "Divider",
+      "name": "t:blocks.spacer.presets.preset_2.name",
       "settings": {
         "line": true
       }

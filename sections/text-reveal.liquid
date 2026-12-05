@@ -25,43 +25,43 @@
 
 {% schema %}
 {
-  "name": "Statement reveal",
+  "name": "t:sections.text_reveal.name",
   "tag": "section",
   "class": "section-text-reveal",
   "settings": [
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow"
+      "label": "t:sections.text_reveal.settings.eyebrow.label"
     },
     {
       "type": "textarea",
       "id": "text",
-      "label": "Statement",
-      "info": "One or two sentences. Approved wording only."
+      "label": "t:sections.text_reveal.settings.text.label",
+      "info": "t:sections.text_reveal.settings.text.info"
     },
     {
       "type": "text",
       "id": "link_label",
-      "label": "Link label"
+      "label": "t:sections.text_reveal.settings.link_label.label"
     },
     {
       "type": "url",
       "id": "link",
-      "label": "Link"
+      "label": "t:sections.text_reveal.settings.link.label"
     },
     {
       "type": "select",
       "id": "animate_by",
-      "label": "Reveal by",
+      "label": "t:sections.text_reveal.settings.animate_by.label",
       "options": [
         {
           "value": "words",
-          "label": "Words"
+          "label": "t:sections.text_reveal.settings.animate_by.options__1.label"
         },
         {
           "value": "letters",
-          "label": "Letters"
+          "label": "t:sections.text_reveal.settings.animate_by.options__2.label"
         }
       ],
       "default": "words"
@@ -69,15 +69,15 @@
     {
       "type": "select",
       "id": "direction",
-      "label": "Enter from",
+      "label": "t:sections.text_reveal.settings.direction.label",
       "options": [
         {
           "value": "top",
-          "label": "Top"
+          "label": "t:sections.text_reveal.settings.direction.options__1.label"
         },
         {
           "value": "bottom",
-          "label": "Bottom"
+          "label": "t:sections.text_reveal.settings.direction.options__2.label"
         }
       ],
       "default": "bottom"
@@ -85,15 +85,15 @@
     {
       "type": "select",
       "id": "size",
-      "label": "Text size",
+      "label": "t:sections.text_reveal.settings.size.label",
       "options": [
         {
           "value": "display-lg",
-          "label": "Large"
+          "label": "t:sections.text_reveal.settings.size.options__1.label"
         },
         {
           "value": "display-xl",
-          "label": "Extra large"
+          "label": "t:sections.text_reveal.settings.size.options__2.label"
         }
       ],
       "default": "display-lg"
@@ -101,15 +101,15 @@
     {
       "type": "select",
       "id": "align",
-      "label": "Alignment",
+      "label": "t:sections.text_reveal.settings.align.label",
       "options": [
         {
           "value": "center",
-          "label": "Centre"
+          "label": "t:sections.text_reveal.settings.align.options__1.label"
         },
         {
           "value": "left",
-          "label": "Left"
+          "label": "t:sections.text_reveal.settings.align.options__2.label"
         }
       ],
       "default": "center"
@@ -117,34 +117,34 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.text_reveal.settings.color_scheme.label",
+      "info": "t:sections.text_reveal.settings.color_scheme.info",
       "default": "brand-deep"
     },
     {
       "type": "header",
-      "content": "Section spacing"
+      "content": "t:sections.text_reveal.settings.header_1.content"
     },
     {
       "type": "select",
       "id": "padding_top",
-      "label": "Top padding",
+      "label": "t:sections.text_reveal.settings.padding_top.label",
       "options": [
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:sections.text_reveal.settings.padding_top.options__1.label"
         },
         {
           "value": "medium",
-          "label": "Medium"
+          "label": "t:sections.text_reveal.settings.padding_top.options__2.label"
         },
         {
           "value": "small",
-          "label": "Small"
+          "label": "t:sections.text_reveal.settings.padding_top.options__3.label"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.text_reveal.settings.padding_top.options__4.label"
         }
       ],
       "default": "default"
@@ -152,23 +152,23 @@
     {
       "type": "select",
       "id": "padding_bottom",
-      "label": "Bottom padding",
+      "label": "t:sections.text_reveal.settings.padding_bottom.label",
       "options": [
         {
           "value": "default",
-          "label": "Default"
+          "label": "t:sections.text_reveal.settings.padding_bottom.options__1.label"
         },
         {
           "value": "medium",
-          "label": "Medium"
+          "label": "t:sections.text_reveal.settings.padding_bottom.options__2.label"
         },
         {
           "value": "small",
-          "label": "Small"
+          "label": "t:sections.text_reveal.settings.padding_bottom.options__3.label"
         },
         {
           "value": "none",
-          "label": "None"
+          "label": "t:sections.text_reveal.settings.padding_bottom.options__4.label"
         }
       ],
       "default": "default"
@@ -176,7 +176,7 @@
   ],
   "presets": [
     {
-      "name": "Statement reveal"
+      "name": "t:sections.text_reveal.presets.preset_1.name"
     }
   ]
 }

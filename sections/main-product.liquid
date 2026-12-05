@@ -44,22 +44,48 @@
 
 {% schema %}
 {
-  "name": "Product information",
+  "name": "t:sections.main_product.name",
   "tag": "section",
   "class": "section-main-product",
   "settings": [
-    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
-    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3" }
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "t:sections.main_product.settings.show_breadcrumb.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hidden_media",
+      "label": "t:sections.main_product.settings.hidden_media.label",
+      "info": "t:sections.main_product.settings.hidden_media.info"
+    }
   ],
   "blocks": [
-    { "type": "_product-header" },
-    { "type": "_product-benefits" },
-    { "type": "_offer-card" },
-    { "type": "_buy-buttons" },
-    { "type": "_assurance" },
-    { "type": "_jump-links" },
-    { "type": "@theme" },
-    { "type": "@app" }
+    {
+      "type": "_product-header"
+    },
+    {
+      "type": "_product-benefits"
+    },
+    {
+      "type": "_offer-card"
+    },
+    {
+      "type": "_buy-buttons"
+    },
+    {
+      "type": "_assurance"
+    },
+    {
+      "type": "_jump-links"
+    },
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
   ]
 }
 {% endschema %}

@@ -21,15 +21,15 @@
 
 {% schema %}
 {
-  "name": "Trust bar",
+  "name": "t:sections.trust_bar.name",
   "tag": "section",
   "class": "section-trust-bar",
   "settings": [
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.trust_bar.settings.color_scheme.label",
+      "info": "t:sections.trust_bar.settings.color_scheme.info",
       "default": "ink"
     }
   ],
@@ -37,52 +37,52 @@
   "blocks": [
     {
       "type": "item",
-      "name": "Item",
+      "name": "t:sections.trust_bar.blocks.item.name",
       "settings": [
         {
           "type": "select",
           "id": "icon",
-          "label": "Icon",
+          "label": "t:sections.trust_bar.blocks.item.settings.icon.label",
           "options": [
             {
               "value": "truck",
-              "label": "Truck"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__1.label"
             },
             {
               "value": "return",
-              "label": "Returns"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__2.label"
             },
             {
               "value": "calendar",
-              "label": "Calendar"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__3.label"
             },
             {
               "value": "shield",
-              "label": "Shield"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__4.label"
             },
             {
               "value": "layers",
-              "label": "Layers"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__5.label"
             },
             {
               "value": "knife",
-              "label": "Knife"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__6.label"
             },
             {
               "value": "info",
-              "label": "Information"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__7.label"
             },
             {
               "value": "droplet",
-              "label": "Droplet"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__8.label"
             },
             {
               "value": "ruler",
-              "label": "Ruler"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__9.label"
             },
             {
               "value": "gift",
-              "label": "Gift"
+              "label": "t:sections.trust_bar.blocks.item.settings.icon.options__10.label"
             }
           ],
           "default": "truck"
@@ -90,20 +90,20 @@
         {
           "type": "image_picker",
           "id": "icon_image",
-          "label": "Custom icon (optional)",
-          "info": "Square SVG or PNG, line style. Replaces the icon above."
+          "label": "t:sections.trust_bar.blocks.item.settings.icon_image.label",
+          "info": "t:sections.trust_bar.blocks.item.settings.icon_image.info"
         },
         {
           "type": "text",
           "id": "text",
-          "label": "Text"
+          "label": "t:sections.trust_bar.blocks.item.settings.text.label"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Trust bar"
+      "name": "t:sections.trust_bar.presets.preset_1.name"
     }
   ]
 }

@@ -68,27 +68,75 @@
 
 {% schema %}
 {
-  "name": "Feature overlay",
+  "name": "t:sections.feature_overlay.name",
   "tag": "section",
   "class": "section-feature-overlay",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "text", "id": "text", "label": "Intro line" },
-    { "type": "text", "id": "button_label", "label": "Button label" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Landscape, at least 2000px wide. Keep the subject away from the panel side." },
-    { "type": "product", "id": "product", "label": "Or use a product image" },
-    { "type": "number", "id": "media_position", "label": "Product image position", "default": 1 },
-    { "type": "text", "id": "asset", "label": "Or theme asset filename" },
-    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.feature_overlay.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.feature_overlay.settings.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.feature_overlay.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.feature_overlay.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.feature_overlay.settings.button_link.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.feature_overlay.settings.image.label",
+      "info": "t:sections.feature_overlay.settings.image.info"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.feature_overlay.settings.product.label"
+    },
+    {
+      "type": "number",
+      "id": "media_position",
+      "label": "t:sections.feature_overlay.settings.media_position.label",
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "t:sections.feature_overlay.settings.asset.label"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.feature_overlay.settings.image_alt.label"
+    },
     {
       "type": "select",
       "id": "panel_position",
-      "label": "Panel position (desktop)",
+      "label": "t:sections.feature_overlay.settings.panel_position.label",
       "options": [
-        { "value": "right", "label": "Right" },
-        { "value": "left", "label": "Left" }
+        {
+          "value": "right",
+          "label": "t:sections.feature_overlay.settings.panel_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.feature_overlay.settings.panel_position.options__2.label"
+        }
       ],
       "default": "right"
     }
@@ -97,32 +145,79 @@
   "blocks": [
     {
       "type": "feature",
-      "name": "Feature",
+      "name": "t:sections.feature_overlay.blocks.feature.name",
       "settings": [
-        { "type": "text", "id": "stat", "label": "Short stat (optional)", "info": "e.g. 304. Replaces the icon." },
+        {
+          "type": "text",
+          "id": "stat",
+          "label": "t:sections.feature_overlay.blocks.feature.settings.stat.label",
+          "info": "t:sections.feature_overlay.blocks.feature.settings.stat.info"
+        },
         {
           "type": "select",
           "id": "icon",
-          "label": "Icon",
+          "label": "t:sections.feature_overlay.blocks.feature.settings.icon.label",
           "options": [
-            { "value": "layers", "label": "Layers" },
-            { "value": "droplet", "label": "Droplet" },
-            { "value": "ruler", "label": "Ruler" },
-            { "value": "knife", "label": "Knife" },
-            { "value": "info", "label": "Information" },
-            { "value": "shield", "label": "Shield" },
-            { "value": "truck", "label": "Truck" },
-            { "value": "return", "label": "Returns" },
-            { "value": "calendar", "label": "Calendar" },
-            { "value": "gift", "label": "Gift" }
+            {
+              "value": "layers",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__1.label"
+            },
+            {
+              "value": "droplet",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__2.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__3.label"
+            },
+            {
+              "value": "knife",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__4.label"
+            },
+            {
+              "value": "info",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__5.label"
+            },
+            {
+              "value": "shield",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__6.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__7.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__8.label"
+            },
+            {
+              "value": "calendar",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__9.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.feature_overlay.blocks.feature.settings.icon.options__10.label"
+            }
           ],
           "default": "layers"
         },
-        { "type": "image_picker", "id": "icon_image", "label": "Custom icon (optional)" },
-        { "type": "text", "id": "text", "label": "Text" }
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "t:sections.feature_overlay.blocks.feature.settings.icon_image.label"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.feature_overlay.blocks.feature.settings.text.label"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Feature overlay" }]
+  "presets": [
+    {
+      "name": "t:sections.feature_overlay.presets.preset_1.name"
+    }
+  ]
 }
 {% endschema %}

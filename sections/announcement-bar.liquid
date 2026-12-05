@@ -36,39 +36,39 @@
 
 {% schema %}
 {
-  "name": "Announcement bar",
+  "name": "t:sections.announcement_bar.name",
   "tag": "div",
   "class": "section-announcement",
   "max_blocks": 4,
   "blocks": [
     {
       "type": "message",
-      "name": "Message",
+      "name": "t:sections.announcement_bar.blocks.message.name",
       "settings": [
         {
           "type": "text",
           "id": "text",
-          "label": "Text"
+          "label": "t:sections.announcement_bar.blocks.message.settings.text.label"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Link"
+          "label": "t:sections.announcement_bar.blocks.message.settings.link.label"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Announcement bar"
+      "name": "t:sections.announcement_bar.presets.preset_1.name"
     }
   ],
   "settings": [
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.announcement_bar.settings.color_scheme.label",
+      "info": "t:sections.announcement_bar.settings.color_scheme.info",
       "default": "brand-deep"
     }
   ]

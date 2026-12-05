@@ -1,0 +1,2223 @@
+{
+  "sections": {
+    "announcement_bar": {
+      "name": "Announcement bar",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Message",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Announcement bar"
+        }
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer",
+      "settings": {
+        "shipping_line": {
+          "label": "Shipping line",
+          "info": "Shown above the cart items. Only state delivery terms you can stand behind. Hidden when empty."
+        }
+      }
+    },
+    "checklist_split": {
+      "name": "Checklist + image",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "subheading": {
+          "label": "Sub-heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "product": {
+          "label": "Or use a product image"
+        },
+        "media_position": {
+          "label": "Product image position"
+        },
+        "asset": {
+          "label": "Or theme asset filename"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        },
+        "image_first": {
+          "label": "Image on the left"
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "point": {
+          "name": "Point",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Checklist + image"
+        }
+      }
+    },
+    "compare_table": {
+      "name": "Comparison table",
+      "settings": {
+        "stat": {
+          "label": "Big stat (optional)",
+          "info": "Must be in the claims register."
+        },
+        "stat_label": {
+          "label": "Stat label"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "header_1": {
+          "content": "Columns"
+        },
+        "us_label": {
+          "label": "Highlighted column name"
+        },
+        "them_label": {
+          "label": "Second column name"
+        },
+        "them_2_label": {
+          "label": "Third column name (optional)"
+        },
+        "header_2": {
+          "content": "Notes and layout"
+        },
+        "note": {
+          "label": "Note under the table"
+        },
+        "anchor": {
+          "label": "Anchor id",
+          "info": "For in-page links, e.g. comparison."
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_3": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "label": {
+              "label": "Row label"
+            },
+            "sublabel": {
+              "label": "Small text under the label"
+            },
+            "detail": {
+              "label": "Explanation (shown when the row opens)"
+            },
+            "paragraph_1": {
+              "content": "Each cell needs a source number (the Source block's position: 1, 2, 3…). Without one the cell shows a dash."
+            },
+            "header_1": {
+              "content": "Highlighted column"
+            },
+            "us_value": {
+              "label": "Value",
+              "options__1": {
+                "label": "Tick"
+              },
+              "options__2": {
+                "label": "Cross"
+              },
+              "options__3": {
+                "label": "Text"
+              },
+              "options__4": {
+                "label": "Dash (not assessed)"
+              }
+            },
+            "us_text": {
+              "label": "Text (when value is Text)"
+            },
+            "us_source": {
+              "label": "Source number"
+            },
+            "header_2": {
+              "content": "Second column"
+            },
+            "them_value": {
+              "label": "Value",
+              "options__1": {
+                "label": "Tick"
+              },
+              "options__2": {
+                "label": "Cross"
+              },
+              "options__3": {
+                "label": "Text"
+              },
+              "options__4": {
+                "label": "Dash (not assessed)"
+              }
+            },
+            "them_text": {
+              "label": "Text (when value is Text)"
+            },
+            "them_source": {
+              "label": "Source number"
+            },
+            "header_3": {
+              "content": "Third column"
+            },
+            "them_2_value": {
+              "label": "Value",
+              "options__1": {
+                "label": "Tick"
+              },
+              "options__2": {
+                "label": "Cross"
+              },
+              "options__3": {
+                "label": "Text"
+              },
+              "options__4": {
+                "label": "Dash (not assessed)"
+              }
+            },
+            "them_2_text": {
+              "label": "Text (when value is Text)"
+            },
+            "them_2_source": {
+              "label": "Source number"
+            }
+          }
+        },
+        "source": {
+          "name": "Source",
+          "settings": {
+            "label": {
+              "label": "Citation",
+              "info": "e.g. author, year, journal."
+            },
+            "url": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Comparison table"
+        }
+      }
+    },
+    "faq_band": {
+      "name": "FAQ band",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "link_label": {
+          "label": "Link label",
+          "info": "Shown only when a link is set."
+        },
+        "link": {
+          "label": "Link"
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "FAQ band"
+        }
+      }
+    },
+    "feature_band": {
+      "name": "Feature band",
+      "settings": {
+        "mark": {
+          "label": "Mark (optional)",
+          "info": "Small square logo mark above the heading."
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro line"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "palette": {
+          "label": "Colour field",
+          "options__1": {
+            "label": "Forest and gold"
+          },
+          "options__2": {
+            "label": "Sage"
+          },
+          "options__3": {
+            "label": "Ink"
+          }
+        }
+      },
+      "blocks": {
+        "feature": {
+          "name": "Feature row",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Layers"
+              },
+              "options__2": {
+                "label": "Droplet"
+              },
+              "options__3": {
+                "label": "Ruler"
+              },
+              "options__4": {
+                "label": "Knife"
+              },
+              "options__5": {
+                "label": "Information"
+              },
+              "options__6": {
+                "label": "Shield"
+              },
+              "options__7": {
+                "label": "Check"
+              },
+              "options__8": {
+                "label": "Truck"
+              },
+              "options__9": {
+                "label": "Returns"
+              },
+              "options__10": {
+                "label": "Gift"
+              }
+            },
+            "icon_image": {
+              "label": "Custom icon (optional)"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Short line"
+            }
+          }
+        },
+        "badge": {
+          "name": "Badge tile",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Layers"
+              },
+              "options__2": {
+                "label": "Droplet"
+              },
+              "options__3": {
+                "label": "Ruler"
+              },
+              "options__4": {
+                "label": "Knife"
+              },
+              "options__5": {
+                "label": "Information"
+              },
+              "options__6": {
+                "label": "Shield"
+              },
+              "options__7": {
+                "label": "Check"
+              },
+              "options__8": {
+                "label": "Truck"
+              },
+              "options__9": {
+                "label": "Returns"
+              },
+              "options__10": {
+                "label": "Gift"
+              }
+            },
+            "icon_image": {
+              "label": "Custom icon (optional)"
+            },
+            "label": {
+              "label": "Label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Feature band"
+        }
+      }
+    },
+    "feature_bento": {
+      "name": "Feature bento",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "intro": {
+          "label": "Intro line"
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Tile",
+          "settings": {
+            "caption": {
+              "label": "Caption"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "product": {
+              "label": "Or use a product image"
+            },
+            "media_position": {
+              "label": "Product image position"
+            },
+            "asset": {
+              "label": "Or theme asset filename"
+            },
+            "image_alt": {
+              "label": "Image alt text"
+            },
+            "label_left": {
+              "label": "Image label, left (optional)",
+              "info": "For a side-by-side comparison photo, e.g. the two surfaces being compared."
+            },
+            "label_right": {
+              "label": "Image label, right (optional)"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Feature bento"
+        }
+      }
+    },
+    "feature_overlay": {
+      "name": "Feature overlay",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro line"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "image": {
+          "label": "Background image",
+          "info": "Landscape, at least 2000px wide. Keep the subject away from the panel side."
+        },
+        "product": {
+          "label": "Or use a product image"
+        },
+        "media_position": {
+          "label": "Product image position"
+        },
+        "asset": {
+          "label": "Or theme asset filename"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        },
+        "panel_position": {
+          "label": "Panel position (desktop)",
+          "options__1": {
+            "label": "Right"
+          },
+          "options__2": {
+            "label": "Left"
+          }
+        }
+      },
+      "blocks": {
+        "feature": {
+          "name": "Feature",
+          "settings": {
+            "stat": {
+              "label": "Short stat (optional)",
+              "info": "e.g. 304. Replaces the icon."
+            },
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Layers"
+              },
+              "options__2": {
+                "label": "Droplet"
+              },
+              "options__3": {
+                "label": "Ruler"
+              },
+              "options__4": {
+                "label": "Knife"
+              },
+              "options__5": {
+                "label": "Information"
+              },
+              "options__6": {
+                "label": "Shield"
+              },
+              "options__7": {
+                "label": "Truck"
+              },
+              "options__8": {
+                "label": "Returns"
+              },
+              "options__9": {
+                "label": "Calendar"
+              },
+              "options__10": {
+                "label": "Gift"
+              }
+            },
+            "icon_image": {
+              "label": "Custom icon (optional)"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Feature overlay"
+        }
+      }
+    },
+    "featured_product": {
+      "name": "Featured product",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "product": {
+          "label": "Product"
+        },
+        "tag": {
+          "label": "Tag"
+        },
+        "subtitle": {
+          "label": "Subtitle"
+        },
+        "badge": {
+          "label": "Image badge",
+          "info": "Leave blank to hide. Do not use a countdown or a made-up offer."
+        },
+        "note": {
+          "label": "Note under the options",
+          "info": "Optional. Use only a delivery window you can stand behind. Leave blank to hide."
+        },
+        "hidden_media": {
+          "label": "Hide product images at positions",
+          "info": "Comma-separated, e.g. 2,3. Size choices come from the product's options."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Featured product"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "header_1": {
+          "content": "Background"
+        },
+        "bg_type": {
+          "label": "Background type",
+          "options__1": {
+            "label": "Colour"
+          },
+          "options__2": {
+            "label": "Image"
+          }
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "bg_image": {
+          "label": "Image",
+          "info": "Wide photo, at least 2000px. Shown when the type is Image, under a forest green tint with white text."
+        },
+        "overlay": {
+          "label": "Image tint",
+          "info": "Keep high enough for white text to stay readable."
+        },
+        "header_2": {
+          "content": "Brand and sign-up"
+        },
+        "tagline": {
+          "label": "Short line under the name"
+        },
+        "show_newsletter": {
+          "label": "Show newsletter"
+        },
+        "newsletter_title": {
+          "label": "Newsletter title"
+        },
+        "newsletter_text": {
+          "label": "Newsletter text"
+        },
+        "wordmark_image": {
+          "label": "Wordmark image (optional)",
+          "info": "Replaces the store name text."
+        },
+        "show_big_name": {
+          "label": "Show large name at the bottom"
+        },
+        "header_3": {
+          "content": "Social (hidden when empty)"
+        },
+        "social_instagram": {
+          "label": "Instagram"
+        },
+        "social_tiktok": {
+          "label": "TikTok"
+        },
+        "social_facebook": {
+          "label": "Facebook"
+        },
+        "social_youtube": {
+          "label": "YouTube"
+        },
+        "social_pinterest": {
+          "label": "Pinterest"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menu column",
+          "settings": {
+            "title": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "links": {
+          "name": "Link column",
+          "settings": {
+            "title": {
+              "label": "Heading"
+            },
+            "label_1": {
+              "label": "Link 1 label"
+            },
+            "url_1": {
+              "label": "Link 1"
+            },
+            "label_2": {
+              "label": "Link 2 label"
+            },
+            "url_2": {
+              "label": "Link 2"
+            },
+            "label_3": {
+              "label": "Link 3 label"
+            },
+            "url_3": {
+              "label": "Link 3"
+            },
+            "label_4": {
+              "label": "Link 4 label"
+            },
+            "url_4": {
+              "label": "Link 4"
+            },
+            "label_5": {
+              "label": "Link 5 label"
+            },
+            "url_5": {
+              "label": "Link 5"
+            },
+            "label_6": {
+              "label": "Link 6 label"
+            },
+            "url_6": {
+              "label": "Link 6"
+            }
+          }
+        },
+        "statement": {
+          "name": "Disclosure line",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Approved disclosures only (see CLAIMS_REGISTER)."
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "menu": {
+          "label": "Category bar menu"
+        },
+        "utility_menu": {
+          "label": "Utility links (left of logo)"
+        }
+      }
+    },
+    "hero_split": {
+      "name": "Hero split",
+      "settings": {
+        "color_scheme": {
+          "label": "Panel colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_1_label": {
+          "label": "Secondary button label (sand)"
+        },
+        "button_1_link": {
+          "label": "Secondary button link"
+        },
+        "button_2_label": {
+          "label": "Primary button label"
+        },
+        "button_2_link": {
+          "label": "Primary button link"
+        },
+        "small_link_label": {
+          "label": "Small link under buttons",
+          "info": "For example, offer terms. Hidden when empty."
+        },
+        "small_link": {
+          "label": "Small link URL"
+        },
+        "header_1": {
+          "content": "Image (4:3 desktop, 4:5 mobile)"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "product": {
+          "label": "Or use a product image"
+        },
+        "media_position": {
+          "label": "Product image position"
+        },
+        "asset": {
+          "label": "Or theme asset filename"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        },
+        "badge": {
+          "label": "Badge circle text"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Hero split"
+        }
+      }
+    },
+    "image_accordion": {
+      "name": "Image + accordion",
+      "settings": {
+        "open_first": {
+          "label": "Open the first row"
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "anchor": {
+          "label": "Anchor id"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "product": {
+          "label": "Or use a product image"
+        },
+        "media_position": {
+          "label": "Product image position"
+        },
+        "asset": {
+          "label": "Or theme asset filename"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "content": {
+              "label": "Content"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Image + accordion"
+        }
+      }
+    },
+    "main_customer": {
+      "name": "Customer account"
+    },
+    "main_password": {
+      "name": "Password"
+    },
+    "main_product": {
+      "name": "Product information",
+      "settings": {
+        "show_breadcrumb": {
+          "label": "Show breadcrumb"
+        },
+        "hidden_media": {
+          "label": "Hide product images at positions",
+          "info": "Comma-separated, e.g. 2,3"
+        }
+      }
+    },
+    "main_resource": {
+      "name": "Main content"
+    },
+    "stats_aura": {
+      "name": "Stats",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "intro": {
+          "label": "Intro line"
+        },
+        "note": {
+          "label": "Footnote",
+          "info": "Optional source or qualifier under the cards."
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "stat": {
+          "name": "Stat",
+          "settings": {
+            "value": {
+              "label": "Value",
+              "info": "e.g. 304 or 18–20. Approved figures only."
+            },
+            "suffix": {
+              "label": "Suffix",
+              "info": "e.g. %"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "palette": {
+              "label": "Hover colour",
+              "options__1": {
+                "label": "Sage"
+              },
+              "options__2": {
+                "label": "Ink"
+              },
+              "options__3": {
+                "label": "Meadow"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Stats"
+        }
+      }
+    },
+    "sticky_atc": {
+      "name": "Sticky add to cart",
+      "settings": {
+        "show_variant": {
+          "label": "Show selected option"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Sticky add to cart"
+        }
+      }
+    },
+    "styleguide": {
+      "name": "Styleguide"
+    },
+    "text_reveal": {
+      "name": "Statement reveal",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "text": {
+          "label": "Statement",
+          "info": "One or two sentences. Approved wording only."
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "animate_by": {
+          "label": "Reveal by",
+          "options__1": {
+            "label": "Words"
+          },
+          "options__2": {
+            "label": "Letters"
+          }
+        },
+        "direction": {
+          "label": "Enter from",
+          "options__1": {
+            "label": "Top"
+          },
+          "options__2": {
+            "label": "Bottom"
+          }
+        },
+        "size": {
+          "label": "Text size",
+          "options__1": {
+            "label": "Large"
+          },
+          "options__2": {
+            "label": "Extra large"
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "options__1": {
+            "label": "Centre"
+          },
+          "options__2": {
+            "label": "Left"
+          }
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Statement reveal"
+        }
+      }
+    },
+    "transparency_split": {
+      "name": "Transparency split",
+      "settings": {
+        "panel_scheme": {
+          "label": "Panel colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "image_right": {
+          "label": "Image on the right"
+        },
+        "header_1": {
+          "content": "Image (3:4)"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "product": {
+          "label": "Or use a product image"
+        },
+        "media_position": {
+          "label": "Product image position"
+        },
+        "asset": {
+          "label": "Or theme asset filename"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        }
+      },
+      "blocks": {
+        "check": {
+          "name": "Checklist item",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Transparency split"
+        }
+      }
+    },
+    "trust_bar": {
+      "name": "Trust bar",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Truck"
+              },
+              "options__2": {
+                "label": "Returns"
+              },
+              "options__3": {
+                "label": "Calendar"
+              },
+              "options__4": {
+                "label": "Shield"
+              },
+              "options__5": {
+                "label": "Layers"
+              },
+              "options__6": {
+                "label": "Knife"
+              },
+              "options__7": {
+                "label": "Information"
+              },
+              "options__8": {
+                "label": "Droplet"
+              },
+              "options__9": {
+                "label": "Ruler"
+              },
+              "options__10": {
+                "label": "Gift"
+              }
+            },
+            "icon_image": {
+              "label": "Custom icon (optional)",
+              "info": "Square SVG or PNG, line style. Replaces the icon above."
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Trust bar"
+        }
+      }
+    },
+    "value_grid": {
+      "name": "Story grid",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "intro": {
+          "label": "Intro"
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "value": {
+          "name": "Value",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "image": {
+              "label": "Image (4:5)"
+            },
+            "product": {
+              "label": "Or use a product image"
+            },
+            "media_position": {
+              "label": "Product image position"
+            },
+            "asset": {
+              "label": "Or theme asset filename"
+            },
+            "image_alt": {
+              "label": "Image alt text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Story grid"
+        }
+      }
+    },
+    "whats_included": {
+      "name": "What's included",
+      "settings": {
+        "open_first": {
+          "label": "Open the first row in each tab"
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "anchor": {
+          "label": "Anchor id"
+        },
+        "product": {
+          "label": "Product (for images)"
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Item",
+          "settings": {
+            "label": {
+              "label": "Tab label"
+            },
+            "thumb": {
+              "label": "Tab photo",
+              "info": "Square, product on a plain background."
+            },
+            "thumb_position": {
+              "label": "Or product image position for the tab photo"
+            },
+            "image": {
+              "label": "Panel image"
+            },
+            "image_position": {
+              "label": "Or product image position for the panel"
+            },
+            "image_alt": {
+              "label": "Panel image alt text"
+            },
+            "row_1_title": {
+              "label": "Row 1 title"
+            },
+            "row_1_text": {
+              "label": "Row 1 text"
+            },
+            "row_2_title": {
+              "label": "Row 2 title"
+            },
+            "row_2_text": {
+              "label": "Row 2 text"
+            },
+            "row_3_title": {
+              "label": "Row 3 title"
+            },
+            "row_3_text": {
+              "label": "Row 3 text"
+            },
+            "row_4_title": {
+              "label": "Row 4 title"
+            },
+            "row_4_text": {
+              "label": "Row 4 text"
+            },
+            "specs": {
+              "label": "Specs line"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "What's included"
+        }
+      }
+    },
+    "why_card": {
+      "name": "Why we made this",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "panel_scheme": {
+          "label": "Panel colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "tag": {
+          "label": "Tag"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "image": {
+          "label": "Image (1:1)"
+        },
+        "product": {
+          "label": "Or use a product image"
+        },
+        "media_position": {
+          "label": "Product image position"
+        },
+        "asset": {
+          "label": "Or theme asset filename"
+        },
+        "image_alt": {
+          "label": "Image alt text"
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Why we made this"
+        }
+      }
+    }
+  },
+  "blocks": {
+    "accordion_item": {
+      "name": "Accordion row",
+      "settings": {
+        "title": {
+          "label": "Title"
+        },
+        "anchor": {
+          "label": "Anchor id",
+          "info": "Lets links like #material-facts open this row. Also listed in Jump links."
+        },
+        "jump_link": {
+          "label": "List in Jump links",
+          "info": "Product page only. Needs an anchor id."
+        },
+        "open": {
+          "label": "Open by default"
+        },
+        "content": {
+          "label": "Content"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Accordion row"
+        }
+      }
+    },
+    "badge": {
+      "name": "Badge",
+      "settings": {
+        "text": {
+          "label": "Text"
+        },
+        "style": {
+          "label": "Style",
+          "options__1": {
+            "label": "Chip"
+          },
+          "options__2": {
+            "label": "Circle"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Badge"
+        }
+      }
+    },
+    "button": {
+      "name": "Button",
+      "settings": {
+        "label": {
+          "label": "Label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "style": {
+          "label": "Style",
+          "info": "The amber Add to cart colour is reserved for the buy button.",
+          "options__1": {
+            "label": "Primary"
+          },
+          "options__2": {
+            "label": "Secondary"
+          },
+          "options__3": {
+            "label": "Text link"
+          }
+        },
+        "full_width": {
+          "label": "Full width"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Button"
+        }
+      }
+    },
+    "heading": {
+      "name": "Heading",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "style": {
+          "label": "Style",
+          "options__1": {
+            "label": "Display"
+          },
+          "options__2": {
+            "label": "Headline large"
+          },
+          "options__3": {
+            "label": "Headline medium"
+          },
+          "options__4": {
+            "label": "Headline small"
+          },
+          "options__5": {
+            "label": "Title"
+          }
+        },
+        "tag": {
+          "label": "HTML tag",
+          "options__1": {
+            "label": "H2"
+          },
+          "options__2": {
+            "label": "H3"
+          },
+          "options__3": {
+            "label": "Paragraph"
+          }
+        },
+        "alignment": {
+          "label": "Alignment",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Center"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Heading"
+        }
+      }
+    },
+    "icon_feature": {
+      "name": "Icon feature",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options__1": {
+            "label": "Check circle"
+          },
+          "options__2": {
+            "label": "Check"
+          },
+          "options__3": {
+            "label": "Layers"
+          },
+          "options__4": {
+            "label": "Droplet"
+          },
+          "options__5": {
+            "label": "Ruler"
+          },
+          "options__6": {
+            "label": "Knife"
+          },
+          "options__7": {
+            "label": "Info"
+          },
+          "options__8": {
+            "label": "Shield"
+          },
+          "options__9": {
+            "label": "Truck"
+          },
+          "options__10": {
+            "label": "Return"
+          },
+          "options__11": {
+            "label": "Calendar"
+          },
+          "options__12": {
+            "label": "Gift"
+          }
+        },
+        "icon_image": {
+          "label": "Custom icon (optional)"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Icon feature"
+        }
+      }
+    },
+    "image": {
+      "name": "Image",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Set alt text on the image in Files."
+        },
+        "ratio": {
+          "label": "Shape",
+          "options__1": {
+            "label": "Square"
+          },
+          "options__2": {
+            "label": "Landscape"
+          },
+          "options__3": {
+            "label": "Portrait"
+          },
+          "options__4": {
+            "label": "Tall"
+          }
+        },
+        "rounded": {
+          "label": "Rounded corners"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Image"
+        }
+      }
+    },
+    "spacer": {
+      "name": "Spacer",
+      "settings": {
+        "line": {
+          "label": "Show a hairline"
+        },
+        "size": {
+          "label": "Height",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          },
+          "options__4": {
+            "label": "Extra large"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Spacer"
+        },
+        "preset_2": {
+          "name": "Divider"
+        }
+      }
+    },
+    "text": {
+      "name": "Text",
+      "settings": {
+        "text": {
+          "label": "Text"
+        },
+        "style": {
+          "label": "Size",
+          "options__1": {
+            "label": "Body"
+          },
+          "options__2": {
+            "label": "Small"
+          },
+          "options__3": {
+            "label": "Fine print"
+          }
+        },
+        "muted": {
+          "label": "Muted colour"
+        },
+        "alignment": {
+          "label": "Alignment",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Center"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Text"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "video": {
+          "label": "Video file"
+        },
+        "video_url": {
+          "label": "Or YouTube / Vimeo link"
+        },
+        "title": {
+          "label": "Video title (for screen readers)"
+        },
+        "autoplay": {
+          "label": "Autoplay muted and loop (video file only)"
+        },
+        "ratio": {
+          "label": "Shape",
+          "options__1": {
+            "label": "Landscape, portrait on mobile"
+          },
+          "options__2": {
+            "label": "Landscape"
+          },
+          "options__3": {
+            "label": "Square"
+          },
+          "options__4": {
+            "label": "Vertical"
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Video"
+        }
+      }
+    },
+    "private_assurance": {
+      "name": "Reassurance box",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options__1": {
+            "label": "Check circle"
+          },
+          "options__2": {
+            "label": "Check"
+          },
+          "options__3": {
+            "label": "Layers"
+          },
+          "options__4": {
+            "label": "Droplet"
+          },
+          "options__5": {
+            "label": "Ruler"
+          },
+          "options__6": {
+            "label": "Knife"
+          },
+          "options__7": {
+            "label": "Info"
+          },
+          "options__8": {
+            "label": "Shield"
+          },
+          "options__9": {
+            "label": "Truck"
+          },
+          "options__10": {
+            "label": "Return"
+          },
+          "options__11": {
+            "label": "Calendar"
+          },
+          "options__12": {
+            "label": "Gift"
+          }
+        },
+        "icon_image": {
+          "label": "Custom icon (optional)"
+        },
+        "text": {
+          "label": "Text",
+          "info": "Only promises you can stand behind (guarantee, delivery)."
+        }
+      }
+    },
+    "private_buy_buttons": {
+      "name": "Buy buttons",
+      "settings": {
+        "show_payment_terms": {
+          "label": "Show instalment message"
+        }
+      }
+    },
+    "private_jump_links": {
+      "name": "Jump links",
+      "settings": {
+        "paragraph_1": {
+          "content": "Lists every Accordion row in this section that has an anchor id."
+        }
+      }
+    },
+    "private_list_item": {
+      "name": "List item",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options__1": {
+            "label": "Check circle"
+          },
+          "options__2": {
+            "label": "Check"
+          },
+          "options__3": {
+            "label": "Layers"
+          },
+          "options__4": {
+            "label": "Droplet"
+          },
+          "options__5": {
+            "label": "Ruler"
+          },
+          "options__6": {
+            "label": "Knife"
+          },
+          "options__7": {
+            "label": "Info"
+          },
+          "options__8": {
+            "label": "Shield"
+          },
+          "options__9": {
+            "label": "Truck"
+          },
+          "options__10": {
+            "label": "Return"
+          },
+          "options__11": {
+            "label": "Calendar"
+          },
+          "options__12": {
+            "label": "Gift"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "private_offer_card": {
+      "name": "Offer card",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "title": {
+          "label": "Title",
+          "info": "The card is hidden when the title is empty."
+        },
+        "code": {
+          "label": "Discount code",
+          "info": "Shows a Copy button. Only enter a live code that applies to this product."
+        },
+        "color_scheme": {
+          "label": "Colour scheme"
+        }
+      }
+    },
+    "private_product_benefits": {
+      "name": "Benefit points",
+      "settings": {
+        "link_label": {
+          "label": "Link label"
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "private_product_header": {
+      "name": "Title and price",
+      "settings": {
+        "tag": {
+          "label": "Tag",
+          "info": "Connect a dynamic source (e.g. rosaea.material) to fill this from the product."
+        },
+        "subtitle": {
+          "label": "Subtitle"
+        },
+        "show_price": {
+          "label": "Show price"
+        }
+      }
+    }
+  },
+  "settings_schema": {
+    "brand": {
+      "name": "Brand",
+      "settings": {
+        "logo": {
+          "label": "Logo (SVG or PNG)",
+          "info": "Leave empty to show the shop name in Newsreader."
+        },
+        "favicon": {
+          "label": "Favicon",
+          "info": "32 x 32 px PNG."
+        }
+      }
+    },
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "header": {
+          "content": "Colour schemes"
+        },
+        "background": {
+          "label": "Background"
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    }
+  }
+}

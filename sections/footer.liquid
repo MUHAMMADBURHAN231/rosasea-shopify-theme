@@ -177,26 +177,26 @@
 
 {% schema %}
 {
-  "name": "Footer",
+  "name": "t:sections.footer.name",
   "tag": "div",
   "class": "section-footer",
   "settings": [
     {
       "type": "header",
-      "content": "Background"
+      "content": "t:sections.footer.settings.header_1.content"
     },
     {
       "type": "select",
       "id": "bg_type",
-      "label": "Background type",
+      "label": "t:sections.footer.settings.bg_type.label",
       "options": [
         {
           "value": "color",
-          "label": "Colour"
+          "label": "t:sections.footer.settings.bg_type.options__1.label"
         },
         {
           "value": "image",
-          "label": "Image"
+          "label": "t:sections.footer.settings.bg_type.options__2.label"
         }
       ],
       "default": "color"
@@ -204,195 +204,195 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Colour scheme",
-      "info": "Edit colours in Theme settings > Colors.",
+      "label": "t:sections.footer.settings.color_scheme.label",
+      "info": "t:sections.footer.settings.color_scheme.info",
       "default": "alt"
     },
     {
       "type": "image_picker",
       "id": "bg_image",
-      "label": "Image",
-      "info": "Wide photo, at least 2000px. Shown when the type is Image, under a forest green tint with white text."
+      "label": "t:sections.footer.settings.bg_image.label",
+      "info": "t:sections.footer.settings.bg_image.info"
     },
     {
       "type": "range",
       "id": "overlay",
-      "label": "Image tint",
+      "label": "t:sections.footer.settings.overlay.label",
       "min": 40,
       "max": 90,
       "step": 5,
       "unit": "%",
       "default": 70,
-      "info": "Keep high enough for white text to stay readable."
+      "info": "t:sections.footer.settings.overlay.info"
     },
     {
       "type": "header",
-      "content": "Brand and sign-up"
+      "content": "t:sections.footer.settings.header_2.content"
     },
     {
       "type": "text",
       "id": "tagline",
-      "label": "Short line under the name"
+      "label": "t:sections.footer.settings.tagline.label"
     },
     {
       "type": "checkbox",
       "id": "show_newsletter",
-      "label": "Show newsletter",
+      "label": "t:sections.footer.settings.show_newsletter.label",
       "default": true
     },
     {
       "type": "text",
       "id": "newsletter_title",
-      "label": "Newsletter title"
+      "label": "t:sections.footer.settings.newsletter_title.label"
     },
     {
       "type": "text",
       "id": "newsletter_text",
-      "label": "Newsletter text"
+      "label": "t:sections.footer.settings.newsletter_text.label"
     },
     {
       "type": "image_picker",
       "id": "wordmark_image",
-      "label": "Wordmark image (optional)",
-      "info": "Replaces the store name text."
+      "label": "t:sections.footer.settings.wordmark_image.label",
+      "info": "t:sections.footer.settings.wordmark_image.info"
     },
     {
       "type": "checkbox",
       "id": "show_big_name",
-      "label": "Show large name at the bottom",
+      "label": "t:sections.footer.settings.show_big_name.label",
       "default": false
     },
     {
       "type": "header",
-      "content": "Social (hidden when empty)"
+      "content": "t:sections.footer.settings.header_3.content"
     },
     {
       "type": "url",
       "id": "social_instagram",
-      "label": "Instagram"
+      "label": "t:sections.footer.settings.social_instagram.label"
     },
     {
       "type": "url",
       "id": "social_tiktok",
-      "label": "TikTok"
+      "label": "t:sections.footer.settings.social_tiktok.label"
     },
     {
       "type": "url",
       "id": "social_facebook",
-      "label": "Facebook"
+      "label": "t:sections.footer.settings.social_facebook.label"
     },
     {
       "type": "url",
       "id": "social_youtube",
-      "label": "YouTube"
+      "label": "t:sections.footer.settings.social_youtube.label"
     },
     {
       "type": "url",
       "id": "social_pinterest",
-      "label": "Pinterest"
+      "label": "t:sections.footer.settings.social_pinterest.label"
     }
   ],
   "max_blocks": 10,
   "blocks": [
     {
       "type": "menu",
-      "name": "Menu column",
+      "name": "t:sections.footer.blocks.menu.name",
       "limit": 4,
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Heading"
+          "label": "t:sections.footer.blocks.menu.settings.title.label"
         },
         {
           "type": "link_list",
           "id": "menu",
-          "label": "Menu"
+          "label": "t:sections.footer.blocks.menu.settings.menu.label"
         }
       ]
     },
     {
       "type": "links",
-      "name": "Link column",
+      "name": "t:sections.footer.blocks.links.name",
       "limit": 4,
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Heading"
+          "label": "t:sections.footer.blocks.links.settings.title.label"
         },
         {
           "type": "text",
           "id": "label_1",
-          "label": "Link 1 label"
+          "label": "t:sections.footer.blocks.links.settings.label_1.label"
         },
         {
           "type": "url",
           "id": "url_1",
-          "label": "Link 1"
+          "label": "t:sections.footer.blocks.links.settings.url_1.label"
         },
         {
           "type": "text",
           "id": "label_2",
-          "label": "Link 2 label"
+          "label": "t:sections.footer.blocks.links.settings.label_2.label"
         },
         {
           "type": "url",
           "id": "url_2",
-          "label": "Link 2"
+          "label": "t:sections.footer.blocks.links.settings.url_2.label"
         },
         {
           "type": "text",
           "id": "label_3",
-          "label": "Link 3 label"
+          "label": "t:sections.footer.blocks.links.settings.label_3.label"
         },
         {
           "type": "url",
           "id": "url_3",
-          "label": "Link 3"
+          "label": "t:sections.footer.blocks.links.settings.url_3.label"
         },
         {
           "type": "text",
           "id": "label_4",
-          "label": "Link 4 label"
+          "label": "t:sections.footer.blocks.links.settings.label_4.label"
         },
         {
           "type": "url",
           "id": "url_4",
-          "label": "Link 4"
+          "label": "t:sections.footer.blocks.links.settings.url_4.label"
         },
         {
           "type": "text",
           "id": "label_5",
-          "label": "Link 5 label"
+          "label": "t:sections.footer.blocks.links.settings.label_5.label"
         },
         {
           "type": "url",
           "id": "url_5",
-          "label": "Link 5"
+          "label": "t:sections.footer.blocks.links.settings.url_5.label"
         },
         {
           "type": "text",
           "id": "label_6",
-          "label": "Link 6 label"
+          "label": "t:sections.footer.blocks.links.settings.label_6.label"
         },
         {
           "type": "url",
           "id": "url_6",
-          "label": "Link 6"
+          "label": "t:sections.footer.blocks.links.settings.url_6.label"
         }
       ]
     },
     {
       "type": "statement",
-      "name": "Disclosure line",
+      "name": "t:sections.footer.blocks.statement.name",
       "limit": 3,
       "settings": [
         {
           "type": "textarea",
           "id": "text",
-          "label": "Text",
-          "info": "Approved disclosures only (see CLAIMS_REGISTER)."
+          "label": "t:sections.footer.blocks.statement.settings.text.label",
+          "info": "t:sections.footer.blocks.statement.settings.text.info"
         }
       ]
     }

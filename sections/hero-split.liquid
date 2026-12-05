@@ -27,12 +27,22 @@
         {%- if section.settings.text != blank -%}
           <p class="type-body-md">{{ section.settings.text | escape }}</p>
         {%- endif -%}
-        {%- if section.settings.button_1_label != blank and section.settings.button_1_link != blank or section.settings.button_2_label != blank and section.settings.button_2_link != blank -%}
+        {%- liquid
+          assign show_b1 = false
+          assign show_b2 = false
+          if section.settings.button_1_label != blank and section.settings.button_1_link != blank
+            assign show_b1 = true
+          endif
+          if section.settings.button_2_label != blank and section.settings.button_2_link != blank
+            assign show_b2 = true
+          endif
+        -%}
+        {%- if show_b1 or show_b2 -%}
           <div class="button-row">
-            {%- if section.settings.button_1_label != blank and section.settings.button_1_link != blank -%}
+            {%- if show_b1 -%}
               <a class="button button--secondary" href="{{ section.settings.button_1_link }}">{{ section.settings.button_1_label | escape }} <span aria-hidden="true">→</span></a>
             {%- endif -%}
-            {%- if section.settings.button_2_label != blank and section.settings.button_2_link != blank -%}
+            {%- if show_b2 -%}
               <a class="button" href="{{ section.settings.button_2_link }}">{{ section.settings.button_2_label | escape }} <span aria-hidden="true">→</span></a>
             {%- endif -%}
           </div>

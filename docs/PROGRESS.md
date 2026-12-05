@@ -4,6 +4,42 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-06 — Refactor Phase 0 + Phase 1 (editability): checkpoint for review
+
+**REQ:** theme refactor (editable theme) · **Branch:** `refactor/editable-theme` (baseline `8318e5f`) · **Status:** Phase 1 ready for review; Phases 2–3 not started.
+
+### Planning sequence (skills.md)
+1–3. No new UI, no Figma: structure-only refactor. Visual source stays DESIGN.md + baseline screenshots.
+4. Content inventory: docs/audit/inventory.md (every file read).
+5. Components: colour schemes, shared theme blocks, block-based PDP buy box, sticky ATC section.
+6. States: empty settings hide output (buttons need label + link; jump links hide with no rows).
+7. Responsive: verified by 1440/390 pixel diff.
+8. A11y: axe 0 violations on home and PDP at 1440 and 390.
+
+### Done
+- Phase 0: docs/audit/baseline.md (theme check, Lighthouse, axe), 22 baseline screenshots, docs/audit/inventory.md, architecture contract appended to AGENTS.md.
+- Colour schemes (Theme settings > Colors): surface, alt, butter, butter-50, mint, brand, brand-deep, seasonal, ink, mapped to DESIGN.md tokens; they generate the `band--<id>` classes.
+- Theme blocks: heading, text, button, image, icon-feature, accordion-item, badge, spacer, video; private `_list-item` and PDP blocks.
+- main-product buy box built from reorderable blocks (@theme + @app allowed); sticky add to cart is its own section.
+- Every section with a colour: `color_scheme` setting replacing hardcoded bands or ad-hoc selects; section spacing controls; JSON migrated (docs/audit/migrations.md).
+- Buttons without a link no longer render with `href="#"`; "open first row" is a setting; cart drawer shipping line setting; header shop name escaped; stats eyebrow bug fixed.
+- All schema labels moved to locales/en.default.schema.json (707 strings).
+
+### Evidence
+- `shopify theme check --fail-level error`: 81 files, 0 offenses.
+- Pixel diff vs baseline (shoot-all.js + diff.js, threshold 48): 22/22 identical (home, product, collection, list-collections, page, cart, cart-filled, search, search-empty, 404, blog at 1440 and 390).
+- PDP functional check: sticky bar shows after scrolling past Add to cart, follows variant change, URL gets `?variant=`; jump links list Material facts, Knife care, Nickel, Use & care and open their rows; Copy button present.
+- axe (wcag2a/aa/21aa/22aa + best-practice): 0 violations on home and PDP at 1440 and 390.
+
+### Not tested / open
+- Theme editor add/remove/reorder: needs an admin session (docs/audit/editor-test.md is a Phase 3 item).
+- `rosaea.*` metafields: blocks accept dynamic sources, but no metafield definitions exist; creating them is a store write that needs approval.
+- whats-included keeps up to 4 rows per tab as settings: tabs render each block twice (tab + panel), which theme blocks cannot do.
+- feature-band and stats-aura keep their own palette selects (token-based colour fields / WebGL palettes, not flat bands).
+- Lifestyle photos remain theme assets used as fallbacks (uploading to Files is a store write).
+
+---
+
 ## 2026-12-06 — Comparison rebuilt (reference style, mobile), homepage filled out
 
 **REQ:** homepage + PDP comparison · **Branch:** working tree on `feat/REQ-024-homepage-polish` (not committed) · **Status:** in progress (competitor data needed).

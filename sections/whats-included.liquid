@@ -78,7 +78,7 @@
                   {%- assign t_key = 'row_' | append: i | append: '_title' -%}
                   {%- assign c_key = 'row_' | append: i | append: '_text' -%}
                   {%- if block.settings[t_key] == blank -%}{%- continue -%}{%- endif -%}
-                  <details class="accordion__item" {% if i == 1 %}open{% endif %}>
+                  <details class="accordion__item" {% if i == 1 and section.settings.open_first %}open{% endif %}>
                     <summary class="accordion__summary">{{ block.settings[t_key] | escape }} {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
                     {%- if block.settings[c_key] != blank -%}
                       <div class="accordion__content rte stack-sm">{{ block.settings[c_key] }}</div>
@@ -116,6 +116,12 @@
   "tag": "section",
   "class": "section-whats-included",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open the first row in each tab",
+      "default": true
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",

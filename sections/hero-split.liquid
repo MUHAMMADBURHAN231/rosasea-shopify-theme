@@ -27,13 +27,13 @@
         {%- if section.settings.text != blank -%}
           <p class="type-body-md">{{ section.settings.text | escape }}</p>
         {%- endif -%}
-        {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+        {%- if section.settings.button_1_label != blank and section.settings.button_1_link != blank or section.settings.button_2_label != blank and section.settings.button_2_link != blank -%}
           <div class="button-row">
-            {%- if section.settings.button_1_label != blank -%}
-              <a class="button button--secondary" href="{{ section.settings.button_1_link | default: '#' }}">{{ section.settings.button_1_label | escape }} <span aria-hidden="true">→</span></a>
+            {%- if section.settings.button_1_label != blank and section.settings.button_1_link != blank -%}
+              <a class="button button--secondary" href="{{ section.settings.button_1_link }}">{{ section.settings.button_1_label | escape }} <span aria-hidden="true">→</span></a>
             {%- endif -%}
-            {%- if section.settings.button_2_label != blank -%}
-              <a class="button" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }} <span aria-hidden="true">→</span></a>
+            {%- if section.settings.button_2_label != blank and section.settings.button_2_link != blank -%}
+              <a class="button" href="{{ section.settings.button_2_link }}">{{ section.settings.button_2_label | escape }} <span aria-hidden="true">→</span></a>
             {%- endif -%}
           </div>
         {%- endif -%}

@@ -20,7 +20,7 @@
         <div class="accordion">
           {%- for block in rows -%}
             {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
-            <details class="accordion__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+            <details class="accordion__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
               <summary class="accordion__summary">{{ block.settings.title | escape }} {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
               <div class="accordion__content rte stack-sm">{{ block.settings.content }}</div>
             </details>
@@ -37,6 +37,12 @@
   "tag": "section",
   "class": "section-image-accordion",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open the first row",
+      "default": true
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",

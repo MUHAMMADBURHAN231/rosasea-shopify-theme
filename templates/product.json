@@ -206,7 +206,7 @@
     "trust": {
       "type": "trust-bar",
       "settings": {
-        "style": "butter"
+        "color_scheme": "butter"
       },
       "blocks": {
         "t1": {

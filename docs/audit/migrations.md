@@ -25,3 +25,8 @@ The buy box is now built from blocks. Section-defined blocks `overview` and `acc
 | embedded `<sticky-atc>` | new section `sticky-atc` in product.json after `main` |
 
 Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseline: identical at 1440 and 390.
+
+## 2026-12-06 · trust-bar: colour select → `color_scheme`
+
+- templates\index.json:trust style='butter' -> color_scheme='butter'
+- templates\product.json:trust style='butter' -> color_scheme='butter'

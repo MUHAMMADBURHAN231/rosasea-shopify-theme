@@ -32,6 +32,9 @@
       "yes": "Yes",
       "no": "No",
       "not_assessed": "Not assessed"
+    },
+    "value_grid": {
+      "label": "Values"
     }
   },
   "products": {

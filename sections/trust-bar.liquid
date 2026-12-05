@@ -1,22 +1,8 @@
 {%- liquid
   assign items = section.blocks | where: 'type', 'item'
-  case section.settings.style
-    when 'butter'
-      assign band = 'band--butter'
-    when 'surface'
-      assign band = 'band--surface'
-    when 'seasonal'
-      assign band = 'band--seasonal on-dark'
-    when 'ink'
-      assign band = 'band--ink on-dark'
-    when 'brand'
-      assign band = 'band--brand on-dark'
-    else
-      assign band = 'band--brand-deep on-dark'
-  endcase
 -%}
 {%- if items.size > 0 -%}
-  <div class="trust-bar {{ band }}">
+  <div class="trust-bar {% render 'scheme-class', scheme: section.settings.color_scheme %}">
     <ul role="list" class="trust-bar__list container-wide">
       {%- for block in items -%}
         {%- if block.settings.text == blank -%}{%- continue -%}{%- endif -%}
@@ -40,19 +26,11 @@
   "class": "section-trust-bar",
   "settings": [
     {
-      "type": "select",
-      "id": "style",
-      "label": "Band",
-      "options": [
-        { "value": "ink", "label": "Ink (dark teal)" },
-        { "value": "brand-deep", "label": "Brand deep" },
-        { "value": "brand", "label": "Sage" },
-        { "value": "butter", "label": "Butter" },
-        { "value": "surface", "label": "Paper" },
-        { "value": "seasonal", "label": "Wine" }
-      ],
-      "default": "ink",
-      "info": "Wine is the homepage benefit strip. Pick a band that differs from nearby sections elsewhere."
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "ink"
     }
   ],
   "max_blocks": 3,
@@ -66,16 +44,46 @@
           "id": "icon",
           "label": "Icon",
           "options": [
-            { "value": "truck", "label": "Truck" },
-            { "value": "return", "label": "Returns" },
-            { "value": "calendar", "label": "Calendar" },
-            { "value": "shield", "label": "Shield" },
-            { "value": "layers", "label": "Layers" },
-            { "value": "knife", "label": "Knife" },
-            { "value": "info", "label": "Information" },
-            { "value": "droplet", "label": "Droplet" },
-            { "value": "ruler", "label": "Ruler" },
-            { "value": "gift", "label": "Gift" }
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Returns"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "layers",
+              "label": "Layers"
+            },
+            {
+              "value": "knife",
+              "label": "Knife"
+            },
+            {
+              "value": "info",
+              "label": "Information"
+            },
+            {
+              "value": "droplet",
+              "label": "Droplet"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            }
           ],
           "default": "truck"
         },
@@ -85,10 +93,18 @@
           "label": "Custom icon (optional)",
           "info": "Square SVG or PNG, line style. Replaces the icon above."
         },
-        { "type": "text", "id": "text", "label": "Text" }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Trust bar" }]
+  "presets": [
+    {
+      "name": "Trust bar"
+    }
+  ]
 }
 {% endschema %}

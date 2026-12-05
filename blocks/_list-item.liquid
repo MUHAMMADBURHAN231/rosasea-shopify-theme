@@ -1,0 +1,74 @@
+{%- if block.settings.text != blank -%}
+  <li class="icon-list__item" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon, class: 'icon-list__icon' %}<span>{{ block.settings.text | escape }}</span></li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "List item",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "layers",
+          "label": "Layers"
+        },
+        {
+          "value": "droplet",
+          "label": "Droplet"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "knife",
+          "label": "Knife"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "List item"
+    }
+  ]
+}
+{% endschema %}

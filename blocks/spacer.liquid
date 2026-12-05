@@ -1,0 +1,55 @@
+{%- if block.settings.line -%}
+  <hr class="hairline" {{ block.shopify_attributes }}>
+{%- else -%}
+  <div class="spacer spacer--{{ block.settings.size }}" aria-hidden="true" {{ block.shopify_attributes }}></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Spacer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "line",
+      "label": "Show a hairline",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Height",
+      "options": [
+        {
+          "value": "sm",
+          "label": "Small"
+        },
+        {
+          "value": "md",
+          "label": "Medium"
+        },
+        {
+          "value": "lg",
+          "label": "Large"
+        },
+        {
+          "value": "xl",
+          "label": "Extra large"
+        }
+      ],
+      "default": "md"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spacer"
+    },
+    {
+      "name": "Divider",
+      "settings": {
+        "line": true
+      }
+    }
+  ]
+}
+{% endschema %}

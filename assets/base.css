@@ -128,15 +128,17 @@ a { color: inherit; text-decoration: none; }
 .shopify-section:has(> .section.band--butter) + .shopify-section > .section.band--butter,
 .shopify-section:has(> .section.band--butter-50) + .shopify-section > .section.band--butter-50 { padding-top: 0; }
 
-.band--surface { background: var(--color-surface); }
-.band--alt { background: var(--color-surface-alt); }
-.band--butter { background: var(--color-surface-butter); }
-.band--butter-50 { background: var(--color-surface-butter-50); }
-.band--mint { background: var(--color-surface-mint); }
-.band--brand { background: var(--color-brand); color: var(--color-on-brand); }
-.band--brand-deep { background: var(--color-brand-deep); color: var(--color-on-brand); }
-.band--seasonal { background: var(--color-seasonal); color: var(--color-on-brand); }
-.band--ink { background: var(--color-primary); color: var(--color-on-primary); }
+/* Theme blocks */
+.text-start { text-align: start; }
+.text-center { text-align: center; }
+.spacer--sm { height: var(--space-sm); }
+.spacer--md { height: var(--space-md); }
+.spacer--lg { height: var(--space-lg); }
+.spacer--xl { height: var(--space-xl); }
+.icon-feature { display: flex; align-items: flex-start; gap: var(--space-sm); }
+.icon-feature__icon { width: var(--space-xl); height: var(--space-xl); flex: none; color: var(--color-brand); object-fit: contain; }
+
+/* Band colours (.band--<scheme id>) are generated from the colour schemes in snippets/css-variables.liquid. */
 
 .stack-xs > * + * { margin-top: var(--space-xs); }
 .stack-sm > * + * { margin-top: var(--space-sm); }
@@ -735,8 +737,8 @@ dialog.cart-drawer::backdrop { background: var(--color-backdrop); }
 }
 /* Benefit points (check list under the title) */
 .benefit-list { display: grid; gap: var(--space-xs); list-style: none; padding: 0; }
-.benefit-list__item { display: flex; align-items: flex-start; gap: var(--space-sm); }
-.benefit-list__icon { width: var(--space-lg); height: var(--space-lg); flex: none; color: var(--color-brand); }
+.benefit-list > li { display: flex; align-items: flex-start; gap: var(--space-sm); }
+.benefit-list .icon-list__icon { width: var(--space-lg); height: var(--space-lg); flex: none; color: var(--color-brand); }
 .link--arrow { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--space-lg); }
 
 /* Reassurance box under Add to cart: soft sage tint, icon + body-md text */
@@ -796,8 +798,12 @@ dialog.cart-drawer::backdrop { background: var(--color-backdrop); }
 .pdp__proof { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
 .pdp__proof .icon { width: var(--space-md); height: var(--space-md); }
 .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); list-style: none; padding: 0; }
-.feature-grid__item { display: flex; align-items: flex-start; gap: var(--space-xs); }
-.feature-grid__icon { width: var(--space-lg); height: var(--space-lg); }
+.feature-grid > li { display: flex; align-items: flex-start; gap: var(--space-xs); }
+.feature-grid .icon-list__icon { width: var(--space-lg); height: var(--space-lg); }
+/* Accordion rows added as separate blocks read as one list. */
+.accordion--block + .accordion--block { border-top: 0; }
+.jump-links:has(.anchor-nav:empty) { display: none; }
+.stack-lg > .accordion--block + .accordion--block { margin-top: 0; }
 .pdp__head { display: grid; gap: var(--space-sm); }
 .pdp__head .price { font-size: var(--font-title-md-size); line-height: var(--font-title-md-line-height); }
 .pdp__buy .variant-pills { display: grid; grid-template-columns: repeat(2, 1fr); }

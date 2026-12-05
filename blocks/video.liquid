@@ -1,0 +1,73 @@
+{%- if block.settings.video != blank or block.settings.video_url != blank -%}
+  <div class="media media--{{ block.settings.ratio }} media--rounded" {{ block.shopify_attributes }}>
+    {%- if block.settings.video != blank -%}
+      {{ block.settings.video | video_tag: controls: true, muted: block.settings.autoplay, autoplay: block.settings.autoplay, loop: block.settings.autoplay, playsinline: true, preload: 'none', image_size: '1200x' }}
+    {%- else -%}
+      {{ block.settings.video_url | external_video_url: rel: 0 | external_video_tag: loading: 'lazy', title: block.settings.title }}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Video",
+  "tag": null,
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video file"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "Or YouTube / Vimeo link",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Video title (for screen readers)",
+      "default": "Video"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay muted and loop (video file only)",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Shape",
+      "options": [
+        {
+          "value": "16x9-4x5",
+          "label": "Landscape, portrait on mobile"
+        },
+        {
+          "value": "4x3",
+          "label": "Landscape"
+        },
+        {
+          "value": "1x1",
+          "label": "Square"
+        },
+        {
+          "value": "9x16",
+          "label": "Vertical"
+        }
+      ],
+      "default": "4x3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video"
+    }
+  ]
+}
+{% endschema %}

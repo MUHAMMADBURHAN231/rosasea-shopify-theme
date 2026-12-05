@@ -174,4 +174,8 @@
       --motion-surface-exit-duration: 0ms;
     }
   }
+  /* Colour schemes (Theme settings > Colors). Each scheme is a band class: band--<scheme id>. */
+  {%- for scheme in settings.color_schemes %}
+  .band--{{ scheme.id }} { --scheme-bg: {{ scheme.settings.background }}; --scheme-text: {{ scheme.settings.text }}; background: var(--scheme-bg); color: var(--scheme-text); }
+  {%- endfor %}
 </style>

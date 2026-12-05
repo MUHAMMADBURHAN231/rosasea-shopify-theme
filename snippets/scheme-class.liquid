@@ -1,0 +1,7 @@
+{%- comment -%}
+  Outputs the class for a colour scheme: band--<id>, plus on-dark when the scheme background is dark.
+  Usage: class="section {% render 'scheme-class', scheme: section.settings.color_scheme %}"
+{%- endcomment -%}
+{%- if scheme != blank -%}
+  band--{{ scheme.id }}{% if scheme.settings.background.lightness < 50 %} on-dark{% endif %}
+{%- endif -%}

@@ -1,6 +1,63 @@
 {
   "current": "Default",
   "presets": {
-    "Default": {}
+    "Default": {
+      "color_schemes": {
+        "surface": {
+          "settings": {
+            "background": "#FAFBF6",
+            "text": "#1F3438"
+          }
+        },
+        "alt": {
+          "settings": {
+            "background": "#EEF2E8",
+            "text": "#1F3438"
+          }
+        },
+        "butter": {
+          "settings": {
+            "background": "#F4EACA",
+            "text": "#1F3438"
+          }
+        },
+        "butter-50": {
+          "settings": {
+            "background": "#FCF8EA",
+            "text": "#1F3438"
+          }
+        },
+        "mint": {
+          "settings": {
+            "background": "#E3EBDE",
+            "text": "#1F3438"
+          }
+        },
+        "brand": {
+          "settings": {
+            "background": "#3E6B4C",
+            "text": "#FCFCFA"
+          }
+        },
+        "brand-deep": {
+          "settings": {
+            "background": "#234733",
+            "text": "#FCFCFA"
+          }
+        },
+        "seasonal": {
+          "settings": {
+            "background": "#5C2433",
+            "text": "#FCFCFA"
+          }
+        },
+        "ink": {
+          "settings": {
+            "background": "#1F3438",
+            "text": "#FCFCFA"
+          }
+        }
+      }
+    }
   }
 }

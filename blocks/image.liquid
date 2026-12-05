@@ -1,0 +1,55 @@
+{%- if block.settings.image != blank -%}
+  <div class="media media--{{ block.settings.ratio }}{% if block.settings.rounded %} media--rounded{% endif %}" {{ block.shopify_attributes }}>
+    {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '400, 600, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', alt: block.settings.image.alt }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Set alt text on the image in Files."
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Shape",
+      "options": [
+        {
+          "value": "1x1",
+          "label": "Square"
+        },
+        {
+          "value": "4x3",
+          "label": "Landscape"
+        },
+        {
+          "value": "4x5",
+          "label": "Portrait"
+        },
+        {
+          "value": "3x4",
+          "label": "Tall"
+        }
+      ],
+      "default": "4x3"
+    },
+    {
+      "type": "checkbox",
+      "id": "rounded",
+      "label": "Rounded corners",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image"
+    }
+  ]
+}
+{% endschema %}

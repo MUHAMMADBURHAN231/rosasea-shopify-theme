@@ -1,0 +1,62 @@
+{%- if block.settings.title != blank -%}
+  {%- capture features -%}{%- content_for 'blocks' -%}{%- endcapture -%}
+  {%- if block.settings.anchor != blank and block.settings.jump_link -%}<!--jl:<li><a href="#{{ block.settings.anchor | handleize }}" data-open-details>{{ block.settings.title | escape }}</a></li>:jl-->{%- endif -%}
+  <div class="accordion accordion--block" {{ block.shopify_attributes }}>
+    <details class="accordion__item" id="{{ block.settings.anchor | default: block.id | handleize }}"{% if block.settings.open %} open{% endif %}>
+      <summary class="accordion__summary">{{ block.settings.title | escape }} {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
+      <div class="accordion__content stack-md">
+        {%- if features != blank -%}<ul role="list" class="feature-grid">{{ features }}</ul>{%- endif -%}
+        {%- if block.settings.content != blank -%}<div class="rte stack-sm">{{ block.settings.content }}</div>{%- endif -%}
+      </div>
+    </details>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Accordion row",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Row title"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "info": "Lets links like #material-facts open this row. Also listed in Jump links."
+    },
+    {
+      "type": "checkbox",
+      "id": "jump_link",
+      "label": "List in Jump links",
+      "info": "Product page only. Needs an anchor id.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "Open by default",
+      "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_list-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Accordion row"
+    }
+  ]
+}
+{% endschema %}

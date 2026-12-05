@@ -1,0 +1,99 @@
+{%- if block.settings.title != blank or block.settings.text != blank -%}
+  <div class="icon-feature" {{ block.shopify_attributes }}>
+    {%- if block.settings.icon_image != blank -%}
+      {{ block.settings.icon_image | image_url: width: 96 | image_tag: width: 48, height: 48, alt: '', loading: 'lazy', class: 'icon-feature__icon' }}
+    {%- else -%}
+      {%- render 'icon', name: block.settings.icon, class: 'icon-feature__icon' -%}
+    {%- endif -%}
+    <div class="stack-xs">
+      {%- if block.settings.title != blank -%}<p class="type-title-md">{{ block.settings.title | escape }}</p>{%- endif -%}
+      {%- if block.settings.text != blank -%}<div class="rte type-body-md text-muted">{{ block.settings.text }}</div>{%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Icon feature",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "layers",
+          "label": "Layers"
+        },
+        {
+          "value": "droplet",
+          "label": "Droplet"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "knife",
+          "label": "Knife"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_image",
+      "label": "Custom icon (optional)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Feature"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon feature"
+    }
+  ]
+}
+{% endschema %}

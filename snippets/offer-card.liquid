@@ -1,10 +1,10 @@
 {%- comment -%}
   Offer card: ink panel with an eyebrow and a title, plus an optional discount code with a
   Copy button. Renders nothing without a title. Only pass a live code that applies to the product.
-  Params: eyebrow, title, code, id
+  Params: eyebrow, title, code, id, scheme (colour scheme; defaults to the brand-deep band), attrs (block.shopify_attributes)
 {%- endcomment -%}
 {%- if title != blank -%}
-  <div class="offer-card band--brand-deep on-dark">
+  <div class="offer-card {% if scheme != blank %}{% render 'scheme-class', scheme: scheme %}{% else %}band--brand-deep on-dark{% endif %}"{% if attrs != blank %} {{ attrs }}{% endif %}>
     <div class="offer-card__text">
       {%- if eyebrow != blank -%}
         <p class="offer-card__eyebrow">{{ eyebrow | escape }}</p>

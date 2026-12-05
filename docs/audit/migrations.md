@@ -34,3 +34,7 @@ Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseli
 ## 2026-12-06 · hero-split: colour select → `color_scheme`
 
 - templates\index.json:hero tone='everyday' -> color_scheme='brand-deep'
+
+## 2026-12-06 · checklist-split: colour select → `color_scheme`
+
+- templates\product.json:checklist band='surface' -> color_scheme='surface'

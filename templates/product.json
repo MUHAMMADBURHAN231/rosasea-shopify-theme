@@ -413,7 +413,7 @@
         "asset": "rosaea-kitchen.jpg",
         "image_alt": "A cook stirring a pot in a bright home kitchen",
         "image_first": false,
-        "band": "surface"
+        "color_scheme": "surface"
       },
       "blocks": {
         "p1": {

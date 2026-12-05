@@ -20,15 +20,9 @@
       assign has_points = true
     endif
   endfor
-  assign band = ''
-  if section.settings.band == 'alt'
-    assign band = 'band--alt'
-  elsif section.settings.band == 'butter'
-    assign band = 'band--butter-50'
-  endif
 -%}
 {%- if section.settings.heading != blank and has_points and has_image -%}
-  <div class="section {{ band }}">
+  <div class="section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}">
     <div class="container-wide checklist-split{% if section.settings.image_first %} checklist-split--image-first{% endif %}">
       <div class="checklist-split__body stack-lg">
         <div class="stack-sm">
@@ -66,27 +60,121 @@
   "tag": "section",
   "class": "section-checklist-split",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "text", "id": "subheading", "label": "Sub-heading" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "text", "id": "link_label", "label": "Link label" },
-    { "type": "url", "id": "link", "label": "Link" },
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "product", "id": "product", "label": "Or use a product image" },
-    { "type": "number", "id": "media_position", "label": "Product image position", "default": 1 },
-    { "type": "text", "id": "asset", "label": "Or theme asset filename" },
-    { "type": "text", "id": "image_alt", "label": "Image alt text" },
-    { "type": "checkbox", "id": "image_first", "label": "Image on the left", "default": false },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub-heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Or use a product image"
+    },
+    {
+      "type": "number",
+      "id": "media_position",
+      "label": "Product image position",
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "Or theme asset filename"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_first",
+      "label": "Image on the left",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "surface"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
     {
       "type": "select",
-      "id": "band",
-      "label": "Background",
+      "id": "padding_top",
+      "label": "Top padding",
       "options": [
-        { "value": "surface", "label": "Paper" },
-        { "value": "alt", "label": "Stone" },
-        { "value": "butter", "label": "Light butter" }
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
       ],
-      "default": "surface"
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
     }
   ],
   "max_blocks": 6,
@@ -94,9 +182,19 @@
     {
       "type": "point",
       "name": "Point",
-      "settings": [{ "type": "text", "id": "text", "label": "Text" }]
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
     }
   ],
-  "presets": [{ "name": "Checklist + image" }]
+  "presets": [
+    {
+      "name": "Checklist + image"
+    }
+  ]
 }
 {% endschema %}

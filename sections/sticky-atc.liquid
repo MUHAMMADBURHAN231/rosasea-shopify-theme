@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- if product != blank -%}
   {%- assign current = product.selected_or_first_available_variant -%}
-  <sticky-atc class="sticky-atc" aria-label="{{ 'products.sticky_label' | t }}" role="region">
+  <sticky-atc class="sticky-atc" data-add-to-cart="{{ 'products.add_to_cart' | t | escape }}" data-sold-out="{{ 'products.sold_out' | t | escape }}" aria-label="{{ 'products.sticky_label' | t }}" role="region">
     <div class="sticky-atc__inner container-wide">
       <p class="sticky-atc__title type-label-md">{{ product.title | escape }}</p>
       {%- if section.settings.show_variant -%}
@@ -20,6 +20,7 @@
       </div>
     </div>
   </sticky-atc>
+  <script src="{{ 'sticky-atc.js' | asset_url }}" defer></script>
 {%- endif -%}
 
 {% schema %}

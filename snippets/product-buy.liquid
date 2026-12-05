@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign current = product.selected_or_first_available_variant -%}
 {%- assign form_id = 'ProductForm-' | append: sid -%}
-<product-form class="product-form" data-section="{{ sid }}" data-url="{{ product.url }}"{% if attrs != blank %} {{ attrs }}{% endif %}>
+<product-form class="product-form" data-section="{{ sid }}" data-add-to-cart="{{ 'products.add_to_cart' | t | escape }}" data-sold-out="{{ 'products.sold_out' | t | escape }}" data-unavailable="{{ 'products.unavailable' | t | escape }}" data-added="{{ 'cart.added' | t | escape }}" data-error="{{ 'cart.error' | t | escape }}" data-url="{{ product.url }}"{% if attrs != blank %} {{ attrs }}{% endif %}>
   {%- form 'product', product, id: form_id, class: 'stack-md', novalidate: 'novalidate', data-product-form: '' -%}
     <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
 
@@ -71,3 +71,4 @@
     <template data-price-for="{{ v.id }}">{%- render 'price', variant: v -%}</template>
   {%- endfor -%}
 </product-form>
+<script src="{{ 'product-form.js' | asset_url }}" defer></script>

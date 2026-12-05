@@ -357,8 +357,8 @@
       "type": "faq-band",
       "settings": {
         "heading": "Questions, answered.",
-        "band": "butter-50",
-        "link_label": ""
+        "link_label": "",
+        "color_scheme": "butter-50"
       },
       "blocks": {
         "q1": {

@@ -332,7 +332,7 @@
       "type": "faq-band",
       "settings": {
         "heading": "Questions, answered.",
-        "band": "butter-50"
+        "color_scheme": "butter-50"
       },
       "blocks": {
         "q1": {

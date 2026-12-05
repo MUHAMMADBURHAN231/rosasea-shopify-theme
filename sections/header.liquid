@@ -2,7 +2,7 @@
   assign main_menu = linklists[section.settings.menu]
   assign utility_menu = linklists[section.settings.utility_menu]
 -%}
-<header class="header" data-header>
+<header class="header {% render 'scheme-class', scheme: section.settings.color_scheme %}" data-header>
   <div class="header__main">
     <div class="header__main-inner container-wide">
       <div class="header__left">
@@ -25,7 +25,7 @@
           {%- assign logo_w = settings.logo.aspect_ratio | times: logo_h | round -%}
           {{ settings.logo | image_url: height: 56 | image_tag: height: logo_h, width: logo_w, alt: shop.name, loading: 'eager' }}
         {%- else -%}
-          <span class="header__wordmark">{{ shop.name }}</span>
+          <span class="header__wordmark">{{ shop.name | escape }}</span>
         {%- endif -%}
       </a>
 
@@ -123,8 +123,24 @@
   "tag": "div",
   "class": "section-header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Category bar menu", "default": "main-menu" },
-    { "type": "link_list", "id": "utility_menu", "label": "Utility links (left of logo)" }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "surface"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Category bar menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "utility_menu",
+      "label": "Utility links (left of logo)"
+    }
   ]
 }
 {% endschema %}

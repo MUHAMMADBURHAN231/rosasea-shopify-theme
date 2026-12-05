@@ -3,7 +3,6 @@
     "hero": {
       "type": "hero-split",
       "settings": {
-        "tone": "everyday",
         "eyebrow": "A considered surface for daily prep",
         "heading": "A different kind of cutting board.",
         "text": "304 (18/8) stainless steel. Material details and knife-care trade-offs, set out before you buy.",
@@ -14,7 +13,8 @@
         "product": "safeprep™-304-stainless-steel-cutting-board",
         "media_position": 5,
         "image_alt": "SafePrep stainless steel cutting board on a kitchen counter",
-        "badge": ""
+        "badge": "",
+        "color_scheme": "brand-deep"
       }
     },
     "trust": {

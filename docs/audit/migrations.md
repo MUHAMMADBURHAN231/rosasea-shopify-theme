@@ -30,3 +30,7 @@ Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseli
 
 - templates\index.json:trust style='butter' -> color_scheme='butter'
 - templates\product.json:trust style='butter' -> color_scheme='butter'
+
+## 2026-12-06 · hero-split: colour select → `color_scheme`
+
+- templates\index.json:hero tone='everyday' -> color_scheme='brand-deep'

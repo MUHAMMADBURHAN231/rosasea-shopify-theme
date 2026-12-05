@@ -4,17 +4,7 @@
   statement. Copy must come from the PRD / CLAIMS_REGISTER.
 {%- endcomment -%}
 {%- if section.settings.text != blank -%}
-  {%- liquid
-    assign band = section.settings.band
-    assign band_class = ''
-    if band != 'none'
-      assign band_class = ' band--' | append: band
-      if band == 'brand-deep' or band == 'brand'
-        assign band_class = band_class | append: ' on-dark'
-      endif
-    endif
-  -%}
-  <div class="section text-reveal-section{{ band_class }}">
+  <div class="section text-reveal-section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}">
     <div class="container-wide">
       <text-reveal
         class="text-reveal text-reveal--{{ section.settings.direction }} text-reveal--{{ section.settings.align }}{% if section.settings.animate_by == 'letters' %} text-reveal--letters{% endif %}"
@@ -39,17 +29,40 @@
   "tag": "section",
   "class": "section-text-reveal",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "textarea", "id": "text", "label": "Statement", "info": "One or two sentences. Approved wording only." },
-    { "type": "text", "id": "link_label", "label": "Link label" },
-    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Statement",
+      "info": "One or two sentences. Approved wording only."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
     {
       "type": "select",
       "id": "animate_by",
       "label": "Reveal by",
       "options": [
-        { "value": "words", "label": "Words" },
-        { "value": "letters", "label": "Letters" }
+        {
+          "value": "words",
+          "label": "Words"
+        },
+        {
+          "value": "letters",
+          "label": "Letters"
+        }
       ],
       "default": "words"
     },
@@ -58,8 +71,14 @@
       "id": "direction",
       "label": "Enter from",
       "options": [
-        { "value": "top", "label": "Top" },
-        { "value": "bottom", "label": "Bottom" }
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
       ],
       "default": "bottom"
     },
@@ -68,8 +87,14 @@
       "id": "size",
       "label": "Text size",
       "options": [
-        { "value": "display-lg", "label": "Large" },
-        { "value": "display-xl", "label": "Extra large" }
+        {
+          "value": "display-lg",
+          "label": "Large"
+        },
+        {
+          "value": "display-xl",
+          "label": "Extra large"
+        }
       ],
       "default": "display-lg"
     },
@@ -78,25 +103,81 @@
       "id": "align",
       "label": "Alignment",
       "options": [
-        { "value": "center", "label": "Centre" },
-        { "value": "left", "label": "Left" }
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
       ],
       "default": "center"
     },
     {
-      "type": "select",
-      "id": "band",
-      "label": "Background",
-      "options": [
-        { "value": "none", "label": "Page" },
-        { "value": "brand-deep", "label": "Forest green" },
-        { "value": "brand", "label": "Green" },
-        { "value": "butter", "label": "Butter" },
-        { "value": "alt", "label": "Pale sage" }
-      ],
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
       "default": "brand-deep"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
     }
   ],
-  "presets": [{ "name": "Statement reveal" }]
+  "presets": [
+    {
+      "name": "Statement reveal"
+    }
+  ]
 }
 {% endschema %}

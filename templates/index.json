@@ -163,7 +163,7 @@
         "direction": "bottom",
         "size": "display-lg",
         "align": "center",
-        "band": "brand-deep"
+        "color_scheme": "brand-deep"
       }
     },
     "compare": {

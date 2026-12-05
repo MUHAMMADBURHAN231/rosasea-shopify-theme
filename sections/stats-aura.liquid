@@ -17,7 +17,7 @@
 {%- if valid > 0 -%}
   <div class="section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}">
     <div class="container-wide stack-xl">
-      {%- if section.settings.heading != blank or section.settings.intro != blank -%}
+      {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.intro != blank -%}
         <div class="stats-aura__header stack-sm">
           {%- if section.settings.eyebrow != blank -%}
             <p class="type-eyebrow">{{ section.settings.eyebrow | escape }}</p>

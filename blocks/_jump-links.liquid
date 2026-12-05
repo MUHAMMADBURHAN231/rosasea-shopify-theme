@@ -1,0 +1,21 @@
+{%- comment -%}
+  The section fills [[jump-links]] with links to its Accordion rows that have an anchor id
+  (a block can't read its sibling blocks). With no rows to link, the nav is hidden by CSS.
+{%- endcomment -%}
+<nav class="stack-xs jump-links" aria-labelledby="AnchorNav-{{ block.id }}" {{ block.shopify_attributes }}>
+  <p class="type-label-sm text-muted" id="AnchorNav-{{ block.id }}">{{ 'products.jump_to' | t }}</p>
+  <ul role="list" class="anchor-nav">[[jump-links]]</ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Jump links",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Lists every Accordion row in this section that has an anchor id."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{%- render 'offer-card', eyebrow: block.settings.eyebrow, title: block.settings.title, code: block.settings.code, id: block.id, scheme: block.settings.color_scheme, attrs: block.shopify_attributes -%}
+
+{% schema %}
+{
+  "name": "Offer card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "The card is hidden when the title is empty."
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Discount code",
+      "info": "Shows a Copy button. Only enter a live code that applies to this product."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "brand-deep"
+    }
+  ]
+}
+{% endschema %}

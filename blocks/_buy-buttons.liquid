@@ -1,0 +1,19 @@
+{%- assign p = closest.product | default: product -%}
+{%- if p != blank -%}
+  {%- render 'product-buy', product: p, sid: section.id, show_payment_terms: block.settings.show_payment_terms, attrs: block.shopify_attributes -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Buy buttons",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_payment_terms",
+      "label": "Show instalment message",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

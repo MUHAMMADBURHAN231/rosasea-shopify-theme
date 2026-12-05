@@ -1,0 +1,27 @@
+# Schema migrations
+
+Every renamed or removed section type, block type or setting id, with the JSON it touched.
+Content is moved, never dropped.
+
+## 2026-12-06 · main-product buy box → theme blocks (templates/product.json)
+
+The buy box is now built from blocks. Section-defined blocks `overview` and `accordion` no longer exist
+(a section can't mix section blocks and theme blocks). Mapping:
+
+| Before (main-product) | After |
+|---|---|
+| settings.tag, settings.subtitle | block `_product-header` (tag, subtitle, show_price) |
+| settings.benefit_1..4 | block `_product-benefits` with child `_list-item` blocks (icon `check-circle`) |
+| settings.benefits_link_label, benefits_link | `_product-benefits` link_label, link |
+| settings.offer_eyebrow, offer_title, offer_code | block `_offer-card` (+ color_scheme `brand-deep`) |
+| `<hr>` between offer and form | block `spacer` (line: true) |
+| product-buy form | block `_buy-buttons` (show_payment_terms) |
+| settings.assurance_icon, assurance_icon_image, assurance_text | block `_assurance` (icon, icon_image, text) |
+| anchor nav | block `_jump-links` |
+| block `overview` (title, anchor, feature_1..4 + icons, content) | block `accordion-item` (open: true, jump_link: false) with child `_list-item` blocks |
+| block `accordion` (title, anchor, content) | block `accordion-item` (jump_link: true) |
+| settings.legal | block `text` (style label-sm, muted) |
+| settings.proof_text, proof_link_label, proof_link | removed: all three were empty in product.json. Use an Icon feature or Text block instead. |
+| embedded `<sticky-atc>` | new section `sticky-atc` in product.json after `main` |
+
+Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseline: identical at 1440 and 390.

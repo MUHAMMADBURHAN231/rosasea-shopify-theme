@@ -1,0 +1,36 @@
+{%- comment -%}
+  Sticky Add to cart bar for the product page. Slides in once the main Add to cart button scrolls
+  out of view and submits the main product form. Remove the section to turn it off.
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- assign current = product.selected_or_first_available_variant -%}
+  <sticky-atc class="sticky-atc" aria-label="{{ 'products.sticky_label' | t }}" role="region">
+    <div class="sticky-atc__inner container-wide">
+      <p class="sticky-atc__title type-label-md">{{ product.title | escape }}</p>
+      {%- if section.settings.show_variant -%}
+        {%- unless product.has_only_default_variant -%}
+          <p class="sticky-atc__variant type-label-sm text-muted" data-sticky-variant>{{ current.title | escape }}</p>
+        {%- endunless -%}
+      {%- endif -%}
+      <div class="sticky-atc__buy">
+        <div data-sticky-price>{%- render 'price', variant: current -%}</div>
+        <button type="button" class="button button--atc sticky-atc__button" data-sticky-atc {% unless current.available %}disabled{% endunless %}>
+          {%- if current.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+        </button>
+      </div>
+    </div>
+  </sticky-atc>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sticky add to cart",
+  "tag": "div",
+  "class": "section-sticky-atc",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_variant", "label": "Show selected option", "default": true }
+  ],
+  "presets": [{ "name": "Sticky add to cart" }]
+}
+{% endschema %}

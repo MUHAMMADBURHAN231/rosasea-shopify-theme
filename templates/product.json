@@ -3,81 +3,204 @@
     "main": {
       "type": "main-product",
       "settings": {
-        "tag": "304 stainless steel",
-        "subtitle": "Non-porous surface is easy to clean.",
-        "hidden_media": "2,3",
-        "proof_text": "",
-        "proof_link_label": "",
-        "proof_link": "",
-        "legal": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.",
-        "benefit_1": "304 (18/8) stainless steel cutting surface",
-        "benefit_2": "Non-porous surface is easy to clean",
-        "benefit_3": "Two sizes: 40 × 32 cm or 49 × 40 cm",
-        "benefit_4": "Knife wear and nickel content disclosed",
-        "benefits_link_label": "Material facts",
-        "benefits_link": "#material-facts",
-        "offer_eyebrow": "Welcome offer",
-        "offer_title": "Extra 10% off with code",
-        "offer_code": "ROSAEA10",
-        "assurance_icon": "shield",
-        "assurance_text": "<p><strong>Know before you buy:</strong> steel composition, knife wear and nickel content are all explained below.</p>"
+        "show_breadcrumb": true,
+        "hidden_media": "2,3"
       },
       "blocks": {
+        "header": {
+          "type": "_product-header",
+          "settings": {
+            "tag": "304 stainless steel",
+            "subtitle": "Non-porous surface is easy to clean.",
+            "show_price": true
+          }
+        },
+        "benefits": {
+          "type": "_product-benefits",
+          "settings": {
+            "link_label": "Material facts",
+            "link": "#material-facts"
+          },
+          "blocks": {
+            "b1": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "check-circle",
+                "text": "304 (18/8) stainless steel cutting surface"
+              }
+            },
+            "b2": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "check-circle",
+                "text": "Non-porous surface is easy to clean"
+              }
+            },
+            "b3": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "check-circle",
+                "text": "Two sizes: 40 × 32 cm or 49 × 40 cm"
+              }
+            },
+            "b4": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "check-circle",
+                "text": "Knife wear and nickel content disclosed"
+              }
+            }
+          },
+          "block_order": [
+            "b1",
+            "b2",
+            "b3",
+            "b4"
+          ]
+        },
+        "offer": {
+          "type": "_offer-card",
+          "settings": {
+            "eyebrow": "Welcome offer",
+            "title": "Extra 10% off with code",
+            "code": "ROSAEA10",
+            "color_scheme": "brand-deep"
+          }
+        },
+        "divider": {
+          "type": "spacer",
+          "settings": {
+            "line": true,
+            "size": "md"
+          }
+        },
+        "buy": {
+          "type": "_buy-buttons",
+          "settings": {
+            "show_payment_terms": true
+          }
+        },
+        "assurance": {
+          "type": "_assurance",
+          "settings": {
+            "icon": "shield",
+            "text": "<p><strong>Know before you buy:</strong> steel composition, knife wear and nickel content are all explained below.</p>"
+          }
+        },
+        "jump": {
+          "type": "_jump-links",
+          "settings": {}
+        },
         "overview": {
-          "type": "overview",
+          "type": "accordion-item",
           "settings": {
             "title": "Overview",
             "anchor": "overview",
-            "feature_1_icon": "layers",
-            "feature_1": "304 (18/8) stainless steel",
-            "feature_2_icon": "droplet",
-            "feature_2": "Non-porous surface",
-            "feature_3_icon": "ruler",
-            "feature_3": "40 × 32 cm or 49 × 40 cm",
-            "feature_4_icon": "knife",
-            "feature_4": "Knife wear and nickel disclosed",
-            "content": "<p>A steel cutting surface for everyday prep.</p><p>Steel is harder on knife edges than wood, so use a push-cut and hone regularly.</p>"
-          }
+            "open": true,
+            "content": "<p>A steel cutting surface for everyday prep.</p><p>Steel is harder on knife edges than wood, so use a push-cut and hone regularly.</p>",
+            "jump_link": false
+          },
+          "blocks": {
+            "f1": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "layers",
+                "text": "304 (18/8) stainless steel"
+              }
+            },
+            "f2": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "droplet",
+                "text": "Non-porous surface"
+              }
+            },
+            "f3": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "ruler",
+                "text": "40 × 32 cm or 49 × 40 cm"
+              }
+            },
+            "f4": {
+              "type": "_list-item",
+              "settings": {
+                "icon": "knife",
+                "text": "Knife wear and nickel disclosed"
+              }
+            }
+          },
+          "block_order": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ]
         },
         "facts": {
-          "type": "accordion",
+          "type": "accordion-item",
           "settings": {
             "title": "Material facts",
             "anchor": "material-facts",
-            "content": "<p>304 (18/8) stainless steel. 304 stainless typically contains about 18–20% chromium and 8–10.5% nickel.</p><p>Sizes: 40 × 32 cm and 49 × 40 cm.</p>"
+            "open": false,
+            "content": "<p>304 (18/8) stainless steel. 304 stainless typically contains about 18–20% chromium and 8–10.5% nickel.</p><p>Sizes: 40 × 32 cm and 49 × 40 cm.</p>",
+            "jump_link": true
           }
         },
         "knife": {
-          "type": "accordion",
+          "type": "accordion-item",
           "settings": {
             "title": "Knife care",
             "anchor": "knife-care",
-            "content": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>"
+            "open": false,
+            "content": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>",
+            "jump_link": true
           }
         },
         "nickel": {
-          "type": "accordion",
+          "type": "accordion-item",
           "settings": {
             "title": "Nickel",
             "anchor": "nickel",
-            "content": "<p>304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</p><p>One 2013 study measured nickel and chromium in acidic sauces cooked for hours in stainless cookware. Brief, unheated contact on a board is different, and we do not claim zero leaching.</p>"
+            "open": false,
+            "content": "<p>304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</p><p>One 2013 study measured nickel and chromium in acidic sauces cooked for hours in stainless cookware. Brief, unheated contact on a board is different, and we do not claim zero leaching.</p>",
+            "jump_link": true
           }
         },
         "care": {
-          "type": "accordion",
+          "type": "accordion-item",
           "settings": {
             "title": "Use & care",
             "anchor": "use-and-care",
-            "content": "<p>Non-porous surface is easy to clean. Wash with warm soapy water and dry.</p>"
+            "open": false,
+            "content": "<p>Non-porous surface is easy to clean. Wash with warm soapy water and dry.</p>",
+            "jump_link": true
+          }
+        },
+        "legal": {
+          "type": "text",
+          "settings": {
+            "text": "<p>304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.</p>",
+            "style": "label-sm",
+            "muted": true,
+            "alignment": "start"
           }
         }
       },
       "block_order": [
+        "header",
+        "benefits",
+        "offer",
+        "divider",
+        "buy",
+        "assurance",
+        "jump",
         "overview",
         "facts",
         "knife",
         "nickel",
-        "care"
+        "care",
+        "legal"
       ]
     },
     "trust": {
@@ -631,10 +754,17 @@
         "link": "",
         "anchor": "comparison"
       }
+    },
+    "sticky-atc": {
+      "type": "sticky-atc",
+      "settings": {
+        "show_variant": true
+      }
     }
   },
   "order": [
     "main",
+    "sticky-atc",
     "trust",
     "why",
     "stats",

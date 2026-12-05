@@ -1,0 +1,43 @@
+{%- assign p = closest.product | default: product -%}
+{%- if p != blank -%}
+  <div class="pdp__head" {{ block.shopify_attributes }}>
+    <div class="stack-sm">
+      {%- if block.settings.tag != blank -%}
+        <p><span class="tag-chip">{{ block.settings.tag | escape }}</span></p>
+      {%- endif -%}
+      <h1 class="type-headline-sm">{{ p.title | escape }}</h1>
+      {%- if block.settings.subtitle != blank -%}
+        <p class="type-body-sm text-muted">{{ block.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if block.settings.show_price -%}
+      <div class="pdp__price">{%- render 'price', variant: p.selected_or_first_available_variant -%}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Title and price",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag",
+      "info": "Connect a dynamic source (e.g. rosaea.material) to fill this from the product."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

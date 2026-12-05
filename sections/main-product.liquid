@@ -1,16 +1,21 @@
-{%- comment -%} Product page: gallery, buy box, accordions and sticky ATC. {%- endcomment -%}
-{%- assign current = product.selected_or_first_available_variant -%}
+{%- comment -%}
+  Product page: breadcrumb, gallery and a buy box built from reorderable blocks (title and price,
+  benefit points, offer card, buy buttons, reassurance, jump links, accordion rows, any theme block).
+  The sticky Add to cart bar is its own section (sticky-atc).
+{%- endcomment -%}
 <div class="pdp" id="MainProduct-{{ section.id }}" data-product-root data-main-product>
   <div class="container-wide">
-    <nav class="breadcrumb type-label-sm" aria-label="{{ 'products.breadcrumb' | t }}">
-      <ol role="list">
-        <li><a class="link" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
-        {%- if collection -%}
-          <li><a class="link" href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
-        {%- endif -%}
-        <li aria-current="page">{{ product.title | escape }}</li>
-      </ol>
-    </nav>
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="breadcrumb type-label-sm" aria-label="{{ 'products.breadcrumb' | t }}">
+        <ol role="list">
+          <li><a class="link" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+          {%- if collection -%}
+            <li><a class="link" href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+          {%- endif -%}
+          <li aria-current="page">{{ product.title | escape }}</li>
+        </ol>
+      </nav>
+    {%- endif -%}
 
     <div class="pdp__grid">
       <div class="pdp__gallery">
@@ -18,138 +23,24 @@
       </div>
 
       <div class="pdp__buy stack-lg">
-        <div class="pdp__head">
-          <div class="stack-sm">
-            {%- if section.settings.tag != blank -%}
-              <p><span class="tag-chip">{{ section.settings.tag | escape }}</span></p>
-            {%- endif -%}
-            <h1 class="type-headline-sm">{{ product.title | escape }}</h1>
-            {%- if section.settings.subtitle != blank -%}
-              <p class="type-body-sm text-muted">{{ section.settings.subtitle | escape }}</p>
-            {%- endif -%}
-          </div>
-          <div class="pdp__price">{%- render 'price', variant: current -%}</div>
-        </div>
-
-        {%- capture benefits -%}
-          {%- for i in (1..4) -%}
-            {%- assign key = 'benefit_' | append: i -%}
-            {%- if section.settings[key] != blank -%}
-              <li class="benefit-list__item">{% render 'icon', name: 'check-circle', class: 'benefit-list__icon' %}<span>{{ section.settings[key] | escape }}</span></li>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- if benefits != blank -%}
-          <div class="stack-sm">
-            <ul role="list" class="benefit-list type-body-md">{{ benefits }}</ul>
-            {%- if section.settings.benefits_link_label != blank and section.settings.benefits_link != blank -%}
-              <p><a class="link link--arrow type-body-md" href="{{ section.settings.benefits_link }}">{{ section.settings.benefits_link_label | escape }} <span aria-hidden="true">→</span></a></p>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-
-        {%- render 'offer-card',
-          eyebrow: section.settings.offer_eyebrow,
-          title: section.settings.offer_title,
-          code: section.settings.offer_code,
-          id: section.id
-        -%}
-
-        <hr class="hairline">
-
-        {%- render 'product-buy', product: product, sid: section.id, show_payment_terms: true -%}
-
-        {%- if section.settings.assurance_text != blank -%}
-          <div class="assurance-box">
-            {%- if section.settings.assurance_icon_image != blank -%}
-              {{ section.settings.assurance_icon_image | image_url: width: 96 | image_tag: width: 48, height: 48, alt: '', loading: 'lazy', class: 'assurance-box__icon' }}
-            {%- else -%}
-              {%- render 'icon', name: section.settings.assurance_icon, class: 'assurance-box__icon' -%}
-            {%- endif -%}
-            <div class="assurance-box__text rte type-body-md">{{ section.settings.assurance_text }}</div>
-          </div>
-        {%- endif -%}
-
-        {%- if section.settings.proof_text != blank -%}
-          <p class="pdp__proof type-body-sm">
-            {% render 'icon', name: 'info' %}
-            <span>{{ section.settings.proof_text | escape }}</span>
-            {%- if section.settings.proof_link != blank and section.settings.proof_link_label != blank -%}
-              <a class="link" href="{{ section.settings.proof_link }}">{{ section.settings.proof_link_label | escape }} →</a>
-            {%- endif -%}
-          </p>
-        {%- endif -%}
-
-        {%- capture anchor_links -%}
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'accordion' and block.settings.title != blank and block.settings.anchor != blank -%}
-              <li><a href="#{{ block.settings.anchor | handleize }}" data-open-details>{{ block.settings.title | escape }}</a></li>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- if anchor_links != blank -%}
-          <nav class="stack-xs" aria-labelledby="AnchorNav-{{ section.id }}">
-            <p class="type-label-sm text-muted" id="AnchorNav-{{ section.id }}">{{ 'products.jump_to' | t }}</p>
-            <ul role="list" class="anchor-nav">{{ anchor_links }}</ul>
-          </nav>
-        {%- endif -%}
-
-        {%- if section.blocks.size > 0 -%}
-          <div class="accordion">
-            {%- for block in section.blocks -%}
-              {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
-              <details class="accordion__item" id="{{ block.settings.anchor | default: block.id | handleize }}" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
-                <summary class="accordion__summary">{{ block.settings.title | escape }} {% render 'icon', name: 'plus-minus', class: 'accordion__icon' %}</summary>
-                <div class="accordion__content stack-md">
-                  {%- if block.type == 'overview' -%}
-                    {%- assign has_features = false -%}
-                    {%- for i in (1..4) -%}
-                      {%- assign key = 'feature_' | append: i -%}
-                      {%- if block.settings[key] != blank -%}{%- assign has_features = true -%}{%- endif -%}
-                    {%- endfor -%}
-                    {%- if has_features -%}
-                      <ul role="list" class="feature-grid">
-                        {%- for i in (1..4) -%}
-                          {%- assign key = 'feature_' | append: i -%}
-                          {%- assign icon_key = 'feature_' | append: i | append: '_icon' -%}
-                          {%- if block.settings[key] != blank -%}
-                            <li class="feature-grid__item">{% render 'icon', name: block.settings[icon_key], class: 'feature-grid__icon' %}<span>{{ block.settings[key] | escape }}</span></li>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      </ul>
-                    {%- endif -%}
-                  {%- endif -%}
-                  {%- if block.settings.content != blank -%}
-                    <div class="rte stack-sm">{{ block.settings.content }}</div>
-                  {%- endif -%}
-                </div>
-              </details>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-
-        {%- if section.settings.legal != blank -%}
-          <p class="type-label-sm text-muted">{{ section.settings.legal | escape }}</p>
-        {%- endif -%}
+        {%- comment -%}
+          Accordion rows leave a <!--jl:...:jl--> marker with their jump link (blocks can't be read
+          from section.blocks); collect them into the Jump links block and strip the markers.
+        {%- endcomment -%}
+        {%- capture buy_blocks -%}{%- content_for 'blocks' -%}{%- endcapture -%}
+        {%- assign anchor_links = '' -%}
+        {%- assign parts = buy_blocks | split: '<!--jl:' -%}
+        {%- for part in parts offset: 1 -%}
+          {%- assign link = part | split: ':jl-->' | first -%}
+          {%- assign anchor_links = anchor_links | append: link -%}
+          {%- assign marker = '<!--jl:' | append: link | append: ':jl-->' -%}
+          {%- assign buy_blocks = buy_blocks | replace_first: marker, '' -%}
+        {%- endfor -%}
+        {{ buy_blocks | replace: '[[jump-links]]', anchor_links }}
       </div>
     </div>
   </div>
 </div>
-
-<sticky-atc class="sticky-atc" data-target="MainProduct-{{ section.id }}" aria-label="{{ 'products.sticky_label' | t }}" role="region">
-  <div class="sticky-atc__inner container-wide">
-    <p class="sticky-atc__title type-label-md">{{ product.title | escape }}</p>
-    {%- unless product.has_only_default_variant -%}
-      <p class="sticky-atc__variant type-label-sm text-muted" data-sticky-variant>{{ current.title | escape }}</p>
-    {%- endunless -%}
-    <div class="sticky-atc__buy">
-      <div data-sticky-price>{%- render 'price', variant: current -%}</div>
-      <button type="button" class="button button--atc sticky-atc__button" data-sticky-atc {% unless current.available %}disabled{% endunless %}>
-        {%- if current.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
-      </button>
-    </div>
-  </div>
-</sticky-atc>
 
 {% schema %}
 {
@@ -157,73 +48,18 @@
   "tag": "section",
   "class": "section-main-product",
   "settings": [
-    { "type": "text", "id": "tag", "label": "Tag" },
-    { "type": "text", "id": "subtitle", "label": "Subtitle" },
-    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3" },
-    { "type": "header", "content": "Benefit points (hidden when empty)" },
-    { "type": "text", "id": "benefit_1", "label": "Point 1" },
-    { "type": "text", "id": "benefit_2", "label": "Point 2" },
-    { "type": "text", "id": "benefit_3", "label": "Point 3" },
-    { "type": "text", "id": "benefit_4", "label": "Point 4" },
-    { "type": "text", "id": "benefits_link_label", "label": "Link label" },
-    { "type": "url", "id": "benefits_link", "label": "Link" },
-    { "type": "header", "content": "Offer card (hidden when title is empty)" },
-    { "type": "text", "id": "offer_eyebrow", "label": "Eyebrow" },
-    { "type": "text", "id": "offer_title", "label": "Title" },
-    { "type": "text", "id": "offer_code", "label": "Discount code", "info": "Shows a Copy button. Only enter a live code that applies to this product." },
-    { "type": "header", "content": "Reassurance box (hidden when empty)" },
-    {
-      "type": "select",
-      "id": "assurance_icon",
-      "label": "Icon",
-      "options": [
-        { "value": "shield", "label": "Shield" },
-        { "value": "info", "label": "Information" },
-        { "value": "return", "label": "Returns" },
-        { "value": "truck", "label": "Truck" },
-        { "value": "calendar", "label": "Calendar" },
-        { "value": "layers", "label": "Layers" },
-        { "value": "knife", "label": "Knife" },
-        { "value": "gift", "label": "Gift" }
-      ],
-      "default": "shield"
-    },
-    { "type": "image_picker", "id": "assurance_icon_image", "label": "Custom icon (optional)" },
-    { "type": "richtext", "id": "assurance_text", "label": "Text", "info": "Bold a phrase for emphasis. Only promises you can stand behind (guarantee, delivery)." },
-    { "type": "header", "content": "Proof line (hidden when empty)" },
-    { "type": "text", "id": "proof_text", "label": "Text" },
-    { "type": "text", "id": "proof_link_label", "label": "Link label" },
-    { "type": "url", "id": "proof_link", "label": "Link" },
-    { "type": "text", "id": "legal", "label": "Legal microcopy" }
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3" }
   ],
   "blocks": [
-    {
-      "type": "overview",
-      "name": "Overview accordion",
-      "limit": 1,
-      "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Overview" },
-        { "type": "text", "id": "anchor", "label": "Anchor id" },
-        { "type": "select", "id": "feature_1_icon", "label": "Feature 1 icon", "options": [{ "value": "layers", "label": "Layers" }, { "value": "droplet", "label": "Droplet" }, { "value": "ruler", "label": "Ruler" }, { "value": "knife", "label": "Knife" }, { "value": "info", "label": "Information" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Returns" }, { "value": "calendar", "label": "Calendar" }, { "value": "gift", "label": "Gift" }], "default": "layers" },
-        { "type": "text", "id": "feature_1", "label": "Feature 1" },
-        { "type": "select", "id": "feature_2_icon", "label": "Feature 2 icon", "options": [{ "value": "layers", "label": "Layers" }, { "value": "droplet", "label": "Droplet" }, { "value": "ruler", "label": "Ruler" }, { "value": "knife", "label": "Knife" }, { "value": "info", "label": "Information" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Returns" }, { "value": "calendar", "label": "Calendar" }, { "value": "gift", "label": "Gift" }], "default": "droplet" },
-        { "type": "text", "id": "feature_2", "label": "Feature 2" },
-        { "type": "select", "id": "feature_3_icon", "label": "Feature 3 icon", "options": [{ "value": "layers", "label": "Layers" }, { "value": "droplet", "label": "Droplet" }, { "value": "ruler", "label": "Ruler" }, { "value": "knife", "label": "Knife" }, { "value": "info", "label": "Information" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Returns" }, { "value": "calendar", "label": "Calendar" }, { "value": "gift", "label": "Gift" }], "default": "ruler" },
-        { "type": "text", "id": "feature_3", "label": "Feature 3" },
-        { "type": "select", "id": "feature_4_icon", "label": "Feature 4 icon", "options": [{ "value": "layers", "label": "Layers" }, { "value": "droplet", "label": "Droplet" }, { "value": "ruler", "label": "Ruler" }, { "value": "knife", "label": "Knife" }, { "value": "info", "label": "Information" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Returns" }, { "value": "calendar", "label": "Calendar" }, { "value": "gift", "label": "Gift" }], "default": "shield" },
-        { "type": "text", "id": "feature_4", "label": "Feature 4" },
-        { "type": "richtext", "id": "content", "label": "Description" }
-      ]
-    },
-    {
-      "type": "accordion",
-      "name": "Accordion",
-      "settings": [
-        { "type": "text", "id": "title", "label": "Title" },
-        { "type": "text", "id": "anchor", "label": "Anchor id" },
-        { "type": "richtext", "id": "content", "label": "Content" }
-      ]
-    }
+    { "type": "_product-header" },
+    { "type": "_product-benefits" },
+    { "type": "_offer-card" },
+    { "type": "_buy-buttons" },
+    { "type": "_assurance" },
+    { "type": "_jump-links" },
+    { "type": "@theme" },
+    { "type": "@app" }
   ]
 }
 {% endschema %}

@@ -75,7 +75,7 @@
       }
     }
   }
-  customElements.define('product-form', ProductForm);
+  if (!customElements.get('product-form')) customElements.define('product-form', ProductForm);
 
   /* ---------- media-gallery: arrows + thumbnail strip on a snap-scrolling track ---------- */
   class MediaGallery extends HTMLElement {
@@ -112,13 +112,14 @@
       if (i > -1) this.go(i);
     }
   }
-  customElements.define('media-gallery', MediaGallery);
+  if (!customElements.get('media-gallery')) customElements.define('media-gallery', MediaGallery);
 
   /* ---------- sticky-atc: slides in under the header once the main ATC leaves the viewport ---------- */
   class StickyAtc extends HTMLElement {
     connectedCallback() {
-      const target = document.querySelector(`#${this.dataset.target} [data-atc]`);
-      this.mainForm = document.querySelector(`#${this.dataset.target} product-form`);
+      const root = this.dataset.target ? document.getElementById(this.dataset.target) : document.querySelector('[data-main-product]');
+      const target = root?.querySelector('[data-atc]');
+      this.mainForm = root?.querySelector('product-form');
       this.button = this.querySelector('[data-sticky-atc]');
       if (!target || !this.mainForm) return;
       new IntersectionObserver(([entry]) => {
@@ -141,5 +142,5 @@
       });
     }
   }
-  customElements.define('sticky-atc', StickyAtc);
+  if (!customElements.get('sticky-atc')) customElements.define('sticky-atc', StickyAtc);
 })();

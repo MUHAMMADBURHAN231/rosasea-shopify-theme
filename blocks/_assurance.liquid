@@ -1,0 +1,86 @@
+{%- if block.settings.text != blank -%}
+  <div class="assurance-box" {{ block.shopify_attributes }}>
+    {%- if block.settings.icon_image != blank -%}
+      {{ block.settings.icon_image | image_url: width: 96 | image_tag: width: 48, height: 48, alt: '', loading: 'lazy', class: 'assurance-box__icon' }}
+    {%- else -%}
+      {%- render 'icon', name: block.settings.icon, class: 'assurance-box__icon' -%}
+    {%- endif -%}
+    <div class="assurance-box__text rte type-body-md">{{ block.settings.text }}</div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reassurance box",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "layers",
+          "label": "Layers"
+        },
+        {
+          "value": "droplet",
+          "label": "Droplet"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "knife",
+          "label": "Knife"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        }
+      ],
+      "default": "shield"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_image",
+      "label": "Custom icon (optional)"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "info": "Only promises you can stand behind (guarantee, delivery)."
+    }
+  ]
+}
+{% endschema %}

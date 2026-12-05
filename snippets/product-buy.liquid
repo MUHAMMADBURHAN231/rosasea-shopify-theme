@@ -1,10 +1,10 @@
 {%- comment -%}
   Variant pills + Add to Cart. Used by main-product and featured-product.
-  Params: product, sid (section id), show_payment_terms (bool), note (optional line under the options)
+  Params: product, sid (section id), show_payment_terms (bool), note (optional line under the options), attrs (block.shopify_attributes)
 {%- endcomment -%}
 {%- assign current = product.selected_or_first_available_variant -%}
 {%- assign form_id = 'ProductForm-' | append: sid -%}
-<product-form class="product-form" data-section="{{ sid }}" data-url="{{ product.url }}">
+<product-form class="product-form" data-section="{{ sid }}" data-url="{{ product.url }}"{% if attrs != blank %} {{ attrs }}{% endif %}>
   {%- form 'product', product, id: form_id, class: 'stack-md', novalidate: 'novalidate', data-product-form: '' -%}
     <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
 

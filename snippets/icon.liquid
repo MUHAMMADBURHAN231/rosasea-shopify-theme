@@ -54,4 +54,14 @@
     <svg {{ attrs }} viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></svg>
   {%- when 'external' -%}
     <svg {{ attrs }} viewBox="0 0 16 16"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9"/></svg>
+  {%- when 'instagram' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.25" cy="6.75" r="0.75"/></svg>
+  {%- when 'tiktok' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.6 2.4 4.4 5 4.6"/></svg>
+  {%- when 'facebook' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4A20 20 0 0 0 15.4 4.3c-2.2 0-3.7 1.3-3.7 3.8v2.4H9.2v3h2.5V21"/></svg>
+  {%- when 'youtube' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4-2.5z"/></svg>
+  {%- when 'pinterest' -%}
+    <svg {{ attrs }} viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11 9.5c0-1.4 1-2.4 2.4-2.4 1.6 0 2.6 1.2 2.6 2.8 0 2.1-1.2 3.9-2.9 3.9-.9 0-1.5-.6-1.3-1.4M11.8 12.4 10 20"/></svg>
 {%- endcase -%}

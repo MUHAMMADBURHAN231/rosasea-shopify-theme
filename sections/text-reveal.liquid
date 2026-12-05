@@ -1,0 +1,102 @@
+{%- comment -%}
+  Statement reveal: one large serif statement that blurs in word by word (or letter by letter)
+  when it scrolls into view, with an optional eyebrow above and a link below. Hidden without a
+  statement. Copy must come from the PRD / CLAIMS_REGISTER.
+{%- endcomment -%}
+{%- if section.settings.text != blank -%}
+  {%- liquid
+    assign band = section.settings.band
+    assign band_class = ''
+    if band != 'none'
+      assign band_class = ' band--' | append: band
+      if band == 'brand-deep' or band == 'brand'
+        assign band_class = band_class | append: ' on-dark'
+      endif
+    endif
+  -%}
+  <div class="section text-reveal-section{{ band_class }}">
+    <div class="container-wide">
+      <text-reveal
+        class="text-reveal text-reveal--{{ section.settings.direction }} text-reveal--{{ section.settings.align }}{% if section.settings.animate_by == 'letters' %} text-reveal--letters{% endif %}"
+        data-by="{{ section.settings.animate_by }}"
+      >
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="type-eyebrow text-reveal__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="type-{{ section.settings.size }} text-reveal__text" data-reveal-text>{{ section.settings.text | escape }}</h2>
+        {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+          <p class="text-reveal__link"><a class="link" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a></p>
+        {%- endif -%}
+      </text-reveal>
+    </div>
+  </div>
+  <script src="{{ 'text-reveal.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Statement reveal",
+  "tag": "section",
+  "class": "section-text-reveal",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "text", "label": "Statement", "info": "One or two sentences. Approved wording only." },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "animate_by",
+      "label": "Reveal by",
+      "options": [
+        { "value": "words", "label": "Words" },
+        { "value": "letters", "label": "Letters" }
+      ],
+      "default": "words"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Enter from",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Text size",
+      "options": [
+        { "value": "display-lg", "label": "Large" },
+        { "value": "display-xl", "label": "Extra large" }
+      ],
+      "default": "display-lg"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        { "value": "center", "label": "Centre" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "band",
+      "label": "Background",
+      "options": [
+        { "value": "none", "label": "Page" },
+        { "value": "brand-deep", "label": "Forest green" },
+        { "value": "brand", "label": "Green" },
+        { "value": "butter", "label": "Butter" },
+        { "value": "alt", "label": "Pale sage" }
+      ],
+      "default": "brand-deep"
+    }
+  ],
+  "presets": [{ "name": "Statement reveal" }]
+}
+{% endschema %}

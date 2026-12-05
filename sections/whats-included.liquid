@@ -1,6 +1,7 @@
 {%- comment -%}
-  What's included: thumbnail tabs (one per item in the box). Each panel has an accordion on the
-  left (first row open), a specs line and link, and a photo on the right. A tab only renders when
+  What's included: one tab per item in the box, each a small product photo above its label
+  (equal-width tabs, active one underlined). Each panel has an accordion on the left (first row
+  open), a specs line and link, and a large photo on the right. A tab only renders when
   it has a label and at least one row. The whole section hides when no tab qualifies.
 {%- endcomment -%}
 {%- liquid
@@ -34,7 +35,7 @@
             -%}
             <button
               type="button"
-              class="whats-included__tab type-label-md"
+              class="whats-included__tab"
               role="tab"
               id="Tab-{{ block.id }}"
               aria-controls="Panel-{{ block.id }}"
@@ -43,11 +44,11 @@
               {{ block.shopify_attributes }}
             >
               {%- if thumb != blank -%}
-                <span class="whats-included__thumb media media--1x1">
-                  {{ thumb | image_url: width: 144 | image_tag: width: 72, height: 72, widths: '72, 144', sizes: '72px', loading: 'lazy', alt: '' }}
+                <span class="whats-included__thumb">
+                  {{ thumb | image_url: width: 192 | image_tag: width: 96, height: 96, widths: '96, 192', sizes: '96px', loading: 'lazy', alt: '' }}
                 </span>
               {%- endif -%}
-              <span>{{ block.settings.label | escape }}</span>
+              <span class="whats-included__label">{{ block.settings.label | escape }}</span>
             </button>
             {%- assign n = n | plus: 1 -%}
           {%- endfor -%}
@@ -72,7 +73,7 @@
             {% if n > 0 %}hidden{% endif %}
           >
             <div class="stack-lg">
-              <div class="accordion">
+              <div class="accordion accordion--included">
                 {%- for i in (1..4) -%}
                   {%- assign t_key = 'row_' | append: i | append: '_title' -%}
                   {%- assign c_key = 'row_' | append: i | append: '_text' -%}
@@ -88,16 +89,16 @@
               {%- if block.settings.specs != blank or block.settings.link_label != blank -%}
                 <div class="stack-xs">
                   {%- if block.settings.specs != blank -%}
-                    <p class="type-body-sm">{{ block.settings.specs | escape }}</p>
+                    <p class="type-body-md">{{ block.settings.specs | escape }}</p>
                   {%- endif -%}
                   {%- if block.settings.link_label != blank and block.settings.link != blank -%}
-                    <p class="type-body-sm"><a class="link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} →</a></p>
+                    <p class="type-body-md"><a class="link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} →</a></p>
                   {%- endif -%}
                 </div>
               {%- endif -%}
             </div>
             {%- if img != blank -%}
-              <div class="whats-included__media media media--rounded media--1x1">
+              <div class="whats-included__media media media--rounded media--5x4">
                 {%- render 'slot-image', image: img, alt: block.settings.image_alt, sizes: '(min-width: 750px) 50vw, 100vw' -%}
               </div>
             {%- endif -%}
@@ -126,8 +127,8 @@
       "name": "Item",
       "settings": [
         { "type": "text", "id": "label", "label": "Tab label" },
-        { "type": "image_picker", "id": "thumb", "label": "Tab thumbnail" },
-        { "type": "number", "id": "thumb_position", "label": "Or product image position for the thumbnail", "default": 1 },
+        { "type": "image_picker", "id": "thumb", "label": "Tab photo", "info": "Square, product on a plain background." },
+        { "type": "number", "id": "thumb_position", "label": "Or product image position for the tab photo", "default": 1 },
         { "type": "image_picker", "id": "image", "label": "Panel image" },
         { "type": "number", "id": "image_position", "label": "Or product image position for the panel", "default": 1 },
         { "type": "text", "id": "image_alt", "label": "Panel image alt text" },

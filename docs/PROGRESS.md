@@ -4,6 +4,193 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-06 — Comparison rebuilt (reference style, mobile), homepage filled out
+
+**REQ:** homepage + PDP comparison · **Branch:** working tree on `feat/REQ-024-homepage-polish` (not committed) · **Status:** in progress (competitor data needed).
+
+### Planning sequence (skills.md)
+1–3. Directories: comparison pattern only; no Figma file.
+4. Reference (owner screenshot, structure only): heading left; table right with text column names, the brand column on a tinted panel, chevron rows, ticks / crosses / dashes, footnote. Reference copy and colours not used.
+5. Rosaea source: PRD (comparison before trade-offs; every cell cites its own source; homepage order hero › proof › problem › featured › comparison teaser › standard › … › FAQ). CLAIMS_REGISTER wording only. Competitor cells filled only where sourced: plastic and wood are not steel (Yadav et al. 2023 tested PE/PP and wood boards), the plastic "tens of millions a year" estimate (Yadav), wood easier on knife edges (approved knife-wear wording). Rosaea gets an honest cross on knife edges. Everything else is a dash. **NEEDS REVIEW:** the PE/PP and wood board materials cited to Yadav 2023 are not register rows yet.
+6. Direction: text-led, green Rosaea panel, ink icons for the other columns, chevrons in brand green.
+7. Composition: `sections/compare-table.liquid` rewritten (row sub-label + explanation, detail row listing each cell's source, link setting, 3 or 4 columns); `snippets/compare-cell.liquid` (no superscripts; dash bar); new `assets/compare-table.js` (aria-expanded toggles). Homepage: comparison after the featured product, FAQ band (4 PDP questions) before the footer; value grid becomes a swipe row on mobile.
+8. Review: real table semantics kept on mobile (no display changes); 44% label column at 390 so words don't break; keyboard toggles; axe.
+
+### Verification
+- `shopify theme check --fail-level error`: 61 files, 0 offenses.
+- axe-core: home 1440 `[]`, 390 `[]`; PDP 1440 `[]`, 390 `[]`.
+- flow.js: drawer, sticky ATC, menu OK; `pageErrors: []`.
+- Comparison: table 768px wide at 1440, 358px at 390 (no scroll, no page overflow); rows 1 and 4 open/close with sources listed per column.
+- First 390 pass broke "microparticles" mid-word (40% label column, `overflow-wrap: anywhere`); fixed (44%, `break-word`).
+- Screenshots: `docs/screenshots/step-12/` (comparison closed/open on both pages, full homepage at 1440/390).
+
+---
+
+## 2026-12-06 — Comparison table (PDP), light footer, statement reveal homepage-only
+
+**REQ:** PDP comparison + global chrome · **Branch:** working tree on `feat/REQ-024-homepage-polish` (not committed) · **Status:** in progress (competitor data needed).
+
+### Planning sequence (skills.md)
+1–3. Directories: comparison and footer patterns only; no Figma file.
+4. Reference (owner screenshot, structure only): big stat + statement on the left, check/cross table with a highlighted "us" column on the right. Product images in the column heads replaced by text ("Us" / "Them" tag + name), per the owner. Reference copy not used.
+5. Rosaea source: PRD v1.1 (comparison before trade-offs; every cell cites its own source; plain-language hardness) and CLAIMS_REGISTER (no competitor disparagement without per-cell sources; "no plastic in cutting surface" blocked, OQ-1). Filled cells: 304 (18/8) composition, non-porous / easy to clean, nickel disclosed, knife wear (a cross for Rosaea), trade-offs listed, all sourced to PDP anchors; plastic cells only where Yadav et al. 2023 supports them (material studied; "tens of millions per year" estimate). Every other competitor cell shows a dash, "Not assessed". **NEEDS REVIEW:** "Polyethylene or polypropylene" for the plastic column is cited to Yadav 2023 but is not a register row yet.
+6. Direction: text-led; green "us" column (brand cap, soft green body, 2px outline); muted crosses and dashes; 304 stat in brand green.
+7. Composition: new `sections/compare-table.liquid` (rows + numbered Source blocks, optional third column, band, anchor) and `snippets/compare-cell.liquid` (forces a dash when the cited source is missing). Locale strings `sections.compare.*`. New token `--font-stat-size` (2× display-xl). Footer rewritten to a light, generic-theme layout (wordmark + line + newsletter left, link columns right, disclosure lines, © / policies / socials bar); dark and photo options kept; big name off by default. `templates/product.json`: statement reveal removed, comparison added before trade-offs.
+8. Review: real `<table>` with caption, `th` scope, hidden Yes/No/Not assessed text; 24px citation targets; scroll region only for the 3-column variant; 390/1440; axe.
+
+### Verification
+- `shopify theme check --fail-level error`: 61 files, 0 offenses.
+- axe-core: PDP 1440 `[]`, 390 `[]`; home 1440 `[]`, 390 `[]`.
+- flow.js: cart drawer, quantity, Esc close, sticky ATC, menu, announcement all OK; `pageErrors: []`.
+- PDP order: main › trust › why › stats › bento › features › included › checklist › **compare** › trade-offs › FAQ; statement reveal count PDP 0, home 1. All citation links resolve to a source item.
+- First 390px pass overflowed by 4px (table min-width inside a 1fr grid); fixed with `minmax(0, 1fr)` and tighter mobile cells. Re-run: no horizontal overflow at 390/1440.
+- Footer: light soft-green default; image option checked by injecting a photo in the browser (not saved).
+- Screenshots: `docs/screenshots/step-11/`.
+
+### Open
+- Sourced competitor values (plastic, and wood/titanium if wanted) are needed from the owner for a ≥9-row table (PRD).
+
+---
+
+## 2026-12-06 — Footer rebuilt: green band, wordmark, statement boxes, colour or image background
+
+**REQ:** global chrome · **Branch:** working tree on `feat/REQ-024-homepage-polish` (not committed) · **Status:** in progress.
+
+### Planning sequence (skills.md)
+1–3. Directories: footer pattern review only; no Figma file.
+4. Reference (owner screenshot, structure only): sign-up top left, big wordmark + social icons, link columns with coloured heads, bordered statement boxes, policy bar, oversized cropped name. Seasonal snowflakes/lights not used.
+5. Rosaea source: statements use approved CLAIMS_REGISTER wording (nickel disclosure, knife wear). The supplement-style FDA disclaimer from the reference does not apply to a cutting board and was not used. Social links stay hidden until real accounts exist (OQ-8). No offer/SMS wording (no approved offer); email sign-up kept with its consent checkbox.
+6. Direction: forest green 60, yellow heads/wordmark 30, gold submit 10.
+7. Composition: `sections/footer.liquid` rewritten; block types `menu`, `links` (6 hand-picked links), `statement`; settings for background type, colour, image, tint, wordmark image, big name, socials. Social line icons added to `snippets/icon.liquid`.
+8. Review: contrast, tap targets (32px link rows, 48px social tiles), image tint legibility, 390/1440, axe.
+
+### Verification
+- `shopify theme check --fail-level error`: 59 files, 0 offenses.
+- Sync race: `footer-group.json` uploaded before the new section schema ("Type must be defined in schema"); re-saved after the section synced.
+- axe-core initially flagged the decorative big name (color-contrast). Moved it to a CSS pseudo-element (aria-hidden); re-run: home 1440 `[]`, 390 `[]`; PDP 1440 `[]`, 390 `[]`.
+- Footer renders Learn / Shop / Help columns, 2 statements, 0 social tiles (none set); no horizontal overflow at 390/1440.
+- Image background checked by injecting a product photo in the browser (not saved): photo visible under a 70% forest tint, text legible.
+- Screenshots: `docs/screenshots/step-10/`.
+
+---
+
+## 2026-12-06 — Statement reveal (text blur reveal) on homepage and PDP
+
+**REQ:** homepage + PDP polish · **Branch:** working tree on `feat/REQ-024-homepage-polish` (not committed) · **Status:** in progress.
+
+### Planning sequence (skills.md)
+1–3. Directories: reveal/motion pattern only; no Figma file.
+4. Caraway: large serif statement bands as rhythm breaks (structure only).
+5. Rosaea source: copy reuses approved wording (feature band intro; CLAIMS_REGISTER knife-wear line). New `reveal` motion tokens added to DESIGN.md + css-variables.
+6. Direction: one statement per page. Home: forest-green band between featured product and value grid. PDP: page background between the checklist and the trade-offs.
+7. Composition: pasted React TextBlurReveal ported to `sections/text-reveal.liquid` + `assets/text-reveal.js` (vanilla web component, CSS keyframes, deferred, loaded only with the section). No React, framer-motion, Tailwind or shadcn.
+8. Review: semantics (h2 + visually hidden sentence, aria-hidden segments; no aria-label on a heading), reduced motion, no-JS fallback (text visible), 390/1440, axe.
+
+### Verification
+- `shopify theme check --fail-level error`: 59 files, 0 offenses.
+- Playwright: before scroll `is-armed`, first segment opacity 0 (11 segments home, 17 PDP); after scroll `is-revealed`, last segment opacity 1; no page errors at 1440 and 390.
+- Reduced motion: not armed, 0 segments, sentence shown as written.
+- axe-core: PDP 1440 `[]`, 390 `[]`; home 1440 `[]`, 390 `[]`.
+- Fixed: link arrow lost its space inside the inline-flex link (added a gap).
+- Screenshots: `docs/screenshots/step-9/` (mid-animation and settled, both pages; reduced motion).
+
+---
+
+## 2026-12-06 — Green/yellow 60-30-10 palette; Caraway-style bento, What's included and FAQ
+
+**REQ:** PDP polish (REQ-020 scope) + site palette · **Branch:** working tree on `feat/REQ-024-homepage-polish` (not committed) · **Status:** in progress.
+
+### Planning sequence (skills.md)
+1. **AgenticSkills / 2. UiChemy:** design-taste redesign pattern: palette first, then the three owner-flagged sections.
+3. **Figma Community:** no Figma file; critique-then-polish workflow idea only.
+4. **Caraway (structure only):** "Designed With Intention" bento (yellow band, cream cards, caption in the card), FAQ (centred 2:3 columns, +/− rows), What's included (photo tabs, accordion left, big photo right). No Caraway copy: FAQ title is "Questions, answered.".
+5. **Rosaea source:** owner set the palette rule: green dominant, yellow secondary, 60-30-10. ATC stays coral per PRD v1.1. Wine (`seasonal`) kept as a campaign-only token.
+6. **Direction:** 60% green = sage-tinted surfaces + green bands; 30% yellow = butter bands, cream cards, sand buttons; 10% = gold `accent` on green + coral ATC.
+7. **Composition:** Liquid/CSS only; one new token pair (`accent`, `on-accent`).
+8. **Review:** contrast computed for every new pair (DESIGN.md Colors), axe, overflow, flows.
+
+### Changed
+- `snippets/css-variables.liquid`: new values for surface, surface-alt, butter, butter-50, mint, sand, brand, brand-deep, hairline; new `accent` #D4AF37 / `on-accent`.
+- Offer card: `brand-deep` panel, gold COPY button. Feature band: new "forest" palette (default) with gold icons. Stats: "meadow" palette replaces wine. Homepage trust bar: wine → butter.
+- Feature bento: cream cards, `title-md` 400 captions, 16:9 small tiles.
+- What's included: 96px photo tabs restored (equal width, up to a third each, one line on mobile), Caraway-style accordion (no top rule, primary rules, 24px +/−), 5:4 photo, centred.
+- FAQ: +/− icons, top rule back, centred ~1080px block with 2:3 columns, heading "Questions, answered.".
+- `DESIGN.md`: palette with 60-30-10 roles and contrast ratios; bento, What's included, FAQ, offer card, feature band, trust bar, PDP blueprint.
+
+### Verification
+- `shopify theme check --fail-level error`: 58 files, 0 offenses.
+- axe-core: PDP 1440 `[]`, 390 `[]`; home 1440 `[]`, 390 `[]`. No horizontal overflow on either page at 390/1440.
+- Cart flow: `pageErrors: []`, sticky ATC and mobile menu OK.
+- Screenshots: `docs/screenshots/step-8/` (full PDP and home at 1440/390; bento, included, FAQ, offer card).
+
+---
+
+## 2026-12-06 — PDP: trust bar shape, FAQ, code card, stats section, section rhythm
+
+**REQ:** PDP polish (REQ-020 scope) · **Branch:** working tree on `feat/REQ-024-homepage-polish` (shared with the homepage pass below; not committed yet) · **Status:** in progress.
+
+### Planning sequence (skills.md)
+1. **AgenticSkills:** design-taste review workflow; fix the four owner-flagged areas first, then rhythm.
+2. **UiChemy:** existing-project redesign pattern; keep Liquid/CSS tokens, change layout and states only.
+3. **Figma Community:** no Figma file for this task; applied the critique-then-polish workflow idea only.
+4. **References:** Caraway trust bar (3 columns, icon above text on mobile); Spacegoods FAQ structure (title left, chevron rows, "View all" arrow box); BF10 card (joined code + bold Copy). Structure only, no copy or assets.
+5. **Rosaea source:** tokens from `css-variables.liquid`; stats figures from CLAIMS_REGISTER row "304 stainless composition" + nickel disclosure. A rust-resistance line was dropped (not in the register). No bold weight token exists, so the Copy button uses weight 500 + uppercase tracking.
+6. **Direction:** PDP order now main → trust → why → **stats** → bento → overlay → included → checklist → trade-offs → FAQ.
+7. **Composition:** pasted React FluidAuraStats ported to `sections/stats-aura.liquid` + `assets/stats-aura.js` (vanilla web component, deferred, loaded only when the section renders). No React, Tailwind or framer-motion.
+8. **Review:** checked semantics, tap targets, reduced motion, empty states, 390/1440 layouts, console and axe (below).
+
+### Changed
+- **Trust bar (mobile):** 3 equal columns, 48px icon centred above `body-sm` text; desktop unchanged. This also applies on the homepage (shared section), replacing the one-column mobile rows from the draft entry below.
+- **What's included:** tab thumbnails removed (markup, `thumb`/`thumb_position` settings, CSS); tabs are text only.
+- **Offer card:** dashed code box joined to a `sale` uppercase COPY button with icon on one row at every width; hover darken, press nudge.
+- **FAQ band:** flat list, title left (sticky on desktop), chevron-down rows with 24px padding, no top rule; optional "View all FAQs" link + arrow box (blank in template: `/pages/faq` returns 404); background select. FAQPage JSON-LD kept.
+- **Stats section (new):** up to 4 cards; WebGL colour field from palette tokens on hover/tap, context created lazily on first activation, renders only while active/fading; reduced motion = still frame; no WebGL = token gradient.
+- **Section rhythm:** adjacent sections on the same background drop the second one's top padding (why → stats, included → checklist → trade-offs now 48/72px apart instead of double).
+- `DESIGN.md`: trust bar mobile, offer-code + stat-card tokens, FAQ, Stats, section rhythm, PDP blueprint 5a, documented Don't exceptions (stats cards, overlay panel, stats colour field). `sale` usage now includes the Copy button.
+
+- **Feature band (new, replaces the feature overlay on the PDP):** `sections/feature-band.liquid`. Wine colour field from tokens, bordered list of 5 feature rows (icon left, uppercase title + line right) and 2 badge tiles, per the owner's reference. Copy from CLAIMS_REGISTER (304 composition, non-porous/easy to clean, knife wear vs wood, nickel disclosure) plus product sizes. `feature-overlay.liquid` stays available in the editor but is no longer on the template.
+
+### Verification
+- Feature band: theme check 58 files, 0 offenses; axe PDP 1440 `[]`, 390 `[]`; no horizontal overflow at 390; screenshots `feature-band-1440.png`, `feature-band-390.png`.
+- `shopify theme check --fail-level error`: 57 files, 0 offenses.
+- axe-core: PDP 1440 `[]`, 390 `[]`; home 1440 `[]`, 390 `[]`.
+- Flow: add to cart, drawer, qty → $108.00 USD, Esc closes, sticky ATC, mobile menu, announcement; `pageErrors: []`.
+- Copy button: label "Copied", status "Code ROSAEA10 copied", clipboard `ROSAEA10`.
+- Stats: hover (1440) and tap (390) give `is-active is-gl`. Console errors were Shopify dev-proxy CORS/CSP only (cdn origin trials, shop.app frame).
+- Screenshots: `docs/screenshots/step-7/` (trust, offer, faq, included, stats idle/active at 390 and 1440).
+- Open: ROSAEA10 is preview-only and must be replaced before publish.
+
+---
+
+## 2026-12-05 — Homepage visual polish pass (draft)
+
+**REQ:** REQ-024 (homepage) · **Branch:** `feat/REQ-024-homepage-polish` · **Status:** in progress; no REQ marked complete.
+
+### Planning sequence (skills.md)
+1. **AgenticSkills:** selected the design-taste/review workflow; audit the existing page and fix its highest-impact visual issues first.
+2. **UiChemy:** selected the existing-project redesign pattern; retain the Shopify stack and prioritize type, color, layout and spacing.
+3. **Figma Community:** the AI-skills listing could not be inspected; used Figma’s official guide for the relevant reusable-workflow guidance.
+4. **Caraway:** used the editorial split and contrasting benefit-band rhythm as references only; no copy, claims or imagery copied.
+5. **Rosaea source:** kept the Newsreader/Inter pairing and existing palette; resolved the Add to Cart token conflict in favor of PRD v1.1 / TASKS (`#BE513A` with off-white text).
+6. **Frontend direction:** homepage remains material-facts-first, with one editorial hero, a distinct wine benefits band, an image/text transparency split, the featured product and the story grid.
+7. **Composition:** used existing Liquid/CSS components; no React, Tailwind or new UI dependencies.
+8. **Review focus:** heading balance, readable copy measures, contrasting section bands, compact mobile trust items, responsive footer and horizontal overflow.
+
+### Updated
+- `snippets/css-variables.liquid` and `DESIGN.md`: Add to Cart now uses the approved coral `#BE513A` with off-white text (4.65:1 contrast), instead of the conflicting amber token. `sections/styleguide.liquid` reflects the same palette.
+- `assets/base.css`: editorial hero copy and split-panel copy are constrained to 60ch and 62ch for steadier line lengths.
+- `sections/trust-bar.liquid`: editor label describes the seasonal value as “Wine”. `templates/index.json` already selects the wine band for the homepage.
+- The current type system remains Newsreader for headings and Inter for interface/body copy; mobile and desktop scales remain in the CSS tokens.
+
+### Preview / verification
+- Shopify dev preview started on the documented dev store with `shopify theme dev --store mav6yr-rp --port 9394`; local preview URL: `http://127.0.0.1:9394` (dev theme ID `192659816723`). No live theme was modified.
+- Rendered preview returned HTTP 200 at **1440px** and **375px**. Both widths use Newsreader headings (58px desktop / 36px mobile), the benefits band renders wine (`rgb(92, 36, 51)`) with off-white text, and Add to Cart renders coral (`rgb(190, 81, 58)`). Trust band height: 80px desktop / 112px mobile; mobile list is one column. Document scroll width did not exceed the viewport’s content width.
+- Console/page errors and warnings: **0** at both widths. Full-page screenshots: `docs/screenshots/step-6/home-1440.png`, `docs/screenshots/step-6/home-375.png`; hero/benefit-band viewport captures: `home-1440-top.png`, `home-375-top.png` in the same folder.
+- The development product currently renders **Sold out** from the store’s inventory state; inventory was not changed. No theme check or commit was run; no commit is being made in this pass. Existing homepage/PDP copy and claims were not changed.
+- Phase 0 remains in progress in `TASKS.md`; REQ-024 remains a draft and is not marked done.
+
+---
+
 ## 2026-12-05 — Product page: code card after the points, reassurance box
 
 **REQ:** REQ-020 (PDP) · **Branch:** `rebuild/from-scratch`

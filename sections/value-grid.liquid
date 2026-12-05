@@ -12,7 +12,7 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-      <ul role="list" class="value-grid__list">
+      <ul role="list" class="value-grid__list" tabindex="0" aria-label="{{ section.settings.heading | default: 'Values' | escape }}">
         {%- for block in items -%}
           {%- liquid
             assign img = block.settings.image

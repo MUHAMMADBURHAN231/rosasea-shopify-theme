@@ -208,7 +208,8 @@
     "faq": {
       "type": "faq-band",
       "settings": {
-        "heading": "Frequently asked questions"
+        "heading": "Questions, answered.",
+        "band": "butter-50"
       },
       "blocks": {
         "q1": {
@@ -259,7 +260,6 @@
           "type": "tab",
           "settings": {
             "label": "SafePrep board",
-            "thumb_position": 1,
             "image_position": 5,
             "image_alt": "SafePrep steel board on a kitchen counter",
             "row_1_title": "304 (18/8) stainless steel",
@@ -270,56 +270,13 @@
             "row_3_text": "<p>Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.</p>",
             "specs": "Sizes: 40 × 32 cm and 49 × 40 cm",
             "link_label": "Material facts",
-            "link": "#material-facts"
+            "link": "#material-facts",
+            "thumb_position": 1
           }
         }
       },
       "block_order": [
         "board"
-      ]
-    },
-    "overlay": {
-      "type": "feature-overlay",
-      "settings": {
-        "eyebrow": "Why Rosaea",
-        "heading": "Documented, not just claimed.",
-        "text": "A steel cutting surface, sold with its material facts and trade-offs.",
-        "button_label": "See material facts",
-        "button_link": "#material-facts",
-        "asset": "rosaea-board.jpg",
-        "image_alt": "Halved tomatoes, basil and cloves on a white surface",
-        "panel_position": "right"
-      },
-      "blocks": {
-        "f1": {
-          "type": "feature",
-          "settings": {
-            "stat": "304",
-            "icon": "layers",
-            "text": "18/8 stainless steel surface"
-          }
-        },
-        "f2": {
-          "type": "feature",
-          "settings": {
-            "stat": "",
-            "icon": "droplet",
-            "text": "Non-porous, easy to clean"
-          }
-        },
-        "f3": {
-          "type": "feature",
-          "settings": {
-            "stat": "",
-            "icon": "knife",
-            "text": "Knife wear and nickel, explained"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3"
       ]
     },
     "checklist": {
@@ -367,16 +324,325 @@
         "p3",
         "p4"
       ]
+    },
+    "stats": {
+      "type": "stats-aura",
+      "blocks": {
+        "grade": {
+          "type": "stat",
+          "settings": {
+            "value": "304",
+            "suffix": "",
+            "description": "Stainless steel grade used for the board, also called 18/8.",
+            "palette": "ink"
+          }
+        },
+        "chromium": {
+          "type": "stat",
+          "settings": {
+            "value": "18–20",
+            "suffix": "%",
+            "description": "Chromium in 304 stainless, typically.",
+            "palette": "meadow"
+          }
+        },
+        "nickel": {
+          "type": "stat",
+          "settings": {
+            "value": "8–10.5",
+            "suffix": "%",
+            "description": "Nickel in 304 stainless, typically. If you have a nickel allergy, consult your doctor before use.",
+            "palette": "sage"
+          }
+        }
+      },
+      "block_order": [
+        "grade",
+        "chromium",
+        "nickel"
+      ],
+      "settings": {
+        "eyebrow": "Material facts",
+        "heading": "The numbers behind the steel",
+        "intro": "Typical composition of 304 (18/8) stainless steel.",
+        "note": "",
+        "band": "none"
+      }
+    },
+    "features": {
+      "type": "feature-band",
+      "blocks": {
+        "steel": {
+          "type": "feature",
+          "settings": {
+            "icon": "layers",
+            "title": "304 (18/8) stainless steel",
+            "text": "Typically 18⁠–⁠20% chromium and 8⁠–⁠10.5% nickel"
+          }
+        },
+        "clean": {
+          "type": "feature",
+          "settings": {
+            "icon": "droplet",
+            "title": "Non-porous surface",
+            "text": "Easy to clean"
+          }
+        },
+        "knife": {
+          "type": "feature",
+          "settings": {
+            "icon": "knife",
+            "title": "Honest about knife wear",
+            "text": "Steel is harder on knife edges than wood"
+          }
+        },
+        "nickel": {
+          "type": "feature",
+          "settings": {
+            "icon": "info",
+            "title": "Nickel, disclosed",
+            "text": "If you have a nickel allergy, consult your doctor before use"
+          }
+        },
+        "sizes": {
+          "type": "feature",
+          "settings": {
+            "icon": "ruler",
+            "title": "Two sizes",
+            "text": "40 × 32 cm or 49 × 40 cm"
+          }
+        },
+        "facts": {
+          "type": "badge",
+          "settings": {
+            "icon": "layers",
+            "label": "Material facts in plain language"
+          }
+        },
+        "tradeoffs": {
+          "type": "badge",
+          "settings": {
+            "icon": "check",
+            "label": "Trade-offs listed up front"
+          }
+        }
+      },
+      "block_order": [
+        "steel",
+        "clean",
+        "knife",
+        "nickel",
+        "sizes",
+        "facts",
+        "tradeoffs"
+      ],
+      "settings": {
+        "eyebrow": "Why Rosaea",
+        "heading": "Documented, not just claimed.",
+        "text": "A steel cutting surface, sold with its material facts and trade-offs.",
+        "button_label": "See material facts",
+        "button_link": "#material-facts",
+        "palette": "forest"
+      }
+    },
+    "compare": {
+      "type": "compare-table",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Stainless steel surface",
+            "sublabel": "304 (18/8)",
+            "detail": "Rosaea boards are 304 (18/8) stainless steel. The 2023 study measured particles from polyethylene and polypropylene plastic boards and from wood boards.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "1",
+            "them_value": "cross",
+            "them_text": "",
+            "them_source": "5",
+            "them_2_value": "cross",
+            "them_2_text": "",
+            "them_2_source": "5"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Plastic microparticles from knife use",
+            "sublabel": "2023 lab study estimate",
+            "detail": "A 2023 lab study estimated plastic cutting boards can shed tens of millions of microparticles per year. It is an estimate, not a health finding. Steel boards were not part of the study.",
+            "us_value": "dash",
+            "us_text": "",
+            "us_source": "",
+            "them_value": "text",
+            "them_text": "Tens of millions a year",
+            "them_source": "5",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "Non-porous, easy to clean",
+            "sublabel": "",
+            "detail": "The non-porous steel surface is easy to clean. Wash with warm soapy water and dry.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "1",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "Easier on knife edges",
+            "sublabel": "",
+            "detail": "Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.",
+            "us_value": "cross",
+            "us_text": "",
+            "us_source": "3",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "check",
+            "them_2_text": "",
+            "them_2_source": "3"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Typical composition published",
+            "sublabel": "Chromium and nickel",
+            "detail": "304 stainless typically contains about 18–20% chromium and 8–10.5% nickel.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "1",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "label": "Nickel content disclosed",
+            "sublabel": "",
+            "detail": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "2",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "r7": {
+          "type": "row",
+          "settings": {
+            "label": "Trade-offs listed before you buy",
+            "sublabel": "",
+            "detail": "Knife wear, the nickel note, weight and noise are listed on the product page.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "4",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "s1": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea material facts",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts"
+          }
+        },
+        "s2": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea nickel disclosure",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#nickel"
+          }
+        },
+        "s3": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea knife care",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#knife-care"
+          }
+        },
+        "s4": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea honest trade-offs",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#trade-offs"
+          }
+        },
+        "s5": {
+          "type": "source",
+          "settings": {
+            "label": "Yadav et al. 2023, Environ. Sci. Technol. 57(22):8225–8235 (lab study estimate)",
+            "url": "https://doi.org/10.1021/acs.est.3c01945"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {
+        "stat": "",
+        "stat_label": "",
+        "heading": "How it compares.",
+        "text": "<p>Steel, plastic and wood, side by side. We only fill a cell we can source.</p>",
+        "us_label": "Rosaea",
+        "them_label": "Plastic boards",
+        "them_2_label": "Wood boards",
+        "note": "Open a row for its sources. A dash means we have not found a source for that cell yet.",
+        "band": "none",
+        "link_label": "",
+        "link": "",
+        "anchor": "comparison"
+      }
     }
   },
   "order": [
     "main",
     "trust",
     "why",
+    "stats",
     "bento",
-    "overlay",
+    "features",
     "included",
     "checklist",
+    "compare",
     "tradeoffs",
     "faq"
   ]

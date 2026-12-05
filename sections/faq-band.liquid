@@ -1,10 +1,31 @@
-{%- assign items = section.blocks | where: 'type', 'question' -%}
-{%- if items.size > 0 -%}
-  <div class="section band--butter-50">
+{%- comment -%}
+  FAQ band: heading and optional "View all" link on the left, question rows with plus/minus on
+  the right, in a centred two-column block. One flat list, no category tabs. Hidden when no question has both a question and an answer.
+{%- endcomment -%}
+{%- liquid
+  assign items = section.blocks | where: 'type', 'question'
+  assign valid = 0
+  for block in items
+    if block.settings.question != blank and block.settings.answer != blank
+      assign valid = valid | plus: 1
+    endif
+  endfor
+  assign band = section.settings.band
+-%}
+{%- if valid > 0 -%}
+  <div class="section{% if band != 'none' %} band--{{ band }}{% endif %}">
     <div class="container-wide faq-band">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="type-headline-md faq-band__title">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
+      <div class="faq-band__head">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="type-headline-md faq-band__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+          <a class="faq-band__all type-label-md" href="{{ section.settings.link }}">
+            <span class="faq-band__all-label">{{ section.settings.link_label | escape }}</span>
+            <span class="faq-band__all-box" aria-hidden="true">{% render 'icon', name: 'arrow-right' %}</span>
+          </a>
+        {%- endif -%}
+      </div>
       <div class="accordion accordion--faq">
         {%- for block in items -%}
           {%- if block.settings.question == blank or block.settings.answer == blank -%}{%- continue -%}{%- endif -%}
@@ -43,7 +64,20 @@
   "tag": "section",
   "class": "section-faq-band",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FAQs" },
+    { "type": "text", "id": "link_label", "label": "Link label", "info": "Shown only when a link is set." },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "band",
+      "label": "Background",
+      "options": [
+        { "value": "butter-50", "label": "Butter" },
+        { "value": "alt", "label": "Alternate" },
+        { "value": "none", "label": "Page" }
+      ],
+      "default": "butter-50"
+    }
   ],
   "blocks": [
     {

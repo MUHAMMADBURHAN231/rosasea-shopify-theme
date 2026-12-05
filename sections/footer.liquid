@@ -1,3 +1,9 @@
+{%- comment -%}
+  Footer: a light band by default (soft green, cream or white), or a dark green / ink / tinted photo
+  option. Top: wordmark, short line and newsletter sign-up beside link columns. Then small
+  disclosure lines, and a bottom bar with copyright, policy links and social icons (each hidden
+  until its URL is set). The oversized brand name is optional and off by default.
+{%- endcomment -%}
 {%- liquid
   assign socials = 'instagram,tiktok,facebook,youtube,pinterest' | split: ','
   assign has_social = false
@@ -7,88 +13,172 @@
       assign has_social = true
     endif
   endfor
+
+  assign statements = section.blocks | where: 'type', 'statement'
+  assign has_statements = false
+  for block in statements
+    if block.settings.text != blank
+      assign has_statements = true
+    endif
+  endfor
+
+  assign use_image = false
+  if section.settings.bg_type == 'image' and section.settings.bg_image != blank
+    assign use_image = true
+  endif
 -%}
-<footer class="footer band--alt">
-  <div class="footer__top container-wide">
-    {%- if section.settings.show_newsletter -%}
-      <div class="footer__newsletter stack-md">
-        {% render 'icon', name: 'gift', class: 'footer__gift' %}
-        {%- if section.settings.newsletter_title != blank -%}
-          <h2 class="type-headline-sm">{{ section.settings.newsletter_title | escape }}</h2>
-        {%- endif -%}
-        {%- if section.settings.newsletter_text != blank -%}
-          <p class="type-body-sm">{{ section.settings.newsletter_text | escape }}</p>
-        {%- endif -%}
-        {%- form 'customer', id: 'FooterNewsletter', class: 'stack-sm' -%}
-          <input type="hidden" name="contact[tags]" value="newsletter">
-          {%- if form.posted_successfully? -%}
-            <p class="field__success" role="status">{{ 'sections.footer.newsletter_success' | t }}</p>
+{%- liquid
+  assign dark = false
+  if section.settings.bg_color == 'forest' or section.settings.bg_color == 'ink' or use_image
+    assign dark = true
+  endif
+-%}
+<footer
+  class="footer footer--{% if use_image %}image{% else %}{{ section.settings.bg_color }}{% endif %}{% if dark %} on-dark{% endif %}"
+  {% if use_image %}style="--footer-overlay: {{ section.settings.overlay }}%;"{% endif %}
+>
+  {%- if use_image -%}
+    <div class="footer__bg" aria-hidden="true">
+      {{ section.settings.bg_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', loading: 'lazy', alt: '' }}
+    </div>
+  {%- endif -%}
+
+  <div class="footer__inner container-wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__wordmark" href="{{ routes.root_url }}">
+          {%- if section.settings.wordmark_image != blank -%}
+            {{ section.settings.wordmark_image | image_url: width: 480 | image_tag: height: 48, loading: 'lazy', alt: shop.name, class: 'footer__wordmark-image' }}
           {%- else -%}
-            {%- if form.errors -%}
-              <p class="field__error" role="alert" id="FooterNewsletter-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
-            {%- endif -%}
-            <div class="input-submit">
-              <label class="visually-hidden" for="FooterNewsletter-email">{{ 'sections.footer.email_label' | t }}</label>
-              <input
-                class="input-pill"
-                id="FooterNewsletter-email"
-                type="email"
-                name="contact[email]"
-                autocomplete="email"
-                placeholder="{{ 'sections.footer.email_label' | t }}"
-                required
-                {% if form.errors %}aria-invalid="true" aria-describedby="FooterNewsletter-error"{% endif %}
-              >
-              <button class="input-submit__button" type="submit" aria-label="{{ 'sections.footer.subscribe' | t }}">{% render 'icon', name: 'arrow-right' %}</button>
-            </div>
-            <label class="checkbox">
-              <input type="checkbox" name="contact[accepts_marketing]" value="true" required>
-              <span>{{ 'sections.footer.consent' | t }}</span>
-            </label>
+            {{ shop.name | escape }}
           {%- endif -%}
-        {%- endform -%}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="footer__muted type-body-sm">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.show_newsletter -%}
+          <div class="footer__newsletter stack-sm">
+            {%- if section.settings.newsletter_title != blank -%}
+              <h2 class="footer__heading">{{ section.settings.newsletter_title | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.newsletter_text != blank -%}
+              <p class="footer__muted type-body-sm">{{ section.settings.newsletter_text | escape }}</p>
+            {%- endif -%}
+            {%- form 'customer', id: 'FooterNewsletter', class: 'stack-sm' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="field__success" role="status">{{ 'sections.footer.newsletter_success' | t }}</p>
+              {%- else -%}
+                {%- if form.errors -%}
+                  <p class="field__error" role="alert" id="FooterNewsletter-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                {%- endif -%}
+                <div class="input-submit">
+                  <label class="visually-hidden" for="FooterNewsletter-email">{{ 'sections.footer.email_label' | t }}</label>
+                  <input
+                    class="input-pill"
+                    id="FooterNewsletter-email"
+                    type="email"
+                    name="contact[email]"
+                    autocomplete="email"
+                    placeholder="{{ 'sections.footer.email_label' | t }}"
+                    required
+                    {% if form.errors %}aria-invalid="true" aria-describedby="FooterNewsletter-error"{% endif %}
+                  >
+                  <button class="input-submit__button" type="submit" aria-label="{{ 'sections.footer.subscribe' | t }}">{% render 'icon', name: 'arrow-right' %}</button>
+                </div>
+                <label class="checkbox footer__consent">
+                  <input type="checkbox" name="contact[accepts_marketing]" value="true" required>
+                  <span>{{ 'sections.footer.consent' | t }}</span>
+                </label>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="footer__grid">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              {%- assign menu = linklists[block.settings.menu] -%}
+              {%- if menu.links.size == 0 -%}{%- continue -%}{%- endif -%}
+              <nav class="footer__col" aria-label="{{ block.settings.title | default: menu.title | escape }}" {{ block.shopify_attributes }}>
+                <h2 class="footer__heading">{{ block.settings.title | default: menu.title | escape }}</h2>
+                <ul role="list" class="footer__links">
+                  {%- for link in menu.links -%}
+                    <li><a class="footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </nav>
+            {%- when 'links' -%}
+              {%- liquid
+                assign count = 0
+                for i in (1..6)
+                  assign l_key = 'label_' | append: i
+                  assign u_key = 'url_' | append: i
+                  if block.settings[l_key] != blank and block.settings[u_key] != blank
+                    assign count = count | plus: 1
+                  endif
+                endfor
+              -%}
+              {%- if count == 0 or block.settings.title == blank -%}{%- continue -%}{%- endif -%}
+              <nav class="footer__col" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
+                <h2 class="footer__heading">{{ block.settings.title | escape }}</h2>
+                <ul role="list" class="footer__links">
+                  {%- for i in (1..6) -%}
+                    {%- assign l_key = 'label_' | append: i -%}
+                    {%- assign u_key = 'url_' | append: i -%}
+                    {%- if block.settings[l_key] != blank and block.settings[u_key] != blank -%}
+                      <li><a class="footer__link" href="{{ block.settings[u_key] }}">{{ block.settings[l_key] | escape }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </nav>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if has_statements -%}
+      <div class="footer__notes">
+        {%- for block in statements -%}
+          {%- if block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+          <p {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+        {%- endfor -%}
       </div>
     {%- endif -%}
 
-    <div class="footer__grid">
-    {%- for block in section.blocks -%}
-      {%- assign menu = linklists[block.settings.menu] -%}
-      {%- if menu.links.size == 0 -%}{%- continue -%}{%- endif -%}
-      <nav class="footer__col" aria-label="{{ block.settings.title | default: menu.title | escape }}" {{ block.shopify_attributes }}>
-        <h2 class="footer__heading">{{ block.settings.title | default: menu.title | escape }}</h2>
-        <ul role="list" class="footer__links">
-          {%- for link in menu.links -%}
-            <li><a class="type-body-sm footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+    <div class="footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+      {%- if shop.policies.size > 0 -%}
+        <ul role="list" class="footer__legal">
+          {%- for policy in shop.policies -%}
+            <li><a class="footer__link" href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
           {%- endfor -%}
         </ul>
-      </nav>
-    {%- endfor -%}
+      {%- endif -%}
+      {%- if has_social -%}
+        <ul role="list" class="footer__social">
+          {%- for s in socials -%}
+            {%- assign key = 'social_' | append: s -%}
+            {%- if section.settings[key] != blank -%}
+              <li>
+                <a class="footer__social-link" href="{{ section.settings[key] }}" rel="noopener">
+                  {% render 'icon', name: s %}
+                  <span class="visually-hidden">{{ shop.name | escape }} on {{ s | capitalize }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
   </div>
 
-  <div class="footer__bottom container-wide">
-    {%- if section.settings.disclaimer != blank -%}
-      <p class="type-label-sm text-muted">{{ section.settings.disclaimer | escape }}</p>
-    {%- endif -%}
-    {%- if shop.policies.size > 0 -%}
-      <ul role="list" class="footer__legal type-label-sm">
-        {%- for policy in shop.policies -%}
-          <li><a class="footer__link" href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-    {%- if has_social -%}
-      <ul role="list" class="footer__social type-label-sm">
-        {%- for s in socials -%}
-          {%- assign key = 'social_' | append: s -%}
-          {%- if section.settings[key] != blank -%}
-            <li><a class="link" href="{{ section.settings[key] }}" rel="noopener" target="_blank">{{ s | capitalize }}</a></li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-    <p class="type-label-sm text-muted">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
-  </div>
+  {%- if section.settings.show_big_name -%}
+    <div class="footer__giant" data-name="{{ shop.name | escape }}" aria-hidden="true"></div>
+  {%- endif -%}
 </footer>
 
 {% schema %}
@@ -97,10 +187,39 @@
   "tag": "div",
   "class": "section-footer",
   "settings": [
+    { "type": "header", "content": "Background" },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background type",
+      "options": [
+        { "value": "color", "label": "Colour" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "color"
+    },
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Colour",
+      "options": [
+        { "value": "light", "label": "Soft green (light)" },
+        { "value": "cream", "label": "Cream (light)" },
+        { "value": "white", "label": "White (light)" },
+        { "value": "forest", "label": "Forest green (dark)" },
+        { "value": "ink", "label": "Ink (dark)" }
+      ],
+      "default": "light"
+    },
+    { "type": "image_picker", "id": "bg_image", "label": "Image", "info": "Wide photo, at least 2000px. Shown when the type is Image, under a forest green tint with white text." },
+    { "type": "range", "id": "overlay", "label": "Image tint", "min": 40, "max": 90, "step": 5, "unit": "%", "default": 70, "info": "Keep high enough for white text to stay readable." },
+    { "type": "header", "content": "Brand and sign-up" },
+    { "type": "text", "id": "tagline", "label": "Short line under the name" },
     { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
     { "type": "text", "id": "newsletter_title", "label": "Newsletter title" },
     { "type": "text", "id": "newsletter_text", "label": "Newsletter text" },
-    { "type": "text", "id": "disclaimer", "label": "Shipping disclaimer" },
+    { "type": "image_picker", "id": "wordmark_image", "label": "Wordmark image (optional)", "info": "Replaces the store name text." },
+    { "type": "checkbox", "id": "show_big_name", "label": "Show large name at the bottom", "default": false },
     { "type": "header", "content": "Social (hidden when empty)" },
     { "type": "url", "id": "social_instagram", "label": "Instagram" },
     { "type": "url", "id": "social_tiktok", "label": "TikTok" },
@@ -108,14 +227,43 @@
     { "type": "url", "id": "social_youtube", "label": "YouTube" },
     { "type": "url", "id": "social_pinterest", "label": "Pinterest" }
   ],
-  "max_blocks": 4,
+  "max_blocks": 10,
   "blocks": [
     {
       "type": "menu",
-      "name": "Link column",
+      "name": "Menu column",
+      "limit": 4,
       "settings": [
         { "type": "text", "id": "title", "label": "Heading" },
         { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Link column",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "text", "id": "label_1", "label": "Link 1 label" },
+        { "type": "url", "id": "url_1", "label": "Link 1" },
+        { "type": "text", "id": "label_2", "label": "Link 2 label" },
+        { "type": "url", "id": "url_2", "label": "Link 2" },
+        { "type": "text", "id": "label_3", "label": "Link 3 label" },
+        { "type": "url", "id": "url_3", "label": "Link 3" },
+        { "type": "text", "id": "label_4", "label": "Link 4 label" },
+        { "type": "url", "id": "url_4", "label": "Link 4" },
+        { "type": "text", "id": "label_5", "label": "Link 5 label" },
+        { "type": "url", "id": "url_5", "label": "Link 5" },
+        { "type": "text", "id": "label_6", "label": "Link 6 label" },
+        { "type": "url", "id": "url_6", "label": "Link 6" }
+      ]
+    },
+    {
+      "type": "statement",
+      "name": "Disclosure line",
+      "limit": 3,
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Text", "info": "Approved disclosures only (see CLAIMS_REGISTER)." }
       ]
     }
   ]

@@ -8,22 +8,24 @@ description: >
 colors:
   primary: "#1F3438"          # ink: all body text, headings, dark buttons
   on-primary: "#FCFCFA"
-  surface: "#FCFCFA"          # page background (warm off-white, never pure #FFF)
-  surface-alt: "#F4F3EC"      # stone band: footer, transparency band, FAQ band
-  surface-butter: "#F5F2EA"   # muted warm feature band
-  surface-butter-50: "#FAF8F3" # light FAQ band tint
-  surface-mint: "#E7EBE7"     # soft sage tile background inside bento grids
-  sand: "#E5DAC2"             # secondary pill button background
-  brand: "#4F6B58"            # Rosaea sage: split-panel backgrounds, eyebrow tags
-  brand-deep: "#2F4A3E"       # announcement bar and dark split panels
+  surface: "#FAFBF6"          # page background (sage-tinted off-white, never pure #FFF)   [60 green]
+  surface-alt: "#EEF2E8"      # pale sage band: transparency band, value grid                [60 green]
+  surface-butter: "#F4EACA"   # butter yellow band: trust bar, feature bento                [30 yellow]
+  surface-butter-50: "#FCF8EA" # cream: bento cards, FAQ band                               [30 yellow]
+  surface-mint: "#E3EBDE"     # soft sage tile/box background                               [60 green]
+  sand: "#EFDFA8"             # soft yellow: secondary pill buttons, eyebrows on green      [30 yellow]
+  brand: "#3E6B4C"            # Rosaea green: split panels, "Why we made this" card         [60 green]
+  brand-deep: "#234733"       # forest: announcement bar, hero panel, offer card, feature band [60 green]
   on-brand: "#FCFCFA"
-  action: "#EDB23A"           # Add to Cart ONLY (high-visibility amber)
-  on-action: "#1F3438"
-  seasonal: "#5C2433"         # wine contrast for homepage benefits and optional campaign heroes
+  accent: "#D4AF37"           # gold: icons/highlights on green, offer Copy button          [10 accent]
+  on-accent: "#1F3438"
+  action: "#BE513A"           # Add to Cart ONLY (high-visibility coral; WCAG AA on off-white)
+  on-action: "#FCFCFA"
+  seasonal: "#5C2433"         # wine, campaign use only; not part of the everyday palette
   sale: "#B3261E"             # sale price, "Save $x" pill, badge circles
   on-sale: "#FCFCFA"
   muted: "#5C6B6E"            # secondary text, review counts, captions
-  hairline: "#D9D6CC"         # dividers, accordion rules, card borders
+  hairline: "#D6DBCC"         # dividers, accordion rules, card borders
   skeleton: "#F2F2F0"         # loading placeholders
   error: "#B3261E"
   success: "#2E7D4F"
@@ -34,6 +36,11 @@ typography:
     fontWeight: 400
     lineHeight: 66px
     letterSpacing: -0.02em
+  stat:                       # comparison big stat: 2x display-xl (72px mobile, 116px desktop)
+    fontFamily: Newsreader
+    fontSize: 2x display-xl
+    fontWeight: 400
+    lineHeight: 1
   display-lg:                 # split-card headline ("Why we made this" title)
     fontFamily: Newsreader
     fontSize: 44px
@@ -116,6 +123,12 @@ motion:
   surface-exit:
     duration: 200ms
     timingFunction: ease-in
+  reveal:                     # statement reveal: two-step blur settle per word/letter
+    stepDuration: 350ms
+    staggerWord: 150ms
+    staggerLetter: 35ms
+    blur: 10px
+    timingFunction: ease-out
 components:
   button-primary:             # dark CTA ("Shop the board", "See the lab report")
     backgroundColor: "{colors.primary}"
@@ -176,13 +189,22 @@ components:
     textColor: "{colors.on-primary}"
     eyebrowColor: "{colors.sand}"
     rounded: "{rounded.sm}"
-    padding: 16px 24px
-  offer-code:                 # code box + Copy button inside the offer card
+    padding: 24px
+  offer-code:                 # code box joined to a Copy button, one row at every width
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
-    buttonBackground: "{colors.sand}"
+    codeBorder: 1px dashed "{colors.hairline}"
+    buttonBackground: "{colors.accent}"
+    buttonTextColor: "{colors.on-accent}"
     rounded: "{rounded.xs}"
     height: 48px
+  stat-card:                  # stats section card; flowing colour field on hover/tap
+    backgroundColor: "{colors.surface}"
+    border: 1px solid "{colors.hairline}"
+    rounded: "{rounded.sm}"
+    valueTypography: "{typography.display-xl}"
+    activeTextColor: "{colors.on-primary}"
+    palettes: "sage: brand-deep/surface-mint, ink: primary/surface-alt, meadow: brand/surface-butter-50 (gold accent)"
   overlay-panel:              # translucent panel over a full-bleed photo
     backgroundColor: "rgb(252 252 250 / 0.86)"   # surface at 86%
     backdropBlur: 16px
@@ -205,7 +227,7 @@ must keep them:
 2. **Two type voices.** A light editorial serif (weight 400, never bold) for headings and a
    neutral sans for everything functional. No bold serif headlines anywhere.
 3. **Warm off-white canvas, colour arrives in bands.** The page is `surface`; full-width
-   bands of `surface-alt`, muted `surface-butter`, `brand`, `brand-deep` or wine mark section changes.
+   bands of `surface-alt`, `surface-butter`, `brand` or `brand-deep` mark section changes.
 4. **Narrow centred content column.** Editorial content sits in a ~720px centred column, while
    images and bands run full width. Most of the "premium" feel comes from this contrast.
 5. **Pill buttons, one loud colour.** Every button is a 48px pill. Amber (`action`) appears
@@ -217,18 +239,21 @@ Do not reuse anything from the Horizon theme. This file is the only design sourc
 
 ## Colors
 
+- **60-30-10 rule (owner direction: green leads, yellow supports).**
+  - **60% green:** the sage-tinted page (`surface`, `surface-alt`, `surface-mint`) and the green
+    bands (`brand`, `brand-deep`: announcement, hero panel, why card, offer card, feature band).
+  - **30% yellow:** `surface-butter` bands (trust bar, feature bento), `surface-butter-50` cream
+    (bento cards, FAQ band) and `sand` secondary buttons and eyebrows on green.
+  - **10% accent:** `accent` gold for icons and highlights on green and the offer Copy button,
+    plus coral `action` on Add to Cart only. Never place gold text on light surfaces.
 - `primary` (#1F3438, deep teal-ink) is the text colour on light surfaces. Never use pure black.
-- `surface` (#FCFCFA) is the page. `surface-alt` (#F4F3EC) is used for footer and transparency
-  bands. Muted `surface-butter` (#F5F2EA) and `surface-butter-50` (#FAF8F3) add quiet warmth to
-  PDP feature and FAQ bands.
-- `brand` (#4F6B58, sage) fills split-panel colour blocks and the "Why we made this" card.
-  `brand-deep` (#2F4A3E) is for the announcement bar and dark split panels, with `on-brand` text.
-- `seasonal` (#5C2433) is the wine contrast band for homepage benefits and optional campaign heroes.
-- `action` (#EDB23A) is reserved for Add to Cart and the sticky ATC. Nothing else may use it.
+- `seasonal` (#5C2433, wine) is campaign-only and no longer used on the everyday pages.
+- `action` (#BE513A) is reserved for Add to Cart and the sticky ATC. Nothing else may use it.
 - `sale` (#B3261E) is only for sale price, the "Save $x" pill and badge circles.
-- `sand` (#E5DAC2) is the secondary button background, mainly on coloured panels.
-- Contrast (checked): on-brand/brand 5.7:1, on-brand/brand-deep 9.4:1, ink/action 6.9:1,
-  white/sale 6.4:1, muted/surface 5.4:1. All pairs pass WCAG 2.2 AA. Any new pair must reach 4.5:1.
+- `sand` (#EFDFA8) is the secondary button background, mainly on green panels.
+- Contrast (checked): on-brand/brand 6.0:1, on-brand/brand-deep 10.1:1, on-accent/accent 6.2:1,
+  accent/brand-deep 4.9:1, sand/brand-deep 7.8:1, on-action/action 4.6:1, muted/surface 5.3:1,
+  muted/surface-butter 4.6:1, muted/surface-butter-50 5.2:1. All pairs pass WCAG 2.2 AA. Any new pair must reach 4.5:1.
 
 ## Typography
 
@@ -252,7 +277,7 @@ Do not reuse anything from the Horizon theme. This file is the only design sourc
   sections with the same background without a hairline or a band change between them.
 - **Grids:**
   - Product rail: 4 columns desktop, horizontal scroll with 1.2 visible cards on mobile.
-  - Value grid: 4 columns desktop, 2 on tablet, 1 on mobile.
+  - Value grid: 4 columns desktop, 2 on tablet; on mobile a swipe row (78% cards, snap).
   - Split panel: 50/50 desktop, stacked on mobile (image first).
   - Bento: 1 tall tile left + 2 stacked tiles right, gap 16px. Stacked on mobile.
   - Category tiles: 3–4 full-bleed tiles in a row, with a label bar under each.
@@ -279,6 +304,9 @@ borders (`hairline`, 1px) and photography. Exceptions: the cart drawer and modal
 
 - Hover on a button: background darkens 6% (`state-change`). Hover on a link: underline offset 3px.
 - Product card hover (desktop): swaps to the second image (`state-change`).
+- Statement reveal: each word (or letter) blurs in once on scroll, rising or dropping 48px with a
+  two-step settle (`reveal` tokens). Only opacity, transform and a short blur animate; reduced
+  motion shows the plain sentence. Use at most one per page.
 - Accordions: height animation using `surface-enter`/`surface-exit`. The +/− icon rotates.
 - Sticky ATC bar: slides down from under the header when the main ATC leaves the viewport.
 - Carousels: snap scrolling with arrow buttons. No auto-advance except the announcement bar (5s).
@@ -302,7 +330,7 @@ If content for a section is missing, the section does not render.
   links in `label-sm` uppercase (About, Reviews, Lab reports, Our standard). Right side has the
   `search-pill` (rotating placeholder: "Search for… cutting board") and a cart icon with a count.
 - **Category bar:** centred `label-md` links with chevrons that open a mega menu (image tiles plus
-  link list). A "NEW" tag (`rounded.xs`, amber background) is allowed on one item.
+  link list). A "NEW" tag (`rounded.xs`, sand background) is allowed on one item.
 - **Hero split:** left 5/12 is a colour panel with eyebrow, `display-xl` headline (2–4 short
   lines), 2 pill CTAs ending in "→" (sand secondary + primary) and an optional small link under
   them (offer terms). Panel is a setting: Everyday (`brand-deep`, default), Sage (`brand`), Ink
@@ -310,9 +338,9 @@ If content for a section is missing, the section does not render.
   full-bleed photo that covers the column, with an optional `badge-circle` top right. On mobile
   the photo goes on top.
 - **Trust bar:** its own full-width band that must differ in colour from the sections above
-  and below it: wine on the homepage (under a green hero), `surface-butter` on the PDP.
+  and below it: `surface-butter` (yellow) on both the homepage (under the green hero) and the PDP.
   3 items in equal columns on desktop, each a 32px line icon (or uploaded square icon) + `body-md` text.
-  On mobile, use three compact, left-aligned rows with the icon beside the text.
+  On mobile, keep three equal columns with a 48px icon centred above `body-sm` text (Caraway shape).
 - **Category tiles:** full-bleed row of 3–4 square photos, each with a `badge-circle` (optional)
   and a label bar beneath it ("Shop cutting boards" in `headline-sm`).
 - **Product rail:** section header with tabs (e.g. "Best sellers / New") as underlined text
@@ -335,10 +363,19 @@ If content for a section is missing, the section does not render.
   title and an intro line, then 4 columns. Each has a photo (`rounded.sm`), a `title-md` heading,
   3–4 lines of `body-md` and an optional underlined link.
 - **Full-bleed video band:** 16:9 desktop / 4:5 mobile, with pause and mute controls.
-- **Footer:** `surface-alt`. A 5-column grid: newsletter (gift icon + `headline-sm` title, copy,
-  `input-pill` with round arrow submit, consent checkbox), then Shop / Company / Help / Contact
-  link columns (`headline-sm` 16px heads, `body-sm` links, 12px row gap). Bottom row: shipping
-  disclaimer, legal links separated by "•", social icons and © line.
+- **Footer:** light, generic-theme structure. Default background `surface-alt` (soft green) with
+  `primary` text and a hairline on top; options `surface-butter-50` (cream) or `surface` (white),
+  or dark `brand-deep` / `primary` with `on-brand` text, or a photo tinted 40–90% (default 70%)
+  with `brand-deep`.
+  - Left (5/12 on desktop): "Rosaea" wordmark in Newsreader `headline-md` (or an uploaded
+    wordmark, 48px tall), a muted `body-sm` line, then the newsletter: `eyebrow` 500 heading,
+    muted copy, the site's pill email field with the round `primary` arrow button, consent checkbox.
+  - Right (7/12): up to 4 link columns (store menus or hand-picked links), `eyebrow` 500 heads,
+    `body-sm` links on 32px rows. 2 columns on mobile, 3 from 750px.
+  - Then approved disclosures (nickel, knife wear) as muted `label-sm` lines above a hairline,
+    and a bottom bar: © · policy links · 40px round hairline social icons (each only once its URL
+    is set, OQ-8). The oversized brand name (27vw, decorative pseudo-element) is an option, off
+    by default.
 - **PDP buy box:** breadcrumb (`label-sm`) above the gallery. Gallery is 1 large image + arrows,
   with a thumbnail strip underneath (active thumb underlined). Buy box order: `sand` tag chip →
   `headline-sm` title + subtitle with the price block aligned right on the same row (desktop) →
@@ -347,8 +384,9 @@ If content for a section is missing, the section does not render.
   `rounded.sm`, active has a 2px ink border) → colour/finish
   swatch → ATC → instalments line → reassurance box (`surface-mint`, `rounded.sm`, 48px line icon +
   `body-md` text with one bold phrase; guarantee or delivery wording only once approved) →
-  (offer card = `offer-card`: ink panel, `sand` uppercase eyebrow, `body-md` 500 title; with a code
-  it adds an `offer-code` box + "Copy" button on the right, stacked below on mobile; only a live
+  (offer card = `offer-card`: `brand-deep` panel, `sand` uppercase eyebrow, `body-md` 500 title; with a code
+  it adds an `offer-code` row under the title: dashed code box joined to a gold `accent` uppercase "Copy"
+  button with a copy icon, on one row at every width; only a live
   code that applies to the product) → "Don't forget these"
   add-on rows (checkbox, thumb, name + "Details ↗" pill, one-line desc, compare/sale price) →
   "Third-party tested • See lab results" line with icon → accordions (Overview open by default,
@@ -363,24 +401,58 @@ If content for a section is missing, the section does not render.
   Caraway), with a `brand` panel on the left (outlined `tag-eyebrow`, `display-lg` title, `body-md`
   copy, `button-secondary` ending in "→") and a cover photo on the right.
 - **Feature bento:** `surface-butter` band with a left-aligned `headline-lg` title and intro line.
-  Tiles are `surface` cards (`rounded.sm`): the photo runs edge to edge at the top and the caption
-  sits bottom-left in `body-md`. The main tile spans two rows. A comparison photo can carry two
+  Tiles are `surface-butter-50` cream cards (`rounded.sm`): the photo runs edge to edge at the top
+  and the caption sits bottom-left in `title-md` weight 400 (max ~30ch). The main tile spans two rows. A comparison photo can carry two
   `surface` label chips (left / right) across its top.
 - **Checklist + image:** `headline-lg` title, uppercase `eyebrow` sub-heading, `body-md` copy, then
   a 2-column check list (sage line check + `body-md`) and an optional underlined link; photo
   (4:3, `rounded.sm`) on the other side. Stacks on mobile.
+- **Feature band:** full-width colour field blended from tokens (forest: `brand-deep` base with a
+  `brand` glow, a gold-tinted green glow and a `primary` corner; also sage and ink), gold line icons, `on-primary` text. `container-narrow` column:
+  optional mark, `sand` eyebrow, `headline-lg` title, intro, then a hairline-bordered list of
+  feature rows (32px line icon left; uppercase `label-md` title + `body-sm` line right-aligned;
+  inset hairlines between rows), an optional row of 2–3 bordered badge tiles (icon above an
+  uppercase label) and an optional `sand` button. Replaces the feature overlay on the PDP.
 - **Feature overlay:** full-bleed photo with an `overlay-panel` (surface at 86% + blur) on the
   right or left: sage `eyebrow`, `headline-lg` title, intro line, then a bordered list of up to 3
   standout features (a serif stat like "304" or a 32px line icon on the left, uppercase
   `label-md` text on the right, hairlines between) and an optional button. On mobile the photo
   sits on top (4:3) and the panel overlaps its bottom edge.
-- **What's included tabs:** a row of small product thumbnails with labels acting as tabs (active
-  tab underlined across). Below: accordion list on the left, image on the right, specs line and
-  a "Weight & dimensions →" link. Tabs use a 72px square thumbnail above the label. Only real items get a tab
+- **What's included tabs:** equal-width tabs (each up to a third of the row), a 96px product photo
+  above a `body-md` label; the active tab is `primary` 500 with a 2px underline over the hairline.
+  Below: accordion on the left (no top rule, `primary` row rules, 24px +/− icons, first row open,
+  muted answers), a `body-md` specs line and underlined "→" link, and a large 5:4 rounded photo
+  on the right, vertically centred. Only real items get a tab
   (Care kit waits on OQ-4, Packaging on OQ-1).
 - **Image + accordion:** image left, `headline-md` title + accordion right (first item open).
-- **FAQ band:** `surface-butter` at 50% tint (`#FAF8F3`). Title on the left (`headline-md`, 2
-  lines), accordion on the right with `title-md` questions and hairline rules.
+- **FAQ band:** `surface-butter-50` cream. One flat list, no category tabs. A centred block about
+  1080px wide, 2:3 columns: title on the left (`headline-md`, sticky on desktop) with an optional
+  "View all FAQs" link and a 32px bordered arrow box; question rows on the right (500 weight,
+  `title-md` on desktop, 24px padding, thin +/− icon, hairline above and below each row, muted
+  `body-md` answers). The link renders only when a URL is set.
+- **Comparison table:** heading left (Newsreader `display-lg`, `body-md` line, optional link;
+  4/12 + 8/12 from 990px, stacked below). Table right: text column heads (`label-sm` mobile,
+  `body-sm` desktop; the Rosaea head in 500), no product images. The Rosaea column sits on a
+  `surface-alt` panel with `rounded.sm` top and bottom corners. Each row: a `brand` chevron,
+  the label (`body-sm` mobile, `body-md` tablet, `title-md` weight 400 desktop) and an optional
+  muted `label-sm` sub-label; hairlines between rows. Cells: tick (`brand`, heavier stroke, in the
+  Rosaea column; `primary` elsewhere), cross (`primary`), short text, or a 2px `primary` dash
+  ("Not assessed"). The chevron opens a detail row (muted `body-sm` explanation, then each filled
+  cell's source as "Column: citation"); this is how every cell cites its own source (PRD). A cell
+  without a working source is forced to a dash. Up to 3 value columns; fits 358px without
+  scrolling (label column 44% on mobile). Optional big stat (`stat` size) above the heading.
+- **Statement reveal:** one centred `display-lg` serif sentence (max ~720px, balanced lines) with an
+  optional `eyebrow` (sage on light, gold on green) and an underlined link. Background: page,
+  `brand-deep` (homepage), `brand`, `surface-butter` or `surface-alt`. Screen readers get the
+  plain sentence; the animated words are aria-hidden.
+- **Stats:** optional eyebrow, `headline-md` title and muted intro, then a bordered `rounded.sm`
+  row of up to 4 `stat-card`s with hairline dividers (stacked on mobile, columns from 990px).
+  Value in Newsreader `display-xl` with tabular numbers and an optional `headline-sm` suffix;
+  `body-sm` muted description at the bottom. Hover (or tap on touch) fades in a slow WebGL colour
+  field built from the card's palette tokens and turns the text `on-primary`; reduced motion gets
+  a still frame, no WebGL gets a token gradient. Approved figures only (CLAIMS_REGISTER).
+- **Section rhythm:** `space-section-y` top and bottom. When two adjacent sections share a
+  background, the second drops its top padding so the gap is one section space, not two.
 - **Circular category carousel:** centred `headline-md` title with arrows on the right. Circles
   (`rounded.full`) show the product on `skeleton`, with a "Shop X →" caption.
 - **Reviews:** centred `display-xl` "Customer reviews". Left: big rating number + stars + "Based
@@ -400,15 +472,18 @@ left out of Rosaea.
 1. Announcement bar
 2. Header (main bar + category bar)
 3. Hero split
-4. Trust bar (wine)
+4. Trust bar (butter)
 5. Category tiles — "Shop by use": Raw meat & fish, Everyday chopping, Bundles, Care
    (render only once there are ≥3 real destinations; otherwise skip)
 6. Product rail with tabs (render only with ≥4 products; otherwise use Featured product)
 7. Transparency split ("Transparency is our standard" pattern, using Rosaea's lab report)
 8. Featured product (mini-PDP) for the SafePrep board
+8a. Comparison table: Rosaea vs plastic and wood boards (same rows as the PDP), link to the product
+8b. Statement reveal (forest green): "A steel cutting surface, sold with its material facts and trade-offs."
 9. UGC video rail (render only with real creator videos)
 10. Value grid (4 items: plastic-free surface, documented materials, honest trade-offs, 100-day guarantee)
 11. Full-bleed video band (real kitchen footage)
+11a. FAQ band (cream): the top product questions
 12. Footer
 - (skip) Tiered "Buy more, save more" discount grid. It's holiday promo clutter and wrong for a 1–3 SKU store.
 - (skip) Quiz link, "Join our fight" link, coffee-maker NEW badge, chat bubble.
@@ -419,14 +494,15 @@ left out of Rosaea.
 3. Sticky ATC bar (appears on scroll)
 4. Trust bar (butter)
 5. "Why we made this" card: plastic boards shed particles, here's the alternative
+5a. Stats: typical 304 composition (304 grade, 18–20% chromium, 8–10.5% nickel + allergy note)
 6. Feature bento: hero tile shows **steel vs knife-scored plastic** side by side; small tiles
    cover the non-porous surface and the feet/grip detail
-7. Feature overlay: "Documented, not just claimed." with 3 standout features
+7. Feature band (forest): "Documented, not just claimed." with 5 feature rows + 2 badge tiles
 8. What's included tabs (Board / Care kit / Packaging)
 9. Checklist + image: material facts in plain language
+9a. Comparison table (anchor `comparison`): Rosaea vs plastic and wood boards, sources in each row;
+   comes before the trade-offs (PRD). Statement reveal is homepage only.
 10. Image + accordion: "Honest trade-offs" (knife wear, nickel note, weight, noise)
-11. Comparison table: plastic / wood / titanium / Rosaea in a simple 5-column table on `surface`,
-   with a hairline on each row and a check/cross/text value in each cell
 12. FAQ band
 13. Reviews (hidden if <3)
 14. Pairs well with rail (hidden if <2 other products)
@@ -463,7 +539,7 @@ Never draw products with CSS or SVG.
 - Use real photography in every section, and keep images ≥1600px wide for full-bleed slots.
 - Keep headings in the light serif at weight 400, with generous line-height.
 - Keep content in the 720px column and let images and bands run full width.
-- Use amber only for Add to Cart.
+- Use coral only for Add to Cart.
 - Hide sections with missing data.
 - Use `image_url` + `image_tag` with `widths` and `sizes` and explicit width/height. The hero
   image gets `fetchpriority="high"`; everything else is lazy-loaded.
@@ -471,8 +547,11 @@ Never draw products with CSS or SVG.
 
 **Don't**
 - Don't use stat cards with big numbers ("304 / 100 days / Tracked") as design filler.
+  Exception (owner request): the Stats section, with approved figures only.
 - Don't use bold serif headlines, gradients, glassmorphism, drop shadows on cards, or emoji in UI.
+  Exceptions (owner request): the feature overlay's translucent panel, the feature band's colour
+  field, and the Stats hover colour field (plus its no-WebGL gradient fallback).
 - Don't draw fake products, arches or CSS shapes in place of photos.
-- Don't put more than one red/amber colour block next to another.
+- Don't put more than one saturated colour block next to another.
 - Don't copy Caraway's text, photos, logo or fonts (Inferi/Saans are licensed). Copy the system only.
 - Don't print internal notes, placeholders or "[brackets]" anywhere a customer can see.

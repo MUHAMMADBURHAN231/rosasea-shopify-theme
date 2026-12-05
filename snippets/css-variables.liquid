@@ -23,23 +23,27 @@
     /* colors */
     --color-primary: #1F3438;
     --color-on-primary: #FCFCFA;
-    --color-surface: #FCFCFA;
-    --color-surface-alt: #F4F3EC;
-    --color-surface-butter: #F5F2EA;
-    --color-surface-butter-50: #FAF8F3;
-    --color-surface-mint: #E7EBE7;
-    --color-sand: #E5DAC2;
-    --color-brand: #4F6B58;
-    --color-brand-deep: #2F4A3E;
+    /* 60-30-10: green leads (surfaces + green bands), yellow supports (butter bands, cream cards,
+       secondary buttons), gold accents on green. Add to Cart keeps --color-action. */
+    --color-surface: #FAFBF6;
+    --color-surface-alt: #EEF2E8;
+    --color-surface-butter: #F4EACA;
+    --color-surface-butter-50: #FCF8EA;
+    --color-surface-mint: #E3EBDE;
+    --color-sand: #EFDFA8;
+    --color-brand: #3E6B4C;
+    --color-brand-deep: #234733;
     --color-on-brand: #FCFCFA;
+    --color-accent: #D4AF37;
+    --color-on-accent: #1F3438;
     /* Wine contrast band: homepage benefits and optional campaign heroes. */
     --color-seasonal: #5C2433;
-    --color-action: #EDB23A;
-    --color-on-action: #1F3438;
+    --color-action: #BE513A;
+    --color-on-action: #FCFCFA;
     --color-sale: #B3261E;
     --color-on-sale: #FCFCFA;
     --color-muted: #5C6B6E;
-    --color-hairline: #D9D6CC;
+    --color-hairline: #D6DBCC;
     --color-skeleton: #F2F2F0;
     --color-error: #B3261E;
     --color-success: #2E7D4F;
@@ -53,6 +57,8 @@
     --font-display-xl-size: 36px;
     --font-display-xl-line-height: 42px;
     --font-display-xl-tracking: -0.02em;
+    /* comparison big stat: twice display-xl, follows its mobile/desktop step */
+    --font-stat-size: calc(var(--font-display-xl-size) * 2);
     --font-display-lg-size: 30px;
     --font-display-lg-line-height: 38px;
     --font-headline-lg-size: 28px;
@@ -109,6 +115,12 @@
     --motion-surface-enter-easing: cubic-bezier(0.2, 0, 0, 1);
     --motion-surface-exit-duration: 200ms;
     --motion-surface-exit-easing: ease-in;
+    /* statement reveal: two-step blur settle per word/letter */
+    --motion-reveal-step-duration: 350ms;
+    --motion-reveal-stagger-word: 150ms;
+    --motion-reveal-stagger-letter: 35ms;
+    --motion-reveal-blur: 10px;
+    --motion-reveal-easing: ease-out;
 
     /* elevation (drawer + modal only) */
     --shadow-overlay: 0 8px 32px rgb(31 52 56 / 0.16);

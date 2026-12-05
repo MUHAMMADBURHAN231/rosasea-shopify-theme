@@ -5,17 +5,71 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "shop": { "type": "menu", "settings": { "title": "Shop", "menu": "main-menu" } },
-        "help": { "type": "menu", "settings": { "title": "Help", "menu": "footer" } }
+        "learn": {
+          "type": "links",
+          "settings": {
+            "title": "Learn",
+            "label_1": "Material facts",
+            "url_1": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts",
+            "label_2": "Knife care",
+            "url_2": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#knife-care",
+            "label_3": "Nickel",
+            "url_3": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#nickel",
+            "label_4": "Use and care",
+            "url_4": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#use-and-care",
+            "label_5": "Honest trade-offs",
+            "url_5": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#trade-offs",
+            "label_6": "",
+            "url_6": ""
+          }
+        },
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "title": "Help",
+            "menu": "footer"
+          }
+        },
+        "nickel": {
+          "type": "statement",
+          "settings": {
+            "text": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use."
+          }
+        },
+        "knives": {
+          "type": "statement",
+          "settings": {
+            "text": "Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut and hone regularly."
+          }
+        }
       },
-      "block_order": ["shop", "help"],
+      "block_order": [
+        "learn",
+        "shop",
+        "help",
+        "nickel",
+        "knives"
+      ],
       "settings": {
+        "bg_type": "color",
+        "bg_color": "light",
+        "overlay": 70,
         "show_newsletter": true,
         "newsletter_title": "Join our email list",
         "newsletter_text": "New products and material facts, sent occasionally. Unsubscribe any time.",
-        "disclaimer": ""
+        "show_big_name": false,
+        "tagline": "A 304 stainless steel cutting board, sold with its material facts and trade-offs."
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

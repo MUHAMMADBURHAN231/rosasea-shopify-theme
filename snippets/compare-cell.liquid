@@ -1,0 +1,33 @@
+{%- comment -%}
+  One comparison cell. A tick, cross or text value shows only when the cell cites a source
+  (a number matching a Source block with a citation and link); otherwise it shows a dash,
+  "Not assessed". The row's expandable detail lists each cell's source.
+  Params: value (check|cross|text|dash), text, cite (source number as text), sources (array of
+  source blocks), us (true for the highlighted column), last (true on the final row).
+{%- endcomment -%}
+{%- liquid
+  assign n = cite | strip | plus: 0
+  assign cited = false
+  if n > 0 and n <= sources.size
+    assign idx = n | minus: 1
+    if sources[idx].settings.url != blank and sources[idx].settings.label != blank
+      assign cited = true
+    endif
+  endif
+  assign show = value
+  if cited == false or value == 'text' and text == blank
+    assign show = 'dash'
+  endif
+-%}
+<td class="compare__cell{% if us %} compare__cell--us{% if last %} compare__cell--last{% endif %}{% endif %}">
+  {%- case show -%}
+    {%- when 'check' -%}
+      <span class="compare__value compare__value--check">{%- render 'icon', name: 'check' -%}<span class="visually-hidden">{{ 'sections.compare.yes' | t }}</span></span>
+    {%- when 'cross' -%}
+      <span class="compare__value compare__value--cross">{%- render 'icon', name: 'close' -%}<span class="visually-hidden">{{ 'sections.compare.no' | t }}</span></span>
+    {%- when 'text' -%}
+      <span class="compare__value compare__value--text">{{ text | escape }}</span>
+    {%- else -%}
+      <span class="compare__value compare__value--dash"><span class="compare__dash" aria-hidden="true"></span><span class="visually-hidden">{{ 'sections.compare.not_assessed' | t }}</span></span>
+  {%- endcase -%}
+</td>

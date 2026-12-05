@@ -1,0 +1,166 @@
+{%- comment -%}
+  Feature band: full-width colour field (blended theme tokens) with an optional mark, eyebrow and
+  heading, then a bordered list of feature rows (line icon left, uppercase title + short line
+  right) and an optional row of badge tiles (icon above a label). Optional button underneath.
+  Hidden without a heading and at least one feature that has a title.
+{%- endcomment -%}
+{%- liquid
+  assign features = section.blocks | where: 'type', 'feature'
+  assign badges = section.blocks | where: 'type', 'badge'
+  assign feature_count = 0
+  for block in features
+    if block.settings.title != blank
+      assign feature_count = feature_count | plus: 1
+    endif
+  endfor
+  assign badge_count = 0
+  for block in badges
+    if block.settings.label != blank
+      assign badge_count = badge_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if section.settings.heading != blank and feature_count > 0 -%}
+  <div class="section band--field feature-band feature-band--{{ section.settings.palette }} on-dark">
+    <div class="container-narrow feature-band__inner stack-xl">
+      <div class="stack-sm">
+        {%- if section.settings.mark != blank -%}
+          {{ section.settings.mark | image_url: width: 112 | image_tag: width: 56, height: 56, alt: '', loading: 'lazy', class: 'feature-band__mark' }}
+        {%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="type-eyebrow feature-band__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="type-headline-lg feature-band__title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="type-body-md feature-band__intro">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="feature-band__panels">
+        <ul role="list" class="feature-band__list">
+          {%- for block in features -%}
+            {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
+            <li class="feature-band__row" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon_image != blank -%}
+                {{ block.settings.icon_image | image_url: width: 80 | image_tag: width: 32, height: 32, alt: '', loading: 'lazy', class: 'feature-band__icon' }}
+              {%- else -%}
+                {%- render 'icon', name: block.settings.icon, class: 'feature-band__icon' -%}
+              {%- endif -%}
+              <span class="feature-band__copy">
+                <span class="feature-band__row-title">{{ block.settings.title | escape }}</span>
+                {%- if block.settings.text != blank -%}
+                  <span class="feature-band__row-text">{{ block.settings.text | escape }}</span>
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if badge_count > 0 -%}
+          <ul role="list" class="feature-band__badges" style="--badge-count: {{ badge_count }};">
+            {%- for block in badges -%}
+              {%- if block.settings.label == blank -%}{%- continue -%}{%- endif -%}
+              <li class="feature-band__badge" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon_image != blank -%}
+                  {{ block.settings.icon_image | image_url: width: 80 | image_tag: width: 32, height: 32, alt: '', loading: 'lazy', class: 'feature-band__icon' }}
+                {%- else -%}
+                  {%- render 'icon', name: block.settings.icon, class: 'feature-band__icon' -%}
+                {%- endif -%}
+                <span class="feature-band__row-title">{{ block.settings.label | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <p><a class="button button--secondary" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a></p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Feature band",
+  "tag": "section",
+  "class": "section-feature-band",
+  "settings": [
+    { "type": "image_picker", "id": "mark", "label": "Mark (optional)", "info": "Small square logo mark above the heading." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "text", "label": "Intro line" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Colour field",
+      "options": [
+        { "value": "forest", "label": "Forest and gold" },
+        { "value": "sage", "label": "Sage" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "forest"
+    }
+  ],
+  "max_blocks": 9,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "layers", "label": "Layers" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "knife", "label": "Knife" },
+            { "value": "info", "label": "Information" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "check", "label": "Check" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Returns" },
+            { "value": "gift", "label": "Gift" }
+          ],
+          "default": "layers"
+        },
+        { "type": "image_picker", "id": "icon_image", "label": "Custom icon (optional)" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Short line" }
+      ]
+    },
+    {
+      "type": "badge",
+      "name": "Badge tile",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "layers", "label": "Layers" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "knife", "label": "Knife" },
+            { "value": "info", "label": "Information" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "check", "label": "Check" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Returns" },
+            { "value": "gift", "label": "Gift" }
+          ],
+          "default": "check"
+        },
+        { "type": "image_picker", "id": "icon_image", "label": "Custom icon (optional)" },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Feature band" }]
+}
+{% endschema %}

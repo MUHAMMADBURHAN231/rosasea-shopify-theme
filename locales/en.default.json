@@ -27,6 +27,11 @@
       "subscribe": "Subscribe",
       "consent": "I agree to receive marketing emails from Rosaea. Unsubscribe any time.",
       "newsletter_success": "Thanks, you're on the list."
+    },
+    "compare": {
+      "yes": "Yes",
+      "no": "No",
+      "not_assessed": "Not assessed"
     }
   },
   "products": {

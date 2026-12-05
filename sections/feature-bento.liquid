@@ -1,6 +1,6 @@
 {%- assign tiles = section.blocks | where: 'type', 'tile' -%}
 {%- if tiles.size > 0 -%}
-  <div class="section band--butter feature-bento">
+  <div class="section feature-bento {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}">
     <div class="container-wide stack-xl">
       {%- if section.settings.heading != blank or section.settings.intro != blank -%}
         <div class="feature-bento__header stack-sm">
@@ -59,8 +59,75 @@
   "tag": "section",
   "class": "section-feature-bento",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "text", "id": "intro", "label": "Intro line" }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "butter"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro line"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    }
   ],
   "max_blocks": 3,
   "blocks": [
@@ -68,17 +135,55 @@
       "type": "tile",
       "name": "Tile",
       "settings": [
-        { "type": "text", "id": "caption", "label": "Caption" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "product", "id": "product", "label": "Or use a product image" },
-        { "type": "number", "id": "media_position", "label": "Product image position", "default": 1 },
-        { "type": "text", "id": "asset", "label": "Or theme asset filename" },
-        { "type": "text", "id": "image_alt", "label": "Image alt text" },
-        { "type": "text", "id": "label_left", "label": "Image label, left (optional)", "info": "For a side-by-side comparison photo, e.g. the two surfaces being compared." },
-        { "type": "text", "id": "label_right", "label": "Image label, right (optional)" }
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Or use a product image"
+        },
+        {
+          "type": "number",
+          "id": "media_position",
+          "label": "Product image position",
+          "default": 1
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Or theme asset filename"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "label_left",
+          "label": "Image label, left (optional)",
+          "info": "For a side-by-side comparison photo, e.g. the two surfaces being compared."
+        },
+        {
+          "type": "text",
+          "id": "label_right",
+          "label": "Image label, right (optional)"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Feature bento" }]
+  "presets": [
+    {
+      "name": "Feature bento"
+    }
+  ]
 }
 {% endschema %}

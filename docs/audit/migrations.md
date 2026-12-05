@@ -38,3 +38,8 @@ Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseli
 ## 2026-12-06 · checklist-split: colour select → `color_scheme`
 
 - templates\product.json:checklist band='surface' -> color_scheme='surface'
+
+## 2026-12-06 · compare-table: colour select → `color_scheme`
+
+- templates\index.json:compare band='none' -> color_scheme='surface'
+- templates\product.json:compare band='none' -> color_scheme='surface'

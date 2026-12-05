@@ -22,16 +22,9 @@
   if has_them_2
     assign col_count = 4
   endif
-  assign band = ''
-  case section.settings.band
-    when 'alt'
-      assign band = 'band--alt'
-    when 'butter'
-      assign band = 'band--butter-50'
-  endcase
 -%}
 {%- if section.settings.us_label != blank and row_count > 0 -%}
-  <div class="section {{ band }}" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
     <div class="container-wide compare">
       <div class="compare__intro stack-md">
         {%- if section.settings.stat != blank -%}
@@ -182,29 +175,130 @@
   "tag": "section",
   "class": "section-compare",
   "settings": [
-    { "type": "text", "id": "stat", "label": "Big stat (optional)", "info": "Must be in the claims register." },
-    { "type": "text", "id": "stat_label", "label": "Stat label" },
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "text", "id": "link_label", "label": "Link label" },
-    { "type": "url", "id": "link", "label": "Link" },
-    { "type": "header", "content": "Columns" },
-    { "type": "text", "id": "us_label", "label": "Highlighted column name", "default": "Rosaea" },
-    { "type": "text", "id": "them_label", "label": "Second column name" },
-    { "type": "text", "id": "them_2_label", "label": "Third column name (optional)" },
-    { "type": "header", "content": "Notes and layout" },
-    { "type": "text", "id": "note", "label": "Note under the table" },
-    { "type": "text", "id": "anchor", "label": "Anchor id", "info": "For in-page links, e.g. comparison." },
+    {
+      "type": "text",
+      "id": "stat",
+      "label": "Big stat (optional)",
+      "info": "Must be in the claims register."
+    },
+    {
+      "type": "text",
+      "id": "stat_label",
+      "label": "Stat label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Columns"
+    },
+    {
+      "type": "text",
+      "id": "us_label",
+      "label": "Highlighted column name",
+      "default": "Rosaea"
+    },
+    {
+      "type": "text",
+      "id": "them_label",
+      "label": "Second column name"
+    },
+    {
+      "type": "text",
+      "id": "them_2_label",
+      "label": "Third column name (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Notes and layout"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under the table"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "info": "For in-page links, e.g. comparison."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "surface"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
     {
       "type": "select",
-      "id": "band",
-      "label": "Background",
+      "id": "padding_top",
+      "label": "Top padding",
       "options": [
-        { "value": "none", "label": "Page" },
-        { "value": "alt", "label": "Soft green" },
-        { "value": "butter", "label": "Cream" }
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
       ],
-      "default": "none"
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
     }
   ],
   "blocks": [
@@ -212,33 +306,163 @@
       "type": "row",
       "name": "Row",
       "settings": [
-        { "type": "text", "id": "label", "label": "Row label" },
-        { "type": "text", "id": "sublabel", "label": "Small text under the label" },
-        { "type": "textarea", "id": "detail", "label": "Explanation (shown when the row opens)" },
-        { "type": "paragraph", "content": "Each cell needs a source number (the Source block's position: 1, 2, 3…). Without one the cell shows a dash." },
-        { "type": "header", "content": "Highlighted column" },
-        { "type": "select", "id": "us_value", "label": "Value", "options": [ { "value": "check", "label": "Tick" }, { "value": "cross", "label": "Cross" }, { "value": "text", "label": "Text" }, { "value": "dash", "label": "Dash (not assessed)" } ], "default": "check" },
-        { "type": "text", "id": "us_text", "label": "Text (when value is Text)" },
-        { "type": "text", "id": "us_source", "label": "Source number" },
-        { "type": "header", "content": "Second column" },
-        { "type": "select", "id": "them_value", "label": "Value", "options": [ { "value": "check", "label": "Tick" }, { "value": "cross", "label": "Cross" }, { "value": "text", "label": "Text" }, { "value": "dash", "label": "Dash (not assessed)" } ], "default": "dash" },
-        { "type": "text", "id": "them_text", "label": "Text (when value is Text)" },
-        { "type": "text", "id": "them_source", "label": "Source number" },
-        { "type": "header", "content": "Third column" },
-        { "type": "select", "id": "them_2_value", "label": "Value", "options": [ { "value": "check", "label": "Tick" }, { "value": "cross", "label": "Cross" }, { "value": "text", "label": "Text" }, { "value": "dash", "label": "Dash (not assessed)" } ], "default": "dash" },
-        { "type": "text", "id": "them_2_text", "label": "Text (when value is Text)" },
-        { "type": "text", "id": "them_2_source", "label": "Source number" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Row label"
+        },
+        {
+          "type": "text",
+          "id": "sublabel",
+          "label": "Small text under the label"
+        },
+        {
+          "type": "textarea",
+          "id": "detail",
+          "label": "Explanation (shown when the row opens)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Each cell needs a source number (the Source block's position: 1, 2, 3…). Without one the cell shows a dash."
+        },
+        {
+          "type": "header",
+          "content": "Highlighted column"
+        },
+        {
+          "type": "select",
+          "id": "us_value",
+          "label": "Value",
+          "options": [
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "dash",
+              "label": "Dash (not assessed)"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "us_text",
+          "label": "Text (when value is Text)"
+        },
+        {
+          "type": "text",
+          "id": "us_source",
+          "label": "Source number"
+        },
+        {
+          "type": "header",
+          "content": "Second column"
+        },
+        {
+          "type": "select",
+          "id": "them_value",
+          "label": "Value",
+          "options": [
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "dash",
+              "label": "Dash (not assessed)"
+            }
+          ],
+          "default": "dash"
+        },
+        {
+          "type": "text",
+          "id": "them_text",
+          "label": "Text (when value is Text)"
+        },
+        {
+          "type": "text",
+          "id": "them_source",
+          "label": "Source number"
+        },
+        {
+          "type": "header",
+          "content": "Third column"
+        },
+        {
+          "type": "select",
+          "id": "them_2_value",
+          "label": "Value",
+          "options": [
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "dash",
+              "label": "Dash (not assessed)"
+            }
+          ],
+          "default": "dash"
+        },
+        {
+          "type": "text",
+          "id": "them_2_text",
+          "label": "Text (when value is Text)"
+        },
+        {
+          "type": "text",
+          "id": "them_2_source",
+          "label": "Source number"
+        }
       ]
     },
     {
       "type": "source",
       "name": "Source",
       "settings": [
-        { "type": "text", "id": "label", "label": "Citation", "info": "e.g. author, year, journal." },
-        { "type": "url", "id": "url", "label": "Link" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Citation",
+          "info": "e.g. author, year, journal."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Comparison table" }]
+  "presets": [
+    {
+      "name": "Comparison table"
+    }
+  ]
 }
 {% endschema %}

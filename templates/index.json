@@ -347,10 +347,10 @@
         "them_label": "Plastic boards",
         "them_2_label": "Wood boards",
         "note": "Open a row for its sources. A dash means we have not found a source for that cell yet.",
-        "band": "none",
         "link_label": "Shop SafePrep",
         "link": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board",
-        "anchor": "comparison"
+        "anchor": "comparison",
+        "color_scheme": "surface"
       }
     },
     "faq": {

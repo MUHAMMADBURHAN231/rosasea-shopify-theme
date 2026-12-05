@@ -489,7 +489,7 @@
         "heading": "The numbers behind the steel",
         "intro": "Typical composition of 304 (18/8) stainless steel.",
         "note": "",
-        "band": "none"
+        "color_scheme": "surface"
       }
     },
     "features": {

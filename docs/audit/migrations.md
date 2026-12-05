@@ -48,3 +48,7 @@ Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseli
 
 - templates\index.json:faq band='butter-50' -> color_scheme='butter-50'
 - templates\product.json:faq band='butter-50' -> color_scheme='butter-50'
+
+## 2026-12-06 · stats-aura: colour select → `color_scheme`
+
+- templates\product.json:stats band='none' -> color_scheme='surface'

@@ -1,5 +1,5 @@
 {%- comment -%}
-  Footer: a light band by default (soft green, cream or white), or a dark green / ink / tinted photo
+  Footer: any colour scheme (soft green by default; dark schemes switch to light text), or a tinted photo
   option. Top: wordmark, short line and newsletter sign-up beside link columns. Then small
   disclosure lines, and a bottom bar with copyright, policy links and social icons (each hidden
   until its URL is set). The oversized brand name is optional and off by default.
@@ -27,14 +27,8 @@
     assign use_image = true
   endif
 -%}
-{%- liquid
-  assign dark = false
-  if section.settings.bg_color == 'forest' or section.settings.bg_color == 'ink' or use_image
-    assign dark = true
-  endif
--%}
 <footer
-  class="footer footer--{% if use_image %}image{% else %}{{ section.settings.bg_color }}{% endif %}{% if dark %} on-dark{% endif %}"
+  class="footer {% if use_image %}footer--image on-dark{% else %}footer--scheme {% render 'scheme-class', scheme: section.settings.color_scheme %}{% endif %}"
   {% if use_image %}style="--footer-overlay: {{ section.settings.overlay }}%;"{% endif %}
 >
   {%- if use_image -%}
@@ -187,45 +181,116 @@
   "tag": "div",
   "class": "section-footer",
   "settings": [
-    { "type": "header", "content": "Background" },
+    {
+      "type": "header",
+      "content": "Background"
+    },
     {
       "type": "select",
       "id": "bg_type",
       "label": "Background type",
       "options": [
-        { "value": "color", "label": "Colour" },
-        { "value": "image", "label": "Image" }
+        {
+          "value": "color",
+          "label": "Colour"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
       ],
       "default": "color"
     },
     {
-      "type": "select",
-      "id": "bg_color",
-      "label": "Colour",
-      "options": [
-        { "value": "light", "label": "Soft green (light)" },
-        { "value": "cream", "label": "Cream (light)" },
-        { "value": "white", "label": "White (light)" },
-        { "value": "forest", "label": "Forest green (dark)" },
-        { "value": "ink", "label": "Ink (dark)" }
-      ],
-      "default": "light"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "alt"
     },
-    { "type": "image_picker", "id": "bg_image", "label": "Image", "info": "Wide photo, at least 2000px. Shown when the type is Image, under a forest green tint with white text." },
-    { "type": "range", "id": "overlay", "label": "Image tint", "min": 40, "max": 90, "step": 5, "unit": "%", "default": 70, "info": "Keep high enough for white text to stay readable." },
-    { "type": "header", "content": "Brand and sign-up" },
-    { "type": "text", "id": "tagline", "label": "Short line under the name" },
-    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
-    { "type": "text", "id": "newsletter_title", "label": "Newsletter title" },
-    { "type": "text", "id": "newsletter_text", "label": "Newsletter text" },
-    { "type": "image_picker", "id": "wordmark_image", "label": "Wordmark image (optional)", "info": "Replaces the store name text." },
-    { "type": "checkbox", "id": "show_big_name", "label": "Show large name at the bottom", "default": false },
-    { "type": "header", "content": "Social (hidden when empty)" },
-    { "type": "url", "id": "social_instagram", "label": "Instagram" },
-    { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-    { "type": "url", "id": "social_facebook", "label": "Facebook" },
-    { "type": "url", "id": "social_youtube", "label": "YouTube" },
-    { "type": "url", "id": "social_pinterest", "label": "Pinterest" }
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Image",
+      "info": "Wide photo, at least 2000px. Shown when the type is Image, under a forest green tint with white text."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Image tint",
+      "min": 40,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 70,
+      "info": "Keep high enough for white text to stay readable."
+    },
+    {
+      "type": "header",
+      "content": "Brand and sign-up"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Short line under the name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter title"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter text"
+    },
+    {
+      "type": "image_picker",
+      "id": "wordmark_image",
+      "label": "Wordmark image (optional)",
+      "info": "Replaces the store name text."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_big_name",
+      "label": "Show large name at the bottom",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Social (hidden when empty)"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "social_pinterest",
+      "label": "Pinterest"
+    }
   ],
   "max_blocks": 10,
   "blocks": [
@@ -234,8 +299,16 @@
       "name": "Menu column",
       "limit": 4,
       "settings": [
-        { "type": "text", "id": "title", "label": "Heading" },
-        { "type": "link_list", "id": "menu", "label": "Menu" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
       ]
     },
     {
@@ -243,19 +316,71 @@
       "name": "Link column",
       "limit": 4,
       "settings": [
-        { "type": "text", "id": "title", "label": "Heading" },
-        { "type": "text", "id": "label_1", "label": "Link 1 label" },
-        { "type": "url", "id": "url_1", "label": "Link 1" },
-        { "type": "text", "id": "label_2", "label": "Link 2 label" },
-        { "type": "url", "id": "url_2", "label": "Link 2" },
-        { "type": "text", "id": "label_3", "label": "Link 3 label" },
-        { "type": "url", "id": "url_3", "label": "Link 3" },
-        { "type": "text", "id": "label_4", "label": "Link 4 label" },
-        { "type": "url", "id": "url_4", "label": "Link 4" },
-        { "type": "text", "id": "label_5", "label": "Link 5 label" },
-        { "type": "url", "id": "url_5", "label": "Link 5" },
-        { "type": "text", "id": "label_6", "label": "Link 6 label" },
-        { "type": "url", "id": "url_6", "label": "Link 6" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Link 1 label"
+        },
+        {
+          "type": "url",
+          "id": "url_1",
+          "label": "Link 1"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Link 2 label"
+        },
+        {
+          "type": "url",
+          "id": "url_2",
+          "label": "Link 2"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Link 3 label"
+        },
+        {
+          "type": "url",
+          "id": "url_3",
+          "label": "Link 3"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "Link 4 label"
+        },
+        {
+          "type": "url",
+          "id": "url_4",
+          "label": "Link 4"
+        },
+        {
+          "type": "text",
+          "id": "label_5",
+          "label": "Link 5 label"
+        },
+        {
+          "type": "url",
+          "id": "url_5",
+          "label": "Link 5"
+        },
+        {
+          "type": "text",
+          "id": "label_6",
+          "label": "Link 6 label"
+        },
+        {
+          "type": "url",
+          "id": "url_6",
+          "label": "Link 6"
+        }
       ]
     },
     {
@@ -263,7 +388,12 @@
       "name": "Disclosure line",
       "limit": 3,
       "settings": [
-        { "type": "textarea", "id": "text", "label": "Text", "info": "Approved disclosures only (see CLAIMS_REGISTER)." }
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "info": "Approved disclosures only (see CLAIMS_REGISTER)."
+        }
       ]
     }
   ]

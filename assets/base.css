@@ -1302,16 +1302,14 @@ button.compare__toggle:hover .compare__label-text { text-decoration: underline; 
   background: var(--footer-base);
   color: var(--color-primary);
 }
-.footer--cream { --footer-base: var(--color-surface-butter-50); }
-.footer--white { --footer-base: var(--color-surface); }
-.footer--forest, .footer--ink, .footer--image {
+.footer--scheme { --footer-base: var(--scheme-bg); color: var(--scheme-text); }
+.footer--scheme.on-dark, .footer--image {
   --footer-line: color-mix(in srgb, var(--color-on-brand) 24%, transparent);
   --footer-muted: color-mix(in srgb, var(--color-on-brand) 82%, transparent);
   border-top: 0;
   color: var(--color-on-brand);
 }
-.footer--forest { --footer-base: var(--color-brand-deep); --footer-giant: var(--color-brand); }
-.footer--ink { --footer-base: var(--color-primary); --footer-giant: var(--color-brand-deep); }
+.footer--scheme.on-dark { --footer-giant: color-mix(in srgb, var(--color-on-brand) 12%, var(--footer-base)); }
 .footer--image { --footer-base: var(--color-brand-deep); --footer-giant: color-mix(in srgb, var(--color-on-brand) 22%, transparent); background: var(--color-primary); }
 .footer__bg { position: absolute; inset: 0; z-index: -1; }
 .footer__bg img { width: 100%; height: 100%; object-fit: cover; }

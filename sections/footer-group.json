@@ -59,13 +59,13 @@
       ],
       "settings": {
         "bg_type": "color",
-        "bg_color": "light",
         "overlay": 70,
         "show_newsletter": true,
         "newsletter_title": "Join our email list",
         "newsletter_text": "New products and material facts, sent occasionally. Unsubscribe any time.",
         "show_big_name": false,
-        "tagline": "A 304 stainless steel cutting board, sold with its material facts and trade-offs."
+        "tagline": "A 304 stainless steel cutting board, sold with its material facts and trade-offs.",
+        "color_scheme": "alt"
       }
     }
   },

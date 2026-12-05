@@ -56,3 +56,8 @@ Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseli
 ## 2026-12-06 · text-reveal: colour select → `color_scheme`
 
 - templates\index.json:statement band='brand-deep' -> color_scheme='brand-deep'
+
+## 2026-12-06 · footer: `bg_color` → `color_scheme`
+
+- sections/footer-group.json:footer bg_color=light -> color_scheme=alt (cream→butter-50, white→surface, forest→brand-deep, ink→ink)
+- The optional giant wordmark on dark schemes now uses a 12% light tint instead of brand / brand-deep (off by default).

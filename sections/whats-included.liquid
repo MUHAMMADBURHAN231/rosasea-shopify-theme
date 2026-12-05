@@ -15,7 +15,7 @@
   endfor
 -%}
 {%- if section.settings.heading != blank and valid > 0 -%}
-  <div class="section" id="{{ section.settings.anchor | default: section.id | handleize }}">
+  <div class="section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}" id="{{ section.settings.anchor | default: section.id | handleize }}">
     <div class="container-wide stack-xl">
       <h2 class="type-headline-md">{{ section.settings.heading | escape }}</h2>
       <content-tabs class="whats-included stack-xl">
@@ -116,9 +116,81 @@
   "tag": "section",
   "class": "section-whats-included",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "What's included" },
-    { "type": "text", "id": "anchor", "label": "Anchor id" },
-    { "type": "product", "id": "product", "label": "Product (for images)" }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What's included"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product (for images)"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    }
   ],
   "max_blocks": 4,
   "blocks": [
@@ -126,26 +198,101 @@
       "type": "tab",
       "name": "Item",
       "settings": [
-        { "type": "text", "id": "label", "label": "Tab label" },
-        { "type": "image_picker", "id": "thumb", "label": "Tab photo", "info": "Square, product on a plain background." },
-        { "type": "number", "id": "thumb_position", "label": "Or product image position for the tab photo", "default": 1 },
-        { "type": "image_picker", "id": "image", "label": "Panel image" },
-        { "type": "number", "id": "image_position", "label": "Or product image position for the panel", "default": 1 },
-        { "type": "text", "id": "image_alt", "label": "Panel image alt text" },
-        { "type": "text", "id": "row_1_title", "label": "Row 1 title" },
-        { "type": "richtext", "id": "row_1_text", "label": "Row 1 text" },
-        { "type": "text", "id": "row_2_title", "label": "Row 2 title" },
-        { "type": "richtext", "id": "row_2_text", "label": "Row 2 text" },
-        { "type": "text", "id": "row_3_title", "label": "Row 3 title" },
-        { "type": "richtext", "id": "row_3_text", "label": "Row 3 text" },
-        { "type": "text", "id": "row_4_title", "label": "Row 4 title" },
-        { "type": "richtext", "id": "row_4_text", "label": "Row 4 text" },
-        { "type": "text", "id": "specs", "label": "Specs line" },
-        { "type": "text", "id": "link_label", "label": "Link label" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumb",
+          "label": "Tab photo",
+          "info": "Square, product on a plain background."
+        },
+        {
+          "type": "number",
+          "id": "thumb_position",
+          "label": "Or product image position for the tab photo",
+          "default": 1
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Panel image"
+        },
+        {
+          "type": "number",
+          "id": "image_position",
+          "label": "Or product image position for the panel",
+          "default": 1
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Panel image alt text"
+        },
+        {
+          "type": "text",
+          "id": "row_1_title",
+          "label": "Row 1 title"
+        },
+        {
+          "type": "richtext",
+          "id": "row_1_text",
+          "label": "Row 1 text"
+        },
+        {
+          "type": "text",
+          "id": "row_2_title",
+          "label": "Row 2 title"
+        },
+        {
+          "type": "richtext",
+          "id": "row_2_text",
+          "label": "Row 2 text"
+        },
+        {
+          "type": "text",
+          "id": "row_3_title",
+          "label": "Row 3 title"
+        },
+        {
+          "type": "richtext",
+          "id": "row_3_text",
+          "label": "Row 3 text"
+        },
+        {
+          "type": "text",
+          "id": "row_4_title",
+          "label": "Row 4 title"
+        },
+        {
+          "type": "richtext",
+          "id": "row_4_text",
+          "label": "Row 4 text"
+        },
+        {
+          "type": "text",
+          "id": "specs",
+          "label": "Specs line"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "What's included" }]
+  "presets": [
+    {
+      "name": "What's included"
+    }
+  ]
 }
 {% endschema %}

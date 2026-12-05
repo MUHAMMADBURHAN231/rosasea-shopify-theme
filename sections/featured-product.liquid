@@ -1,7 +1,7 @@
 {%- assign product = section.settings.product -%}
 {%- if product != blank and product.available != nil -%}
   {%- assign current = product.selected_or_first_available_variant -%}
-  <div class="section featured-product" data-product-root>
+  <div class="section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %} featured-product" data-product-root>
     <div class="container-wide">
       {%- if section.settings.heading != blank -%}
         <h2 class="type-headline-md section-heading">{{ section.settings.heading | escape }}</h2>
@@ -45,14 +45,108 @@
   "tag": "section",
   "class": "section-featured-product",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "product", "id": "product", "label": "Product" },
-    { "type": "text", "id": "tag", "label": "Tag" },
-    { "type": "text", "id": "subtitle", "label": "Subtitle" },
-    { "type": "text", "id": "badge", "label": "Image badge", "info": "Leave blank to hide. Do not use a countdown or a made-up offer." },
-    { "type": "text", "id": "note", "label": "Note under the options", "info": "Optional. Use only a delivery window you can stand behind. Leave blank to hide." },
-    { "type": "text", "id": "hidden_media", "label": "Hide product images at positions", "info": "Comma-separated, e.g. 2,3. Size choices come from the product's options." }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Edit colours in Theme settings > Colors.",
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Image badge",
+      "info": "Leave blank to hide. Do not use a countdown or a made-up offer."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under the options",
+      "info": "Optional. Use only a delivery window you can stand behind. Leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "hidden_media",
+      "label": "Hide product images at positions",
+      "info": "Comma-separated, e.g. 2,3. Size choices come from the product's options."
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "default"
+    }
   ],
-  "presets": [{ "name": "Featured product" }]
+  "presets": [
+    {
+      "name": "Featured product"
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,6 @@
+{%- comment -%}
+  Outputs spacing classes from a section's padding_top / padding_bottom settings (DESIGN.md steps).
+  Usage: class="section {% render 'section-padding', settings: section.settings %}"
+{%- endcomment -%}
+{%- if settings.padding_top != blank and settings.padding_top != 'default' %} pt-{{ settings.padding_top }}{% endif -%}
+{%- if settings.padding_bottom != blank and settings.padding_bottom != 'default' %} pb-{{ settings.padding_bottom }}{% endif -%}

@@ -35,3 +35,24 @@ CSS custom properties. Node >=22.12, Git >=2.28, Shopify CLI.
 - Add tracking scripts to theme.liquid; analytics go through Customer Events/native apps.
 
 ## Done = PRD §B14 Definition of Done.
+
+## Theme architecture contract (permanent, applies to every future change)
+1. Every customer-visible text, image, link, colour band and repeating item is editable in the theme editor
+   (section settings, blocks, locales or metafields). Nothing customer-visible is hardcoded in Liquid.
+2. New UI = new section (with schema + presets) or new block. Reuse existing theme blocks and snippets
+   before creating new ones. Private section-only blocks are prefixed `_`.
+3. Header/footer live in section groups. Templates are JSON. No new `.liquid` templates.
+4. Product-specific data comes from `rosaea.*` metafields/metaobjects via dynamic sources. Never hardcode a
+   product, handle, ID, price or currency.
+5. Never rename an existing section type, block type or setting id without migrating every JSON template
+   in the same commit and logging it in docs/audit/migrations.md.
+6. Treat settings_data.json and templates/*.json as merchant data: add, never reset.
+7. Colours only via color schemes mapped to DESIGN.md tokens. Spacing only from DESIGN.md steps.
+8. Sections render safely with empty data (hide, never show placeholders or internal notes).
+9. Performance: image_tag with widths/sizes, lazy below the fold, JS as deferred web components loaded
+   per section, no scripts in theme.liquid. Budgets: Lighthouse mobile ≥85, LCP ≤2.5s, CLS ≤0.1.
+10. Security: escape output, `| json` in scripts, Shopify form tags, no secrets in theme or git,
+    rel="noopener noreferrer" on external links, no innerHTML with dynamic data.
+11. Before every commit: theme check 0 errors; screenshot changed sections at 1440 + 390px;
+    for changed sections, confirm they still add/remove/reorder in the theme editor.
+12. Never claim "done" or "production-ready" without evidence logged in docs/PROGRESS.md.

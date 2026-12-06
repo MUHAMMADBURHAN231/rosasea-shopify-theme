@@ -793,11 +793,257 @@
       },
       "blocks": {},
       "block_order": []
+    },
+    "scrolling": {
+      "type": "scrolling-text",
+      "settings": {
+        "size": "md",
+        "separator": "dot",
+        "speed": 35,
+        "direction": "left",
+        "pause_on_hover": true,
+        "color_scheme": "brand-deep",
+        "padding_top": "small",
+        "padding_bottom": "small"
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "304 (18/8) stainless steel",
+            "link": ""
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "text": "Non-porous surface is easy to clean",
+            "link": ""
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "Knife wear explained",
+            "link": ""
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "Nickel content disclosed",
+            "link": ""
+          }
+        },
+        "t5": {
+          "type": "item",
+          "settings": {
+            "text": "Two sizes: 40 × 32 cm and 49 × 40 cm",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    "compare-wood": {
+      "type": "compare-table",
+      "settings": {
+        "stat": "",
+        "stat_label": "",
+        "heading": "Wood or steel?",
+        "text": "<p>A wood board next to ours. We only fill a cell we can source.</p>",
+        "us_label": "Rosaea",
+        "them_label": "Wood boards",
+        "them_2_label": "",
+        "note": "Open a row for its sources. A dash means we have not found a source for that cell yet.",
+        "link_label": "",
+        "link": "",
+        "anchor": "wood-vs-steel",
+        "color_scheme": "surface",
+        "us_position": "last"
+      },
+      "blocks": {
+        "w1": {
+          "type": "row",
+          "settings": {
+            "label": "Stainless steel surface",
+            "sublabel": "304 (18/8)",
+            "detail": "Rosaea boards are 304 (18/8) stainless steel. The 2023 study measured particles from polyethylene and polypropylene plastic boards and from wood boards.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "1",
+            "them_value": "cross",
+            "them_text": "",
+            "them_source": "5",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "w2": {
+          "type": "row",
+          "settings": {
+            "label": "Non-porous, easy to clean",
+            "sublabel": "",
+            "detail": "The non-porous steel surface is easy to clean. Wash with warm soapy water and dry.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "1",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "w3": {
+          "type": "row",
+          "settings": {
+            "label": "Easier on knife edges",
+            "sublabel": "",
+            "detail": "Steel cutting surfaces are harder on knife edges than wood; edges may dull or roll faster. Use a push-cut, hone regularly, and keep your finest Japanese knives on wood.",
+            "us_value": "cross",
+            "us_text": "",
+            "us_source": "3",
+            "them_value": "check",
+            "them_text": "",
+            "them_source": "3",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "w4": {
+          "type": "row",
+          "settings": {
+            "label": "Particles from knife use",
+            "sublabel": "2023 lab study",
+            "detail": "A 2023 lab study measured particles shed by plastic and wood cutting boards during knife use. It is an estimate, not a health finding. Steel boards were not part of the study.",
+            "us_value": "dash",
+            "us_text": "",
+            "us_source": "",
+            "them_value": "text",
+            "them_text": "Measured in the study",
+            "them_source": "5",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "w5": {
+          "type": "row",
+          "settings": {
+            "label": "Typical composition published",
+            "sublabel": "Chromium and nickel",
+            "detail": "304 stainless typically contains about 18–20% chromium and 8–10.5% nickel.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "1",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "w6": {
+          "type": "row",
+          "settings": {
+            "label": "Nickel content disclosed",
+            "sublabel": "",
+            "detail": "304 stainless contains nickel. If you have a nickel allergy, consult your doctor before use.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "2",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "w7": {
+          "type": "row",
+          "settings": {
+            "label": "Trade-offs listed before you buy",
+            "sublabel": "",
+            "detail": "Knife wear, the nickel note, weight and noise are listed on the product page.",
+            "us_value": "check",
+            "us_text": "",
+            "us_source": "4",
+            "them_value": "dash",
+            "them_text": "",
+            "them_source": "",
+            "them_2_value": "dash",
+            "them_2_text": "",
+            "them_2_source": ""
+          }
+        },
+        "s1": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea material facts",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#material-facts"
+          }
+        },
+        "s2": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea nickel disclosure",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#nickel"
+          }
+        },
+        "s3": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea knife care",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#knife-care"
+          }
+        },
+        "s4": {
+          "type": "source",
+          "settings": {
+            "label": "Rosaea honest trade-offs",
+            "url": "/products/safeprep%E2%84%A2-304-stainless-steel-cutting-board#trade-offs"
+          }
+        },
+        "s5": {
+          "type": "source",
+          "settings": {
+            "label": "Yadav et al. 2023, Environ. Sci. Technol. 57(22):8225–8235 (lab study estimate)",
+            "url": "https://doi.org/10.1021/acs.est.3c01945"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6",
+        "w7",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
     }
   },
   "order": [
     "main",
     "sticky-atc",
+    "scrolling",
     "trust",
     "why",
     "stats",
@@ -806,6 +1052,7 @@
     "included",
     "checklist",
     "compare",
+    "compare-wood",
     "tradeoffs",
     "reviews",
     "faq"

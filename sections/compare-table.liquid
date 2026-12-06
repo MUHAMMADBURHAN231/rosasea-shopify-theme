@@ -19,6 +19,10 @@
   if section.settings.them_2_label != blank
     assign has_them_2 = true
   endif
+  assign us_last = false
+  if section.settings.us_position == 'last'
+    assign us_last = true
+  endif
   assign col_count = 3
   if has_them_2
     assign col_count = 4
@@ -53,11 +57,13 @@
           <thead>
             <tr>
               <td class="compare__corner"></td>
-              <th scope="col" class="compare__head compare__head--us">{{ section.settings.us_label | escape }}</th>
+              {%- capture us_head -%}<th scope="col" class="compare__head compare__head--us">{{ section.settings.us_label | escape }}</th>{%- endcapture -%}
+              {%- unless us_last -%}{{ us_head }}{%- endunless -%}
               <th scope="col" class="compare__head">{{ section.settings.them_label | escape }}</th>
               {%- if has_them_2 -%}
                 <th scope="col" class="compare__head">{{ section.settings.them_2_label | escape }}</th>
               {%- endif -%}
+              {%- if us_last -%}{{ us_head }}{%- endif -%}
             </tr>
           </thead>
           <tbody>
@@ -138,11 +144,13 @@
                     </span>
                   {%- endif -%}
                 </th>
-                {%- render 'compare-cell', value: block.settings.us_value, text: block.settings.us_text, cite: block.settings.us_source, sources: sources, us: true, last: is_last -%}
+                {%- capture us_cell -%}{%- render 'compare-cell', value: block.settings.us_value, text: block.settings.us_text, cite: block.settings.us_source, sources: sources, us: true, last: is_last -%}{%- endcapture -%}
+                {%- unless us_last -%}{{ us_cell }}{%- endunless -%}
                 {%- render 'compare-cell', value: block.settings.them_value, text: block.settings.them_text, cite: block.settings.them_source, sources: sources, us: false -%}
                 {%- if has_them_2 -%}
                   {%- render 'compare-cell', value: block.settings.them_2_value, text: block.settings.them_2_text, cite: block.settings.them_2_source, sources: sources, us: false -%}
                 {%- endif -%}
+                {%- if us_last -%}{{ us_cell }}{%- endif -%}
               </tr>
               {%- if has_detail -%}
                 <tr class="compare__detail" id="{{ detail_id }}" hidden>
@@ -226,6 +234,22 @@
       "type": "text",
       "id": "them_2_label",
       "label": "t:sections.compare_table.settings.them_2_label.label"
+    },
+    {
+      "type": "select",
+      "id": "us_position",
+      "label": "t:sections.compare_table.settings.us_position.label",
+      "options": [
+        {
+          "value": "first",
+          "label": "t:sections.compare_table.settings.us_position.options__1.label"
+        },
+        {
+          "value": "last",
+          "label": "t:sections.compare_table.settings.us_position.options__2.label"
+        }
+      ],
+      "default": "first"
     },
     {
       "type": "header",

@@ -35,6 +35,10 @@
     },
     "value_grid": {
       "label": "Values"
+    },
+    "scrolling_text": {
+      "pause": "Pause scrolling text",
+      "play": "Play scrolling text"
     }
   },
   "products": {

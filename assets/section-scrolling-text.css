@@ -1,0 +1,41 @@
+/* Loaded only where this section renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Scrolling text band ---------- */
+scrolling-text { display: block; }
+.scrolling-text { position: relative; display: flex; align-items: center; overflow: hidden; }
+.scrolling-text__viewport {
+  display: flex; flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--space-xl), #000 calc(100% - var(--space-xl)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--space-xl), #000 calc(100% - var(--space-xl)), transparent);
+}
+.scrolling-text__group {
+  display: flex; flex: none; align-items: center; justify-content: space-around; min-width: 100%;
+  gap: var(--scrolling-gap); padding-inline-end: var(--scrolling-gap); margin: 0; list-style: none;
+  animation: scrolling-text var(--scrolling-duration, 30s) linear infinite;
+}
+.scrolling-text--right .scrolling-text__group { animation-direction: reverse; }
+.scrolling-text__item { display: inline-flex; align-items: center; gap: var(--scrolling-gap); white-space: nowrap; }
+.scrolling-text__sep { display: inline-flex; }
+.scrolling-text__sep .icon { width: var(--space-md); height: var(--space-md); }
+.scrolling-text--sm { --scrolling-gap: var(--space-lg); }
+.scrolling-text--md { --scrolling-gap: var(--space-xl); }
+.scrolling-text--lg { --scrolling-gap: var(--space-xxl); }
+.scrolling-text--lg .scrolling-text__sep .icon { width: var(--space-lg); height: var(--space-lg); }
+scrolling-text[paused] .scrolling-text__group,
+.scrolling-text--hover-pause:hover .scrolling-text__group,
+.scrolling-text__viewport:focus-within .scrolling-text__group { animation-play-state: paused; }
+.scrolling-text__toggle {
+  position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--space-xl); height: var(--space-xl); margin-inline: var(--space-xs);
+  border: var(--border-hairline) solid currentColor; border-radius: var(--radius-full);
+  background: var(--scheme-bg, var(--color-surface)); color: inherit; cursor: pointer;
+}
+.scrolling-text__toggle .icon { width: var(--space-md); height: var(--space-md); }
+.scrolling-text__toggle .scrolling-text__play,
+scrolling-text[paused] .scrolling-text__pause { display: none; }
+scrolling-text[paused] .scrolling-text__play { display: inline-flex; }
+@keyframes scrolling-text { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .scrolling-text__group { animation: none; }
+  .scrolling-text__group[aria-hidden='true'], .scrolling-text__toggle { display: none; }
+  .scrolling-text__viewport { overflow-x: auto; }
+}

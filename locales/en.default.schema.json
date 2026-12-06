@@ -206,6 +206,15 @@
           "options__4": {
             "label": "None"
           }
+        },
+        "us_position": {
+          "label": "Rosaea column position",
+          "options__1": {
+            "label": "First (left)"
+          },
+          "options__2": {
+            "label": "Last (right)"
+          }
         }
       },
       "blocks": {
@@ -1809,6 +1818,110 @@
       "presets": {
         "preset_1": {
           "name": "Reviews slider"
+        }
+      }
+    },
+    "scrolling_text": {
+      "name": "Scrolling text",
+      "settings": {
+        "size": {
+          "label": "Text size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "separator": {
+          "label": "Separator",
+          "options__1": {
+            "label": "Star"
+          },
+          "options__2": {
+            "label": "Dot"
+          },
+          "options__3": {
+            "label": "Tick"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "speed": {
+          "label": "Time for one loop",
+          "info": "Higher is slower."
+        },
+        "direction": {
+          "label": "Direction",
+          "options__1": {
+            "label": "Right to left"
+          },
+          "options__2": {
+            "label": "Left to right"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Pause on hover"
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Phrase",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Keep it short. Use approved wording from the claims register."
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Scrolling text"
         }
       }
     }

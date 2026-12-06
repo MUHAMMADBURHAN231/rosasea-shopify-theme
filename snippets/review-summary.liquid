@@ -1,0 +1,62 @@
+{%- comment -%}
+  Review rating summary: stars, score and review count, linked to the review source.
+  Data: Theme settings > Reviews (rating, count, source, link). When no rating is set there, it falls back
+  to the standard reviews.rating / reviews.rating_count product metafields written by review apps.
+  Renders nothing when there is no rating.
+  Usage: {% render 'review-summary', product: product, link: 'profile', attrs: block.shopify_attributes, size: 'sm' %}
+  link: 'profile' (review site, new tab), 'section' (#reviews on this page) or 'none'.
+{%- endcomment -%}
+{%- liquid
+  assign score = settings.reviews_score | strip
+  assign count = settings.reviews_count | default: 0
+  assign source = settings.reviews_source | strip
+  assign url = settings.reviews_url
+  assign scale = 5
+  if score == blank and product != blank and product.metafields.reviews.rating.value != blank
+    assign score = product.metafields.reviews.rating.value.rating
+    assign scale = product.metafields.reviews.rating.value.scale_max | default: 5
+    assign count = product.metafields.reviews.rating_count.value | default: 0
+    assign source = ''
+    assign url = ''
+  endif
+  assign score_num = score | plus: 0
+  assign scale = scale | plus: 0
+
+  assign href = ''
+  if link == 'section'
+    assign href = '#reviews'
+  elsif link != 'none'
+    assign href = url
+  endif
+  assign external = false
+  if href contains '://'
+    assign external = true
+  endif
+-%}
+{%- if score_num > 0 and score_num <= scale -%}
+  {{ 'component-reviews.css' | asset_url | stylesheet_tag }}
+  {%- assign shown = score_num | times: 10 | round | divided_by: 10.0 -%}
+  {%- capture inner -%}
+    {%- render 'review-stars', rating: score_num, scale: scale, size: size -%}
+    <span class="review-summary__score">{{ shown }}</span>
+    {%- if count > 0 -%}
+      <span class="review-summary__count">
+        {%- if source != blank -%}
+          {{- 'products.reviews.count_on_source' | t: count: count, source: source -}}
+        {%- else -%}
+          {{- 'products.reviews.count' | t: count: count -}}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+    {%- if external -%}
+      <span class="visually-hidden">{{ 'products.reviews.opens_new_tab' | t }}</span>
+    {%- endif -%}
+  {%- endcapture -%}
+  <div class="review-summary review-summary--{{ size | default: 'md' }}" {{ attrs }}>
+    {%- if href != blank -%}
+      <a class="review-summary__inner review-summary__link" href="{{ href | escape }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ inner }}</a>
+    {%- else -%}
+      <span class="review-summary__inner">{{ inner }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

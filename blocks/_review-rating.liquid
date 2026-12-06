@@ -1,0 +1,39 @@
+{%- comment -%}
+  Product page review rating (stars, score, count). Rating data lives in Theme settings > Reviews,
+  or in the product's reviews metafields from a reviews app. Hidden when there is no rating.
+{%- endcomment -%}
+{%- assign p = closest.product | default: product -%}
+{%- render 'review-summary', product: p, link: block.settings.link, size: 'sm', attrs: block.shopify_attributes -%}
+
+{% schema %}
+{
+  "name": "t:blocks.private_review_rating.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.private_review_rating.settings.paragraph_1.content"
+    },
+    {
+      "type": "select",
+      "id": "link",
+      "label": "t:blocks.private_review_rating.settings.link.label",
+      "options": [
+        {
+          "value": "profile",
+          "label": "t:blocks.private_review_rating.settings.link.options__1.label"
+        },
+        {
+          "value": "section",
+          "label": "t:blocks.private_review_rating.settings.link.options__2.label"
+        },
+        {
+          "value": "none",
+          "label": "t:blocks.private_review_rating.settings.link.options__3.label"
+        }
+      ],
+      "default": "profile"
+    }
+  ]
+}
+{% endschema %}

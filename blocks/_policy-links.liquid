@@ -1,0 +1,98 @@
+{%- comment -%}
+  Shipping and returns links next to the Buy button. Each link goes to the page set here, or to the
+  store's own policy (Shopify admin > Settings > Policies). A link hides when it has nowhere to go.
+{%- endcomment -%}
+{%- liquid
+  assign ship_url = block.settings.shipping_link
+  assign ship_label = block.settings.shipping_label
+  if ship_url == blank and shop.shipping_policy.body != blank
+    assign ship_url = shop.shipping_policy.url
+    assign ship_label = ship_label | default: shop.shipping_policy.title
+  endif
+  assign ret_url = block.settings.returns_link
+  assign ret_label = block.settings.returns_label
+  if ret_url == blank and shop.refund_policy.body != blank
+    assign ret_url = shop.refund_policy.url
+    assign ret_label = ret_label | default: shop.refund_policy.title
+  endif
+  assign ship_label = ship_label | default: 'products.policies.shipping' | t
+  assign ret_label = ret_label | default: 'products.policies.returns' | t
+
+  assign show_shipping = false
+  if block.settings.show_shipping and ship_url != blank
+    assign show_shipping = true
+  endif
+  assign show_returns = false
+  if block.settings.show_returns and ret_url != blank
+    assign show_returns = true
+  endif
+-%}
+{%- if show_shipping or show_returns -%}
+  <ul class="policy-links type-body-sm" role="list" {{ block.shopify_attributes }}>
+    {%- if show_shipping -%}
+      <li>
+        <a class="policy-links__link" href="{{ ship_url | escape }}">
+          {%- render 'icon', name: 'truck', class: 'policy-links__icon' -%}
+          <span>{{ ship_label | escape }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if show_returns -%}
+      <li>
+        <a class="policy-links__link" href="{{ ret_url | escape }}">
+          {%- render 'icon', name: 'return', class: 'policy-links__icon' -%}
+          <span>{{ ret_label | escape }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.private_policy_links.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.private_policy_links.settings.paragraph_1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping",
+      "label": "t:blocks.private_policy_links.settings.show_shipping.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_label",
+      "label": "t:blocks.private_policy_links.settings.shipping_label.label",
+      "info": "t:blocks.private_policy_links.settings.shipping_label.info"
+    },
+    {
+      "type": "url",
+      "id": "shipping_link",
+      "label": "t:blocks.private_policy_links.settings.shipping_link.label",
+      "info": "t:blocks.private_policy_links.settings.shipping_link.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_returns",
+      "label": "t:blocks.private_policy_links.settings.show_returns.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "returns_label",
+      "label": "t:blocks.private_policy_links.settings.returns_label.label",
+      "info": "t:blocks.private_policy_links.settings.returns_label.info"
+    },
+    {
+      "type": "url",
+      "id": "returns_link",
+      "label": "t:blocks.private_policy_links.settings.returns_link.label",
+      "info": "t:blocks.private_policy_links.settings.returns_link.info"
+    }
+  ]
+}
+{% endschema %}

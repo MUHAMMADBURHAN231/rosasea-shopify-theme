@@ -1,0 +1,29 @@
+{%- comment -%}
+  Five review stars, filled to the nearest half star. Style comes from Theme settings > Reviews:
+  "tiles" (white star on a coloured square) or "plain" (coloured star).
+  Usage: {% render 'review-stars', rating: 4.6, scale: 5, size: 'sm' %}
+  rating: number. scale: the rating's maximum (default 5). size: 'sm' or 'md' (default).
+{%- endcomment -%}
+{%- liquid
+  assign scale = scale | default: 5 | plus: 0
+  assign r = rating | plus: 0 | times: 5.0 | divided_by: scale
+  assign half_steps = r | times: 2 | round
+  assign shown = half_steps | divided_by: 2.0
+  assign label_rating = rating | plus: 0 | times: 10 | round | divided_by: 10.0
+  assign style = settings.reviews_star_style | default: 'tiles'
+-%}
+<span class="review-stars review-stars--{{ style }} review-stars--{{ size | default: 'md' }}" role="img" aria-label="{{ 'products.reviews.stars_label' | t: rating: label_rating, max: scale }}">
+  {%- for i in (1..5) -%}
+    {%- liquid
+      assign fill = shown | minus: i | plus: 1
+      if fill >= 1
+        assign pct = 100
+      elsif fill > 0
+        assign pct = 50
+      else
+        assign pct = 0
+      endif
+    -%}
+    <span class="review-stars__star" style="--fill: {{ pct }}%">{% render 'icon', name: 'star' %}</span>
+  {%- endfor -%}
+</span>

@@ -46,3 +46,11 @@
   .pdp__head { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--space-lg); }
   .pdp__head .price-block { justify-content: flex-end; text-align: end; }
 }
+
+/* ---------- Review rating above the title, shipping/returns links ---------- */
+.stack-lg > .review-summary + .pdp__head { margin-top: var(--space-xs); }
+.policy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.policy-links__link { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--space-lg); color: inherit; text-decoration: underline; text-decoration-color: var(--color-hairline); text-underline-offset: var(--link-underline-offset); }
+.policy-links__link:hover { text-decoration-color: currentColor; }
+.policy-links__icon { width: var(--space-md); height: var(--space-md); flex: none; }
+.stack-lg > * + .policy-links { margin-top: var(--space-md); }

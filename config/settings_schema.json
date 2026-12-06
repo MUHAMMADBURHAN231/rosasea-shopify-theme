@@ -62,5 +62,61 @@
         }
       }
     ]
+  },
+  {
+    "name": "t:settings_schema.reviews.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.reviews.settings.paragraph_1.content"
+      },
+      {
+        "type": "text",
+        "id": "reviews_source",
+        "label": "t:settings_schema.reviews.settings.reviews_source.label",
+        "default": "Trustpilot",
+        "info": "t:settings_schema.reviews.settings.reviews_source.info"
+      },
+      {
+        "type": "text",
+        "id": "reviews_score",
+        "label": "t:settings_schema.reviews.settings.reviews_score.label",
+        "info": "t:settings_schema.reviews.settings.reviews_score.info"
+      },
+      {
+        "type": "number",
+        "id": "reviews_count",
+        "label": "t:settings_schema.reviews.settings.reviews_count.label"
+      },
+      {
+        "type": "url",
+        "id": "reviews_url",
+        "label": "t:settings_schema.reviews.settings.reviews_url.label",
+        "info": "t:settings_schema.reviews.settings.reviews_url.info"
+      },
+      {
+        "type": "select",
+        "id": "reviews_star_style",
+        "label": "t:settings_schema.reviews.settings.reviews_star_style.label",
+        "options": [
+          {
+            "value": "tiles",
+            "label": "t:settings_schema.reviews.settings.reviews_star_style.options__1.label"
+          },
+          {
+            "value": "plain",
+            "label": "t:settings_schema.reviews.settings.reviews_star_style.options__2.label"
+          }
+        ],
+        "default": "tiles"
+      },
+      {
+        "type": "color",
+        "id": "reviews_star_color",
+        "label": "t:settings_schema.reviews.settings.reviews_star_color.label",
+        "default": "#00B67A",
+        "info": "t:settings_schema.reviews.settings.reviews_star_color.info"
+      }
+    ]
   }
 ]

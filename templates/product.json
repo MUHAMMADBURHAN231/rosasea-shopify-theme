@@ -185,14 +185,33 @@
             "muted": true,
             "alignment": "start"
           }
+        },
+        "rating": {
+          "type": "_review-rating",
+          "settings": {
+            "link": "profile"
+          }
+        },
+        "policies": {
+          "type": "_policy-links",
+          "settings": {
+            "show_shipping": true,
+            "shipping_label": "",
+            "shipping_link": "/pages/shipping-policy",
+            "show_returns": true,
+            "returns_label": "",
+            "returns_link": "/pages/refund-policy"
+          }
         }
       },
       "block_order": [
+        "rating",
         "header",
         "benefits",
         "offer",
         "divider",
         "buy",
+        "policies",
         "assurance",
         "jump",
         "overview",
@@ -760,6 +779,20 @@
       "settings": {
         "show_variant": true
       }
+    },
+    "reviews": {
+      "type": "review-slider",
+      "settings": {
+        "heading": "What customers say",
+        "show_summary": true,
+        "link_label": "Read all reviews",
+        "anchor": "reviews",
+        "color_scheme": "surface",
+        "padding_top": "default",
+        "padding_bottom": "default"
+      },
+      "blocks": {},
+      "block_order": []
     }
   },
   "order": [
@@ -774,6 +807,7 @@
     "checklist",
     "compare",
     "tradeoffs",
+    "reviews",
     "faq"
   ]
 }

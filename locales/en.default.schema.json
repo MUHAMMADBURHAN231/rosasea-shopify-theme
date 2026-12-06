@@ -1700,6 +1700,117 @@
           "name": "Why we made this"
         }
       }
+    },
+    "review_slider": {
+      "name": "Reviews slider",
+      "settings": {
+        "paragraph_1": {
+          "content": "Add one Review block per review. Copy genuine reviews word for word from your review source and link to the original. The overall rating comes from Theme settings > Reviews."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "show_summary": {
+          "label": "Show overall rating"
+        },
+        "link_label": {
+          "label": "Link label",
+          "info": "Links to the review profile set in Theme settings > Reviews."
+        },
+        "anchor": {
+          "label": "Anchor",
+          "info": "The rating above the product title can jump here (#reviews)."
+        },
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Edit colours in Theme settings > Colors."
+        },
+        "header_1": {
+          "content": "Section spacing"
+        },
+        "padding_top": {
+          "label": "Top padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        },
+        "padding_bottom": {
+          "label": "Bottom padding",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Small"
+          },
+          "options__4": {
+            "label": "None"
+          }
+        }
+      },
+      "blocks": {
+        "review": {
+          "name": "Review",
+          "settings": {
+            "rating": {
+              "label": "Stars"
+            },
+            "title": {
+              "label": "Review title"
+            },
+            "body": {
+              "label": "Review text",
+              "info": "Copy word for word. Do not edit or shorten in a way that changes the meaning."
+            },
+            "author": {
+              "label": "Reviewer name",
+              "info": "As shown on the review source, e.g. \"Sarah K.\""
+            },
+            "date": {
+              "label": "Date",
+              "info": "e.g. \"12 November 2026\""
+            },
+            "verified": {
+              "label": "Verified purchase",
+              "info": "Tick only when the review source marks the review as verified."
+            },
+            "photo": {
+              "label": "Reviewer photo",
+              "info": "Only with the reviewer's permission."
+            },
+            "link": {
+              "label": "Link to original review"
+            },
+            "header_1": {
+              "content": "Your reply"
+            },
+            "reply": {
+              "label": "Reply text",
+              "info": "Replying to critical reviews shows shoppers you respond."
+            },
+            "reply_author": {
+              "label": "Reply from",
+              "info": "Leave empty to use the shop name."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Reviews slider"
+        }
+      }
     }
   },
   "blocks": {
@@ -2189,6 +2300,56 @@
           "label": "Show price"
         }
       }
+    },
+    "private_policy_links": {
+      "name": "Shipping & returns",
+      "settings": {
+        "paragraph_1": {
+          "content": "Links to your shipping and returns pages. Set a link here, or leave it empty to use the policies in Shopify admin > Settings > Policies. A link hides when it has nowhere to go."
+        },
+        "show_shipping": {
+          "label": "Show shipping policy link"
+        },
+        "shipping_label": {
+          "label": "Shipping link label",
+          "info": "Leave empty to use the policy title."
+        },
+        "show_returns": {
+          "label": "Show returns policy link"
+        },
+        "returns_label": {
+          "label": "Returns link label",
+          "info": "Leave empty to use the policy title."
+        },
+        "shipping_link": {
+          "label": "Shipping link",
+          "info": "Leave empty to use Shopify's shipping policy."
+        },
+        "returns_link": {
+          "label": "Returns link",
+          "info": "Leave empty to use Shopify's refund policy."
+        }
+      }
+    },
+    "private_review_rating": {
+      "name": "Review rating",
+      "settings": {
+        "paragraph_1": {
+          "content": "Edit the rating, review count and source in Theme settings > Reviews."
+        },
+        "link": {
+          "label": "Rating links to",
+          "options__1": {
+            "label": "Review profile (new tab)"
+          },
+          "options__2": {
+            "label": "Reviews section on this page"
+          },
+          "options__3": {
+            "label": "No link"
+          }
+        }
+      }
     }
   },
   "settings_schema": {
@@ -2216,6 +2377,42 @@
         },
         "text": {
           "label": "Text"
+        }
+      }
+    },
+    "reviews": {
+      "name": "Reviews",
+      "settings": {
+        "paragraph_1": {
+          "content": "Shows your review rating on the product page and in the Reviews slider. Copy the numbers from your live review profile (for example your Trustpilot business page). Leave the rating empty to use ratings from a reviews app instead. Only enter genuine reviews."
+        },
+        "reviews_source": {
+          "label": "Review source name",
+          "info": "Shown as \"120 reviews on Trustpilot\"."
+        },
+        "reviews_score": {
+          "label": "Rating out of 5",
+          "info": "For example 4.6. Leave empty to hide the rating."
+        },
+        "reviews_count": {
+          "label": "Number of reviews"
+        },
+        "reviews_url": {
+          "label": "Link to all reviews",
+          "info": "Your public review profile. Opens in a new tab."
+        },
+        "reviews_star_style": {
+          "label": "Star style",
+          "options__1": {
+            "label": "Square tiles (Trustpilot style)"
+          },
+          "options__2": {
+            "label": "Plain stars"
+          }
+        },
+        "reviews_star_color": {
+          "label": "Star colour",
+          "info": "The default matches Trustpilot green."
         }
       }
     }

@@ -4,6 +4,31 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-06 — REQ-040 reviews (Trustpilot-style rating + slider) and PDP shipping/returns links
+
+**REQ:** REQ-040 (reviews), with the REQ-035 returns link · **Branch:** `feat/REQ-040-reviews` (from `refactor/editable-theme` @ `59175e0`) · **Status:** built and tested with test data; **not visible on the storefront until genuine review data is entered** (OQ-10).
+
+### Done
+- Theme settings > Reviews: source name (default "Trustpilot"), rating out of 5, review count, profile link, star style (square tiles / plain), star colour. When the rating is empty, the theme falls back to the standard `reviews.rating` / `reviews.rating_count` product metafields that review apps write.
+- `snippets/review-stars.liquid` (half-star fill, `role="img"` label) and `snippets/review-summary.liquid` (stars, score, "N reviews on Trustpilot"); shared by the PDP block and the slider.
+- `blocks/_review-rating.liquid`: rating above the product title (links to profile in a new tab, to #reviews, or nowhere). Hidden without a rating.
+- `sections/review-slider.liquid` + `assets/review-slider.js` (deferred web component, scroll-snap, swipe, arrow buttons, disabled at the ends, reduced-motion aware) + `assets/section-review-slider.css`. Review blocks: stars, title, text, name, date, verified, photo, link to original, brand reply. Hidden when no review has text and a name. Added to product.json after Trade-offs (empty).
+- `blocks/_policy-links.liquid`: shipping and returns links under Add to cart. Product page links to the existing /pages/shipping-policy and /pages/refund-policy (Shopify admin policies are empty: /policies/* return 404).
+- Research behind the choices: docs/research/pdp-conversion.md.
+
+### Evidence
+- `shopify theme check --fail-level error`: 86 files, 0 offenses.
+- With temporary, clearly labelled test data on the dev theme (removed afterwards; settings_data.json identical to git): rating shows "4.6 · 128 reviews on Trustpilot", aria-label "Rated 4.6 out of 5 stars", external links `target=_blank rel="noopener noreferrer"`; slider prev disabled at start, Next scrolls one card (304px at 1440, 320px at 390); tiles and plain styles both render; no page errors (only the dev-proxy CORS/shop.app messages present before this change).
+- axe on the PDP at 1440 and 390: 0 violations (with test data).
+- PDP without review data vs pre-change screenshot: only change is the shipping/returns row (+41px).
+
+### Not verified / open
+- Theme editor add/remove/reorder of the new section and blocks (needs admin login).
+- OQ-10: no genuine reviews or Trustpilot profile yet; nothing renders until they exist. Review text must be copied word for word, never written.
+- Store data: the product title was changed in admin to "SafePrep™ Plastic-Free Cutting Board". "Plastic-free" is not in docs/CLAIMS_REGISTER.md and depends on OQ-1; flagged to the owner, not changed.
+
+---
+
 ## 2026-12-06 — Refactor Phase 0 + Phase 1 (editability): checkpoint for review
 
 **REQ:** theme refactor (editable theme) · **Branch:** `refactor/editable-theme` (baseline `8318e5f`) · **Status:** Phase 1 ready for review; Phases 2–3 not started.

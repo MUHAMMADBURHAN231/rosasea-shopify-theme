@@ -1,0 +1,57 @@
+/* Loaded only where this section renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Reviews slider ---------- */
+review-slider { display: block; }
+.review-slider__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.review-slider__actions { display: flex; align-items: center; gap: var(--space-lg); }
+.review-slider__all { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--space-xl); color: inherit; text-decoration: none; }
+.review-slider__all .icon { width: var(--space-md); height: var(--space-md); }
+.review-slider__all:hover { text-decoration: underline; text-underline-offset: var(--link-underline-offset); }
+.review-slider__nav { display: flex; gap: var(--space-xs); }
+.review-slider__nav[hidden] { display: none; }
+.review-slider__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--button-height); height: var(--button-height);
+  border: var(--border-hairline) solid currentColor; border-radius: var(--radius-full);
+  background: transparent; color: inherit; cursor: pointer;
+  transition: background-color var(--motion-state-change-duration) var(--motion-state-change-easing), color var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+.review-slider__btn .icon { width: var(--space-md); height: var(--space-md); }
+.review-slider__btn:hover:not(:disabled) { background: var(--scheme-text, var(--color-primary)); color: var(--scheme-bg, var(--color-surface)); }
+.review-slider__btn:disabled { opacity: 0.35; cursor: default; }
+
+.review-slider__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 85%;
+  gap: var(--space-md); margin: 0; padding: 0 0 var(--space-xs); list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.review-slider__track::-webkit-scrollbar { display: none; }
+.review-slider__track:focus-visible { outline: var(--border-active) solid currentColor; outline-offset: var(--space-xxs); }
+.review-slider__slide { scroll-snap-align: start; display: flex; }
+
+/* ---------- Review card ---------- */
+.review-card {
+  display: flex; flex-direction: column; gap: var(--space-sm); width: 100%;
+  padding: var(--space-lg); border: var(--border-hairline) solid var(--color-hairline); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-primary);
+}
+.review-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.review-card__verified { display: inline-flex; align-items: center; gap: var(--space-xxs); color: var(--color-muted); }
+.review-card__verified-icon { width: var(--space-md); height: var(--space-md); color: var(--color-success); flex: none; }
+.review-card__title { margin: 0; }
+.review-card__body { margin: 0; }
+.review-card__photo { width: calc(var(--space-xxl) + var(--space-xl)); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-xs); }
+.review-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: auto 0 0; padding-top: var(--space-xs); color: var(--color-muted); }
+.review-card__author { color: var(--color-primary); font-weight: var(--font-weight-medium); }
+.review-card__date::before { content: '·'; margin-inline-end: var(--space-xs); }
+.review-card__reply { padding: var(--space-sm) var(--space-md); border-inline-start: var(--border-active) solid var(--color-hairline); background: var(--color-surface-alt); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+.review-card__reply p { margin: 0; }
+.review-card__reply-from { font-weight: var(--font-weight-medium); margin-bottom: var(--space-xxs) !important; }
+.review-card__source { color: inherit; text-underline-offset: var(--link-underline-offset); }
+
+@media screen and (min-width: 750px) {
+  .review-slider__track { grid-auto-columns: calc((100% - 2 * var(--space-md)) / 3); }
+}
+@media screen and (min-width: 1200px) {
+  .review-slider__track { grid-auto-columns: calc((100% - 3 * var(--space-md)) / 4); }
+}

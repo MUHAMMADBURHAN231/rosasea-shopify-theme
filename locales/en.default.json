@@ -56,7 +56,29 @@
     "jump_to": "Jump to",
     "copy_code": "Copy",
     "copied": "Copied",
-    "code_copied": "Code {{ code }} copied"
+    "code_copied": "Code {{ code }} copied",
+    "reviews": {
+      "stars_label": "Rated {{ rating }} out of {{ max }} stars",
+      "count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "count_on_source": {
+        "one": "{{ count }} review on {{ source }}",
+        "other": "{{ count }} reviews on {{ source }}"
+      },
+      "opens_new_tab": "(opens in a new tab)",
+      "previous": "Previous reviews",
+      "next": "Next reviews",
+      "list_label": "Customer reviews",
+      "verified": "Verified",
+      "view_on_source": "View on {{ source }}",
+      "view_review": "View original review"
+    },
+    "policies": {
+      "shipping": "Shipping policy",
+      "returns": "Returns policy"
+    }
   },
   "collections": {
     "all_title": "Collections",

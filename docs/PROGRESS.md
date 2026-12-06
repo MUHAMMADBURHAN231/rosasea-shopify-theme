@@ -4,6 +4,18 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-06 — PDP: scrolling text band + wood vs Rosaea comparison
+
+**REQ:** REQ-020 (PDP) additions requested by owner · **Branch:** `feat/REQ-040-reviews` · **Commit:** `46f7425`
+
+- New `scrolling-text` section (phrase blocks, separator, speed, direction, colour scheme, pause button, reduced-motion fallback). On the PDP under the product section with phrases already on the page.
+- `compare-table`: new "Rosaea column position" setting; second instance "Wood or steel?" (wood left, Rosaea right) reusing the sourced rows; one new row "Particles from knife use" (wood: "Measured in the study", Yadav et al. 2023 source), **needs compliance review**.
+- Fixed: a second comparison table on a page threw "CompareTable already declared"; the script is now wrapped.
+- Evidence: docs/audit/checks/2026-12-06/README.md (theme check 0, axe 0 at 1440/390, behaviour checks).
+- Sample reviews were added to the dev theme for an owner preview only (`config/settings_data.json`, `templates/product.json` uncommitted). Remove before any commit or push.
+
+---
+
 ## 2026-12-06 — REQ-040 reviews (Trustpilot-style rating + slider) and PDP shipping/returns links
 
 **REQ:** REQ-040 (reviews), with the REQ-035 returns link · **Branch:** `feat/REQ-040-reviews` (from `refactor/editable-theme` @ `59175e0`) · **Status:** built and tested with test data; **not visible on the storefront until genuine review data is entered** (OQ-10).

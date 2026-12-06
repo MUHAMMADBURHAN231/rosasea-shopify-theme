@@ -15,3 +15,14 @@ Nothing review-related shows on the store until genuine reviews are entered.
 | Shipping/returns links under Add to cart, before vs after | Only visible change without review data (+41px) | `screenshots/policy-links-before-after-*.png` |
 
 Not checked: theme editor add/remove/reorder of the new section and blocks (needs admin login); Lighthouse (Phase 3).
+
+## Later the same day: scrolling text band and wood vs Rosaea table (commit `46f7425`)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Theme check | 87 files, 0 offenses | re-run before commit |
+| Scrolling text: moves, pause button stops it, label switches Pause/Play, resumes | Pass at 1440 and 390 | `screenshots/scrolling-text-*.png` |
+| Wood vs Rosaea table: column order Wood boards → Rosaea; original table still Rosaea → Plastic → Wood | Pass | `screenshots/compare-wood-vs-rosaea-*.png` |
+| JS error with two comparison tables on one page ("CompareTable already declared") | Found and fixed (script wrapped) | page errors now `[]` |
+| axe on the product page with all new sections and sample reviews | 0 violations at 1440 and 390 | re-run output `[]` |
+| Sample reviews preview | Renders; sample data is NOT committed | `screenshots/*-SAMPLEDATA.png` |

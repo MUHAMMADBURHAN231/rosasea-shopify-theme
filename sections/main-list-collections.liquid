@@ -1,0 +1,24 @@
+{%- comment -%}
+  All collections as text links. Shows a message when the store has none.
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    <h1 class="type-headline-lg">{{ 'collections.all_title' | t }}</h1>
+    <ul role="list" class="stack-sm">
+      {%- for item in collections -%}
+        <li><a class="link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+      {%- else -%}
+        <li>{{ 'collections.none' | t }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": []
+}
+{% endschema %}

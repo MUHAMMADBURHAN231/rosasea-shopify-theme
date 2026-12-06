@@ -86,7 +86,16 @@
   },
   "collections": {
     "all_title": "Collections",
-    "empty": "No products in this collection yet."
+    "empty": "No products in this collection yet.",
+    "none": "No collections yet.",
+    "filters": {
+      "title": "Filters",
+      "apply": "Apply filters",
+      "clear": "Clear all",
+      "from": "From",
+      "to": "To",
+      "no_match": "No products match these filters."
+    }
   },
   "search": {
     "title": "Search",
@@ -154,5 +163,8 @@
     "title": "Your gift card",
     "disabled": "This gift card is no longer active.",
     "expires_on": "Expires on {{ date }}"
+  },
+  "blogs": {
+    "empty": "No articles yet."
   }
 }

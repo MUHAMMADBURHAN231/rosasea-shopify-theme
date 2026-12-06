@@ -1,0 +1,5 @@
+{%- comment -%}
+  One result as a text link, with the product price when show_price is true.
+  Used by main-collection and main-search. Params: item (product, page or article), show_price.
+{%- endcomment -%}
+<li><a class="link" href="{{ item.url }}">{{ item.title | escape }}</a>{% if show_price and item.price %} <span class="price">{{ item.price | money }}</span>{% endif %}</li>

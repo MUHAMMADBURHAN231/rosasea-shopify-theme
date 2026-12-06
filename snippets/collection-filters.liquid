@@ -1,0 +1,48 @@
+{%- comment -%}
+  Search & Discovery filters for a collection as a plain GET form (works without JavaScript).
+  Params: collection, filters_active (true when any filter is applied).
+{%- endcomment -%}
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+<form class="collection-filters stack-md" action="{{ collection.url }}" method="get" aria-label="{{ 'collections.filters.title' | t }}">
+  {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">{%- endif -%}
+  {%- for filter in collection.filters -%}
+    <fieldset class="collection-filters__group">
+      <legend class="type-label-md">{{ filter.label | escape }}</legend>
+      {%- case filter.type -%}
+        {%- when 'price_range' -%}
+          {%- assign max = filter.range_max | money_without_currency | remove: ',' -%}
+          <div class="collection-filters__price">
+            <label class="field">
+              <span class="field__label">{{ 'collections.filters.from' | t }}</span>
+              <input class="input-pill" type="number" inputmode="decimal" min="0" max="{{ max }}" name="{{ filter.min_value.param_name | escape }}"
+                {% if filter.min_value.value != blank %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="0">
+            </label>
+            <label class="field">
+              <span class="field__label">{{ 'collections.filters.to' | t }}</span>
+              <input class="input-pill" type="number" inputmode="decimal" min="0" max="{{ max }}" name="{{ filter.max_value.param_name | escape }}"
+                {% if filter.max_value.value != blank %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="{{ max }}">
+            </label>
+          </div>
+        {%- else -%}
+          <ul role="list" class="collection-filters__options">
+            {%- for value in filter.values -%}
+              <li>
+                <label class="collection-filters__option">
+                  <input type="checkbox" name="{{ value.param_name | escape }}" value="{{ value.value | escape }}"
+                    {% if value.active %}checked{% endif %}
+                    {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                  <span>{{ value.label | escape }} <span class="text-muted">({{ value.count }})</span></span>
+                </label>
+              </li>
+            {%- endfor -%}
+          </ul>
+      {%- endcase -%}
+    </fieldset>
+  {%- endfor -%}
+  <div class="collection-filters__actions">
+    <button type="submit" class="button button--secondary">{{ 'collections.filters.apply' | t }}</button>
+    {%- if filters_active -%}
+      <a class="link" href="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by | url_encode }}{% endif %}">{{ 'collections.filters.clear' | t }}</a>
+    {%- endif -%}
+  </div>
+</form>

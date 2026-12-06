@@ -1,0 +1,37 @@
+{%- comment -%}
+  Blog: title and paginated article links. Shows a message when the blog has no articles.
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    <h1 class="type-headline-lg">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by section.settings.articles_per_page -%}
+      <ul role="list" class="stack-sm">
+        {%- for article in blog.articles -%}
+          <li><a class="link" href="{{ article.url }}">{{ article.title | escape }}</a></li>
+        {%- else -%}
+          <li>{{ 'blogs.empty' | t }}</li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "tag": "section",
+  "class": "section-main-blog",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "t:sections.main_blog.settings.articles_per_page.label",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

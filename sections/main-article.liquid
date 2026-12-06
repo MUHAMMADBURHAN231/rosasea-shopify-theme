@@ -1,0 +1,19 @@
+{%- comment -%}
+  Article: title, date and content.
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    <h1 class="type-headline-lg">{{ article.title | escape }}</h1>
+    <p class="type-label-sm text-muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": []
+}
+{% endschema %}

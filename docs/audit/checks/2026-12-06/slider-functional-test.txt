@@ -1,0 +1,9 @@
+review-check.js output, run 2026-12-06 against http://127.0.0.1:9292 (dev theme 192659816723)
+with TEMPORARY labelled test data (removed afterwards; config/settings_data.json identical to git).
+
+1440 {"summary":"4.6 128 reviews on Trustpilot (opens in a new tab)","starsLabel":"Rated 4.6 out of 5 stars","summaryLink":["https://example.com/test-reviews","_blank","noopener noreferrer"],"navHidden":false,"prevDisabled":true,"afterNext":304,"prevDisabledAfter":false,"cards":5,"links":["noopener noreferrer|_blank"]} page errors: []
+390 {"summary":"4.6 128 reviews on Trustpilot (opens in a new tab)","starsLabel":"Rated 4.6 out of 5 stars","summaryLink":["https://example.com/test-reviews","_blank","noopener noreferrer"],"navHidden":false,"prevDisabled":true,"afterNext":320,"prevDisabledAfter":false,"cards":5,"links":["noopener noreferrer|_blank"]} page errors: []
+
+Console messages seen at both widths, unrelated to this change (Shopify dev proxy):
+- CORS block on cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-*.js
+- shop.app frame-ancestors CSP message

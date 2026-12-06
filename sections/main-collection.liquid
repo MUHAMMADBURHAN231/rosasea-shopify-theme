@@ -1,0 +1,72 @@
+{%- comment -%}
+  Collection page: title, description, optional Search & Discovery filters, paginated product links with prices (max 24 per page), empty states.
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    <h1 class="type-headline-lg">{{ collection.title | escape }}</h1>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="rte">{{ collection.description }}</div>
+    {%- endif -%}
+    {%- liquid
+      assign filters_active = false
+      for filter in collection.filters
+        if filter.active_values.size > 0 or filter.min_value.value != blank or filter.max_value.value != blank
+          assign filters_active = true
+        endif
+      endfor
+      assign show_filters = false
+      if section.settings.enable_filtering and collection.filters.size > 0
+        assign show_filters = true
+      endif
+    -%}
+    {%- if show_filters -%}
+      {%- render 'collection-filters', collection: collection, filters_active: filters_active -%}
+    {%- endif -%}
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <ul role="list" class="stack-sm">
+        {%- for item in collection.products -%}
+          {%- render 'product-link-item', item: item, show_price: true -%}
+        {%- else -%}
+          {%- if filters_active -%}
+            <li>{{ 'collections.filters.no_match' | t }} <a class="link" href="{{ collection.url }}">{{ 'collections.filters.clear' | t }}</a></li>
+          {%- else -%}
+            <li>{{ 'collections.empty' | t }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main_collection.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_collection.settings.products_per_page.label",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.main_collection.settings.enable_filtering.label",
+      "default": false,
+      "info": "t:sections.main_collection.settings.enable_filtering.info"
+    }
+  ]
+}
+{% endschema %}

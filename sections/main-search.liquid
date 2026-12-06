@@ -1,0 +1,34 @@
+{%- comment -%}
+  Search: query form, result count and paginated result links (24 per page).
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    <h1 class="type-headline-lg">{{ 'search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <label class="search-pill">
+        <span class="visually-hidden">{{ 'search.label' | t }}</span>
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.label' | t }}">
+      </label>
+    </form>
+    {%- if search.performed -%}
+      <p class="text-muted">{{ 'search.results_count' | t: count: search.results_count }}</p>
+      {%- paginate search.results by 24 -%}
+        <ul role="list" class="stack-sm">
+          {%- for item in search.results -%}
+            {%- render 'product-link-item', item: item, show_price: false -%}
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

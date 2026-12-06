@@ -1092,9 +1092,6 @@
         }
       }
     },
-    "main_resource": {
-      "name": "Main content"
-    },
     "stats_aura": {
       "name": "Stats",
       "settings": {
@@ -1700,6 +1697,47 @@
           "name": "Why we made this"
         }
       }
+    },
+    "main_404": {
+      "name": "404 page"
+    },
+    "main_article": {
+      "name": "Article"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "articles_per_page": {
+          "label": "Articles per page"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Cart"
+    },
+    "main_collection": {
+      "name": "Collection",
+      "settings": {
+        "show_description": {
+          "label": "Show collection description"
+        },
+        "products_per_page": {
+          "label": "Products per page"
+        },
+        "enable_filtering": {
+          "label": "Show filters",
+          "info": "Uses Shopify Search & Discovery filters. Set them up in the Search & Discovery app."
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "Collections list"
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_search": {
+      "name": "Search"
     }
   },
   "blocks": {

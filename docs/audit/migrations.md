@@ -61,3 +61,22 @@ Block ids kept: overview, facts, knife, nickel, care. Visual diff against baseli
 
 - sections/footer-group.json:footer bg_color=light -> color_scheme=alt (cream→butter-50, white→surface, forest→brand-deep, ink→ink)
 - The optional giant wordmark on dark schemes now uses a 12% light tint instead of brand / brand-deep (off by default).
+
+## 2026-12-06 — main-resource split into one section per template
+
+`sections/main-resource.liquid` (one section switching on `template.name`) is removed. Each template's `main` section
+type changes; it had no settings, so no values move. The unused `product` branch is dropped (product.json uses main-product).
+
+| Template | Old type | New type | New settings (defaults keep the old output) |
+|---|---|---|---|
+| templates/404.json | main-resource | main-404 | — |
+| templates/article.json | main-resource | main-article | — |
+| templates/blog.json | main-resource | main-blog | articles_per_page (12) |
+| templates/cart.json | main-resource | main-cart | — (now `{% form 'cart' %}`) |
+| templates/collection.json | main-resource | main-collection | show_description (on), products_per_page (24), enable_filtering (off) |
+| templates/list-collections.json | main-resource | main-list-collections | — |
+| templates/page.json | main-resource | main-page | — |
+| templates/search.json | main-resource | main-search | — (results now paginated, 24) |
+
+Visual check: 1440/390 screenshots identical to before for 404, cart (empty and with items), collection,
+list-collections, page, search, search-empty. Blog now shows "No articles yet." (new empty state, intended).

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Cart page: line items with quantity inputs, subtotal, update and checkout. Uses Shopify's cart form tag.
+{%- endcomment -%}
+<div class="section">
+  <div class="container-narrow stack-lg">
+    <h1 class="type-headline-lg">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count > 0 -%}
+      {%- form 'cart', cart -%}
+        <div class="stack-lg">
+          <ul role="list" class="stack-md">
+            {%- for item in cart.items -%}
+              <li class="stack-xs">
+                <a class="link" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="type-label-sm text-muted">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <div class="field">
+                  <label class="field__label" for="Qty-{{ item.key }}">{{ 'cart.quantity' | t }}</label>
+                  <input class="input-pill" id="Qty-{{ item.key }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                </div>
+                <span class="price">{{ item.final_line_price | money }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <hr class="hairline">
+          <p class="price">{{ 'cart.subtotal' | t }}: {{ cart.total_price | money_with_currency }}</p>
+          <button type="submit" name="update" class="button button--secondary">{{ 'cart.update' | t }}</button>
+          <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+        </div>
+      {%- endform -%}
+    {%- else -%}
+      <p>{{ 'cart.empty' | t }}</p>
+      <p><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

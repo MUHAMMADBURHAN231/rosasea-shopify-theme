@@ -1,0 +1,23 @@
+SAME  404-1440.png 
+SAME  404-390.png 
+DIFF  blog-1440.png {"size":[1440,900,1440,919],"px":77424,"pct":"5.851","box":[0,252,1439,918]}
+DIFF  blog-390.png {"size":[390,1272,390,1296],"px":54030,"pct":"10.690","box":[0,187,389,1295]}
+SAME  cart-1440.png 
+SAME  cart-390.png 
+DIFF  cart-filled-1440.png {"size":[1440,1264,1440,1264],"px":2035,"pct":"0.112","box":[443,252,696,267]}
+DIFF  cart-filled-390.png {"size":[390,1641,390,1641],"px":2035,"pct":"0.318","box":[99,187,352,202]}
+DIFF  collection-1440.png {"size":[1440,955,1440,955],"px":2619,"pct":"0.190","box":[443,287,756,303]}
+DIFF  collection-390.png {"size":[390,1356,390,1332],"px":56035,"pct":"10.596","box":[0,222,389,1355]}
+DIFF  home-1440.png {"size":[1440,5089,1440,5089],"px":4429,"pct":"0.060","box":[802,1563,1112,1630]}
+DIFF  home-390.png {"size":[390,6764,390,6764],"px":2997,"pct":"0.114","box":[17,2784,264,2839]}
+SAME  list-collections-1440.png 
+SAME  list-collections-390.png 
+SAME  page-1440.png 
+SAME  page-390.png 
+DIFF  product-1440.png {"size":[1440,8920,1440,9700],"px":5042188,"pct":"36.098","box":[0,127,1439,9699]}
+DIFF  product-390.png {"size":[390,11593,390,12477],"px":2033748,"pct":"41.795","box":[0,92,389,12476]}
+DIFF  search-1440.png {"size":[1440,1023,1440,1023],"px":2035,"pct":"0.138","box":[443,356,696,371]}
+DIFF  search-390.png {"size":[390,1400,390,1400],"px":2035,"pct":"0.373","box":[99,291,352,306]}
+SAME  search-empty-1440.png 
+SAME  search-empty-390.png 
+12 file(s) differ

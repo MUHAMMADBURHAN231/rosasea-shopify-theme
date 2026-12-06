@@ -4,6 +4,24 @@ Append newest entry at the **top**. Each REQ completion should cite AC evidence 
 
 ---
 
+## 2026-12-06 — Refactor Phase 3: final checks (stop for owner review)
+
+**Branch:** `feat/REQ-040-reviews` @ `5f3b865` (includes Phases 1–2 from `refactor/editable-theme`) · **Status:** checks run, report in docs/audit/final.md. Waiting for owner review; theme editor test not run.
+
+### Evidence
+- `shopify theme check --fail-level error`: 96 files, 0 offenses.
+- Pixel diff against the baseline, 22 screenshots (docs/screenshots/final): 10 identical, 12 different. Every other difference is explained: the admin product title change, the blog's new empty state, and the product page's intended new sections. Nothing unexplained.
+- axe at 1440 and 390: 0 violations on index, product, collection, list-collections, cart, search, 404 and blog. The contact page has the same 2 admin-content issues as the baseline.
+- Lighthouse mobile (dev proxy): accessibility 100, SEO and best practices unchanged, CLS 0. Performance was lower (home 63–69, product 64–78, against 85 and 83 in the baseline), but the machine ran about 2× slower: the unchanged home page and Shopify's own scripts slowed by the same factor. A same-conditions A/B on the product page with the new sections off vs on gave a median of 71 vs 70. Budgets of ≥85 and LCP ≤2.5 s are not met on the dev proxy, as in the baseline.
+- Repo scans: no secrets in history, no sample reviews committed, no placeholder text, every `t:` key and `| t` lookup resolves.
+
+### Not verified
+- Theme editor add/remove/reorder (docs/audit/editor-test.md, needs admin login).
+- Lighthouse on the real storefront or theme preview; real devices.
+- Compliance review: comparison row "Particles from knife use"; admin title "Plastic-Free" (OQ-1).
+
+---
+
 ## 2026-12-06 — PDP: scrolling text band + wood vs Rosaea comparison
 
 **REQ:** REQ-020 (PDP) additions requested by owner · **Branch:** `feat/REQ-040-reviews` · **Commit:** `46f7425`

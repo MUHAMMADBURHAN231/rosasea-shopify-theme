@@ -1,0 +1,16 @@
+Lighthouse 12.3.0, mobile, simulated throttling, headless Chrome, dev proxy http://127.0.0.1:9292 (?country=US)
+file	perf	a11y	bp	seo	LCP	CLS	TBT	FCP	DOM	perf-kit CPU (Shopify script, machine-speed indicator)
+lh-base-home	85	100	57	92	3.6s	0.001	76ms	2.3s	673	196ms
+lh-f3-home-1	66	100	57	92	3.9s	0.000	744ms	2.0s	690	445ms
+lh-f3-home-2	63	100	57	92	4.0s	0.000	855ms	2.0s	690	469ms
+lh-f3-home-3	69	100	57	92	4.2s	0.000	480ms	2.0s	690	433ms
+lh-base-product	83	100	57	100	3.7s	0.001	120ms	2.5s	928	183ms
+lh-f3-product-1	72	100	57	100	3.3s	0.001	609ms	2.1s	1233	477ms
+lh-f3-product-2	64	100	57	100	4.3s	0.001	557ms	2.7s	1233	393ms
+lh-f3-product-3	78	100	57	100	4.2s	0.001	119ms	2.7s	1233	205ms
+lh-ab-off-1	71	-	-	-	3.5s	0.001	557ms	2.0s	980	454ms
+lh-ab-on-1	70	-	-	-	3.5s	0.000	674ms	2.1s	1233	469ms
+lh-ab-off-2	62	-	-	-	4.6s	0.001	602ms	2.6s	980	524ms
+lh-ab-on-2	75	-	-	-	3.6s	0.000	399ms	2.4s	1233	456ms
+lh-ab-off-3	72	-	-	-	3.0s	0.000	720ms	2.0s	980	450ms
+lh-ab-on-3	69	-	-	-	4.6s	0.001	364ms	2.5s	1233	652ms

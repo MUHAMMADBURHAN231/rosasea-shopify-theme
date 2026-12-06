@@ -1,0 +1,40 @@
+1440 [
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "n": 1,
+  "t": [
+   "div:nth-child(2) > span:nth-child(2)"
+  ]
+ },
+ {
+  "id": "link-name",
+  "impact": "serious",
+  "n": 3,
+  "t": [
+   "a[target=\"_blank\"]:nth-child(1)",
+   "a[target=\"_blank\"]:nth-child(2)",
+   "div:nth-child(2) > a[href=\"https://wa.me/923008038356\"][target=\"_blank\"]"
+  ]
+ }
+]
+390 [
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "n": 1,
+  "t": [
+   "div:nth-child(2) > span:nth-child(2)"
+  ]
+ },
+ {
+  "id": "link-name",
+  "impact": "serious",
+  "n": 3,
+  "t": [
+   "a[target=\"_blank\"]:nth-child(1)",
+   "a[target=\"_blank\"]:nth-child(2)",
+   "div:nth-child(2) > a[href=\"https://wa.me/923008038356\"][target=\"_blank\"]"
+  ]
+ }
+]

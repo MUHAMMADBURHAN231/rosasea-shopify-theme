@@ -5,6 +5,7 @@
   A card renders only with a value and a description; the section hides with no valid card.
   Use only figures that are approved in docs/CLAIMS_REGISTER.md.
 {%- endcomment -%}
+{{ 'section-stats-aura.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign stats = section.blocks | where: 'type', 'stat'
   assign valid = 0

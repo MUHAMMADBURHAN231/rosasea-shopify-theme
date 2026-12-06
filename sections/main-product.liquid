@@ -3,6 +3,7 @@
   benefit points, offer card, buy buttons, reassurance, jump links, accordion rows, any theme block).
   The sticky Add to cart bar is its own section (sticky-atc).
 {%- endcomment -%}
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'details-link.js' | asset_url }}" defer></script>
 <div class="pdp" id="MainProduct-{{ section.id }}" data-product-root data-main-product>
   <div class="container-wide">

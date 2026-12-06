@@ -4,6 +4,7 @@
   right) and an optional row of badge tiles (icon above a label). Optional button underneath.
   Hidden without a heading and at least one feature that has a title.
 {%- endcomment -%}
+{{ 'section-feature-band.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign features = section.blocks | where: 'type', 'feature'
   assign badges = section.blocks | where: 'type', 'badge'

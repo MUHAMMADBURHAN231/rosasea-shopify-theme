@@ -1,0 +1,29 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Sticky ATC ---------- */
+.sticky-atc {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--header-total-height, 0px);
+  z-index: 15;
+  background: var(--color-surface);
+  border-bottom: var(--border-hairline) solid var(--color-hairline);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--motion-surface-exit-duration) var(--motion-surface-exit-easing),
+    visibility 0s linear var(--motion-surface-exit-duration);
+}
+.sticky-atc.is-visible {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--motion-surface-enter-duration) var(--motion-surface-enter-easing), visibility 0s;
+}
+.sticky-atc__inner { display: flex; align-items: center; gap: var(--space-md); padding-block: var(--space-xs); }
+.sticky-atc__title, .sticky-atc__variant { display: none; margin: 0; }
+.sticky-atc__buy { display: flex; align-items: center; gap: var(--space-md); margin-inline-start: auto; width: 100%; justify-content: space-between; }
+.sticky-atc__button { width: auto; padding-inline: var(--button-padding-inline); }
+@media screen and (min-width: 750px) {
+  .sticky-atc__title, .sticky-atc__variant { display: block; }
+  .sticky-atc__variant { margin-inline: auto; }
+  .sticky-atc__buy { width: auto; margin-inline-start: 0; }
+}

@@ -4,6 +4,7 @@
   Params: eyebrow, title, code, id, scheme (colour scheme; defaults to the brand-deep band), attrs (block.shopify_attributes)
 {%- endcomment -%}
 {%- if title != blank -%}
+  {{ 'component-offer-card.css' | asset_url | stylesheet_tag }}
   <div class="offer-card {% if scheme != blank %}{% render 'scheme-class', scheme: scheme %}{% else %}band--brand-deep on-dark{% endif %}"{% if attrs != blank %} {{ attrs }}{% endif %}>
     <div class="offer-card__text">
       {%- if eyebrow != blank -%}

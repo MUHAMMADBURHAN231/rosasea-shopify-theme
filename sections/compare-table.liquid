@@ -5,6 +5,7 @@
   A cell without a working source shows a dash ("Not assessed").
   Hidden when there is no "us" name or no row with a label.
 {%- endcomment -%}
+{{ 'section-compare-table.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign rows = section.blocks | where: 'type', 'row'
   assign sources = section.blocks | where: 'type', 'source'

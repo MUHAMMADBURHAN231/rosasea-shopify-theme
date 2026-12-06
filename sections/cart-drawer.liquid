@@ -2,6 +2,7 @@
   Cart drawer. Re-rendered through the Section Rendering API (sections=cart-drawer) after
   every cart change, so the markup here is the single source of truth.
 {%- endcomment -%}
+{{ 'section-cart-drawer.css' | asset_url | stylesheet_tag }}
 <cart-drawer data-updated="{{ 'cart.updated' | t | escape }}" data-cart-label="{{ 'sections.header.cart_label' | t: count: '__COUNT__' | escape }}">
   <dialog class="cart-drawer surface-overlay" id="CartDrawer" aria-labelledby="CartDrawer-title" data-cart-drawer data-count="{{ cart.item_count }}">
     <div class="cart-drawer__inner" data-cart-drawer-inner>

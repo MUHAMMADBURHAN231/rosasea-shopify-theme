@@ -2,6 +2,7 @@
   Gallery: one large image with arrows + thumbnail strip (active thumb underlined).
   Params: product, hidden (comma list of media positions to skip), sid (section id), sizes, eager
 {%- endcomment -%}
+{{ 'component-gallery.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign hidden_list = hidden | remove: ' ' | split: ','
   assign shown = 0

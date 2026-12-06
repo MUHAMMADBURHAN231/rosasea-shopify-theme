@@ -4,6 +4,7 @@
   open), a specs line and link, and a large photo on the right. A tab only renders when
   it has a label and at least one row. The whole section hides when no tab qualifies.
 {%- endcomment -%}
+{{ 'section-whats-included.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign product = section.settings.product
   assign tabs = section.blocks | where: 'type', 'tab'

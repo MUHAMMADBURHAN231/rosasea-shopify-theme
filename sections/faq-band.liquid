@@ -2,6 +2,7 @@
   FAQ band: heading and optional "View all" link on the left, question rows with plus/minus on
   the right, in a centred two-column block. One flat list, no category tabs. Hidden when no question has both a question and an answer.
 {%- endcomment -%}
+{{ 'section-faq-band.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign items = section.blocks | where: 'type', 'question'
   assign valid = 0

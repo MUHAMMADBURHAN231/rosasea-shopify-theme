@@ -3,6 +3,7 @@
   a headline and a bordered list of up to 3 standout features (a short stat or an icon on the
   left, text on the right). Hidden without a heading, an image and at least one feature.
 {%- endcomment -%}
+{{ 'section-feature-overlay.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign img = section.settings.image
   if img == blank and section.settings.product != blank

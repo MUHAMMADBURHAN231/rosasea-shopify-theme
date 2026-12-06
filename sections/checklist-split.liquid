@@ -2,6 +2,7 @@
   Checklist split: heading, sub-heading and copy with a 2-column check list on one side, a photo
   on the other. Hidden without a heading, at least one point and an image.
 {%- endcomment -%}
+{{ 'section-checklist-split.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign img = section.settings.image
   if img == blank and section.settings.product != blank

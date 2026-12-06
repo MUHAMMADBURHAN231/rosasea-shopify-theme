@@ -3,6 +3,7 @@
   when it scrolls into view, with an optional eyebrow above and a link below. Hidden without a
   statement. Copy must come from the PRD / CLAIMS_REGISTER.
 {%- endcomment -%}
+{{ 'section-text-reveal.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.text != blank -%}
   <div class="section text-reveal-section {% render 'scheme-class', scheme: section.settings.color_scheme %}{% render 'section-padding', settings: section.settings %}">
     <div class="container-wide">

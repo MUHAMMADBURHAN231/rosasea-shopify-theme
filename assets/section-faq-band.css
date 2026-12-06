@@ -1,0 +1,27 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- FAQ band: centred two columns, title left, plus/minus rows right ---------- */
+.faq-band { display: grid; gap: var(--space-xl); max-width: calc(var(--space-container-narrow) * 1.5 + 2 * var(--space-gutter)); }
+.faq-band__head { display: grid; gap: var(--space-lg); align-content: start; }
+.accordion--faq .accordion__summary {
+  padding-block: var(--space-lg);
+  font-size: var(--font-body-md-size); line-height: var(--font-body-md-line-height);
+  font-weight: var(--font-weight-medium);
+}
+.accordion--faq .accordion__content { margin-top: calc(-1 * var(--space-xs)); padding-bottom: var(--space-lg); padding-inline-end: var(--space-xl); color: var(--color-muted); }
+.accordion--faq .accordion__icon { width: var(--space-lg); height: var(--space-lg); stroke-width: 1.25; }
+.faq-band__all { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: var(--space-xl); color: var(--color-primary); text-decoration: none; font-weight: var(--font-weight-medium); }
+.faq-band__all-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--space-xl); height: var(--space-xl);
+  border: var(--border-hairline) solid currentColor; border-radius: var(--radius-xs);
+  transition: background-color var(--motion-state-change-duration) var(--motion-state-change-easing), color var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+.faq-band__all-box .icon { width: var(--space-md); height: var(--space-md); }
+.faq-band__all:hover .faq-band__all-box { background: var(--color-primary); color: var(--color-on-primary); }
+.faq-band__all:hover .faq-band__all-label { text-decoration: underline; text-underline-offset: var(--link-underline-offset); }
+@media screen and (min-width: 750px) {
+  .faq-band { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-xxl); align-items: start; }
+  .faq-band__head { position: sticky; top: calc(var(--header-main-height) + var(--space-xl)); }
+  .accordion--faq .accordion__summary { font-size: var(--font-title-md-size); line-height: var(--font-title-md-line-height); }
+  .accordion--faq .accordion__content { font-size: var(--font-body-md-size); line-height: var(--font-body-md-line-height); }
+}

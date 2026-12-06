@@ -1,0 +1,4 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Image + accordion ---------- */
+.image-accordion { display: grid; gap: var(--space-xl); align-items: center; }
+@media screen and (min-width: 750px) { .image-accordion { grid-template-columns: 1fr 1fr; gap: var(--space-xxl); } }

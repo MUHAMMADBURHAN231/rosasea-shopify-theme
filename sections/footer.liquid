@@ -4,6 +4,7 @@
   disclosure lines, and a bottom bar with copyright, policy links and social icons (each hidden
   until its URL is set). The oversized brand name is optional and off by default.
 {%- endcomment -%}
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign socials = 'instagram,tiktok,facebook,youtube,pinterest' | split: ','
   assign has_social = false

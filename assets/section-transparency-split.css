@@ -1,0 +1,12 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- 50/50 split (transparency) ---------- */
+.split { display: grid; }
+.split__panel { display: flex; align-items: center; padding: var(--space-section-y) var(--space-gutter); }
+.split__content { max-width: 62ch; }
+@media screen and (min-width: 750px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split__media.media--3x4 { aspect-ratio: auto; min-height: 100%; }
+  .split__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .split__panel { padding: var(--space-section-y) var(--space-xxl); }
+  .split--reverse .split__media { order: 2; }
+}

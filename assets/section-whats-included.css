@@ -1,0 +1,38 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- What's included: photo tabs, accordion left, large photo right ---------- */
+.whats-included__tabs {
+  display: flex;
+  overflow-x: auto; scrollbar-width: none;
+  border-bottom: var(--border-hairline) solid var(--color-hairline);
+}
+.whats-included__tab {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);
+  flex: 0 0 auto; min-width: calc(100% / 3); white-space: nowrap;
+  padding: 0 var(--space-md) var(--space-md);
+  margin-bottom: calc(-1 * var(--border-hairline));
+  border: 0; border-bottom: var(--border-active) solid transparent;
+  background: none; color: var(--color-muted); cursor: pointer;
+  font-size: var(--font-body-md-size); line-height: var(--font-body-md-line-height);
+  transition: border-color var(--motion-state-change-duration) var(--motion-state-change-easing), color var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+.whats-included__thumb {
+  display: block; width: calc(var(--space-xxl) * 2); height: calc(var(--space-xxl) * 2);
+  border-radius: var(--radius-xs); overflow: hidden; background: var(--color-skeleton);
+}
+.whats-included__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.whats-included__tab[aria-selected='true'] { border-bottom-color: var(--color-primary); color: var(--color-primary); font-weight: var(--font-weight-medium); }
+.whats-included__tab:hover { color: var(--color-primary); }
+.whats-included__tab:focus-visible { outline: var(--border-active) solid var(--color-primary); outline-offset: calc(-1 * var(--border-active)); }
+.whats-included__panel { display: grid; gap: var(--space-xl); align-items: center; }
+.whats-included__panel .link { display: inline-flex; align-items: center; min-height: var(--space-lg); }
+.whats-included__panel:focus-visible { outline: var(--border-active) solid var(--color-primary); outline-offset: var(--space-xs); }
+.accordion--included { border-top: 0; }
+.accordion--included .accordion__item { border-bottom-color: var(--color-primary); }
+.accordion--included .accordion__summary { padding-block: var(--space-lg); font-size: var(--font-body-md-size); line-height: var(--font-body-md-line-height); }
+.accordion--included .accordion__icon { width: var(--space-lg); height: var(--space-lg); stroke-width: 1.25; }
+.accordion--included .accordion__content { margin-top: calc(-1 * var(--space-sm)); padding-bottom: var(--space-lg); color: var(--color-muted); }
+.media--5x4 { aspect-ratio: 5 / 4; }
+@media screen and (min-width: 750px) {
+  .whats-included__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xxl); }
+  .whats-included__tab { flex: 1 0 0; max-width: calc(100% / 3); }
+}

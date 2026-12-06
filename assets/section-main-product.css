@@ -1,0 +1,48 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Product page ---------- */
+.pdp { padding-bottom: var(--space-section-y); }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; padding: var(--space-md) 0; margin: 0; color: var(--color-muted); }
+.breadcrumb li + li::before { content: '/'; margin-inline-end: var(--space-xs); }
+.breadcrumb [aria-current] { color: var(--color-primary); }
+.pdp__grid { display: grid; gap: var(--space-xl); }
+.pdp__gallery { min-width: 0; }
+@media screen and (min-width: 990px) {
+  .pdp__grid { grid-template-columns: 7fr 5fr; gap: var(--space-xxl); align-items: start; }
+  .pdp__gallery { position: sticky; top: calc(var(--header-total-height, 0px) + var(--space-md)); }
+}
+/* Benefit points (check list under the title) */
+.benefit-list { display: grid; gap: var(--space-xs); list-style: none; padding: 0; }
+.benefit-list > li { display: flex; align-items: flex-start; gap: var(--space-sm); }
+.benefit-list .icon-list__icon { width: var(--space-lg); height: var(--space-lg); flex: none; color: var(--color-brand); }
+/* Reassurance box under Add to cart: soft sage tint, icon + body-md text */
+.assurance-box {
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-mint);
+}
+.assurance-box__icon { width: var(--space-xxl); height: var(--space-xxl); flex: none; stroke-width: 1.25; color: var(--color-brand-deep); object-fit: contain; }
+.assurance-box__text strong { font-weight: var(--font-weight-medium); }
+.jump-links:has(.anchor-nav:empty) { display: none; }
+.pdp__head { display: grid; gap: var(--space-sm); }
+.pdp__head .price { font-size: var(--font-title-md-size); line-height: var(--font-title-md-line-height); }
+.pdp__buy .variant-pills { display: grid; grid-template-columns: repeat(2, 1fr); }
+.pdp__buy .variant-pills legend { grid-column: 1 / -1; }
+.pdp__buy .variant-pill span { display: flex; justify-content: center; width: 100%; border-radius: var(--radius-sm); }
+.pdp__buy .payment-terms { text-align: center; }
+.anchor-nav { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; padding: 0; }
+.anchor-nav a {
+  display: inline-flex; align-items: center;
+  min-height: var(--search-pill-height);
+  padding-inline: var(--space-sm);
+  border: var(--border-hairline) solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  font-size: var(--font-label-sm-size); line-height: var(--font-label-sm-line-height);
+  text-decoration: none;
+  transition: border-color var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+.anchor-nav a:hover { border-color: var(--color-primary); }
+@media screen and (min-width: 990px) {
+  .pdp__head { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--space-lg); }
+  .pdp__head .price-block { justify-content: flex-end; text-align: end; }
+}

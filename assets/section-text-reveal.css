@@ -1,0 +1,31 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Statement reveal ---------- */
+.text-reveal { display: grid; gap: var(--space-lg); max-width: var(--space-container-narrow); }
+.text-reveal--center { margin-inline: auto; justify-items: center; text-align: center; }
+.text-reveal__text { text-wrap: balance; }
+.text-reveal__eyebrow { color: var(--color-brand); }
+.on-dark .text-reveal__eyebrow { color: var(--color-accent); }
+.text-reveal__link .link { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--space-lg); }
+.text-reveal--top { --reveal-from: calc(-1 * var(--space-xxl)); --reveal-mid: var(--space-xxs); }
+.text-reveal--bottom { --reveal-from: var(--space-xxl); --reveal-mid: calc(-1 * var(--space-xxs)); }
+.text-reveal { --reveal-stagger: var(--motion-reveal-stagger-word); }
+.text-reveal--letters { --reveal-stagger: var(--motion-reveal-stagger-letter); }
+.text-reveal__word { display: inline-block; white-space: nowrap; }
+.text-reveal.is-armed .text-reveal__seg {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(var(--motion-reveal-blur));
+  transform: translateY(var(--reveal-from));
+}
+.text-reveal.is-revealed .text-reveal__seg {
+  animation: text-reveal calc(var(--motion-reveal-step-duration) * 2) var(--motion-reveal-easing) both;
+  animation-delay: calc(var(--i) * var(--reveal-stagger));
+}
+@keyframes text-reveal {
+  0% { opacity: 0; filter: blur(var(--motion-reveal-blur)); transform: translateY(var(--reveal-from)); }
+  50% { opacity: 0.5; filter: blur(calc(var(--motion-reveal-blur) / 2)); transform: translateY(var(--reveal-mid)); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal.is-armed .text-reveal__seg { opacity: 1; filter: none; transform: none; animation: none; }
+}

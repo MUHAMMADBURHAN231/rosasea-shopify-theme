@@ -1,3 +1,4 @@
+{{ 'section-trust-bar.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign items = section.blocks | where: 'type', 'item'
 -%}

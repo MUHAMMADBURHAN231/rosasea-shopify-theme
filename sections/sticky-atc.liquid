@@ -2,6 +2,7 @@
   Sticky Add to cart bar for the product page. Slides in once the main Add to cart button scrolls
   out of view and submits the main product form. Remove the section to turn it off.
 {%- endcomment -%}
+{{ 'section-sticky-atc.css' | asset_url | stylesheet_tag }}
 {%- if product != blank -%}
   {%- assign current = product.selected_or_first_available_variant -%}
   <sticky-atc class="sticky-atc" data-add-to-cart="{{ 'products.add_to_cart' | t | escape }}" data-sold-out="{{ 'products.sold_out' | t | escape }}" aria-label="{{ 'products.sticky_label' | t }}" role="region">

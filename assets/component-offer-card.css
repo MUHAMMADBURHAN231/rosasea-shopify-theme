@@ -1,0 +1,45 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* Offer card: ink panel, sand eyebrow, code box joined to a bold Copy button (one row at every width) */
+.offer-card {
+  display: grid; gap: var(--space-md); align-items: center;
+  padding: var(--space-lg);
+  border-radius: var(--radius-sm);
+}
+.offer-card__eyebrow {
+  color: var(--color-sand);
+  font-size: var(--font-label-sm-size); line-height: var(--font-label-sm-line-height);
+  letter-spacing: var(--font-eyebrow-tracking); text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+}
+.offer-card__title { font-size: var(--font-title-md-size); line-height: var(--font-title-md-line-height); font-weight: var(--font-weight-medium); text-wrap: balance; }
+.offer-card__code {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  min-height: var(--button-height);
+  border-radius: var(--radius-xs); overflow: hidden;
+  background: var(--color-surface);
+}
+.offer-card__code-value {
+  display: flex; align-items: center; justify-content: center;
+  margin: var(--space-xxs);
+  padding-inline: var(--space-md);
+  border: var(--border-hairline) dashed var(--color-hairline); border-radius: var(--radius-xs);
+  color: var(--color-primary);
+  font-size: var(--font-title-md-size); line-height: var(--font-title-md-line-height);
+  font-weight: var(--font-weight-medium); letter-spacing: var(--font-eyebrow-tracking);
+  font-variant-numeric: tabular-nums;
+  user-select: all; overflow-wrap: anywhere;
+}
+.offer-card__copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-width: var(--badge-circle-size);
+  padding-inline: var(--space-lg);
+  border: 0; background: var(--color-accent); color: var(--color-on-accent);
+  font-size: var(--font-label-md-size); line-height: var(--font-label-md-line-height);
+  font-weight: var(--font-weight-medium); letter-spacing: var(--font-eyebrow-tracking); text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--motion-state-change-duration) var(--motion-state-change-easing), transform var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+.offer-card__copy:hover { background: color-mix(in srgb, var(--color-accent), #000 var(--hover-darken)); }
+.offer-card__copy:active { transform: translateY(var(--border-hairline)); }
+.offer-card__copy:focus-visible { outline: var(--border-active) solid var(--color-on-primary); outline-offset: calc(-1 * var(--space-xxs)); }
+.offer-card__copy-icon { width: var(--space-md); height: var(--space-md); }

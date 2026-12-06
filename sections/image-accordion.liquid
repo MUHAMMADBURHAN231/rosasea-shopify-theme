@@ -1,3 +1,4 @@
+{{ 'section-image-accordion.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign img = section.settings.image
   if img == blank and section.settings.product != blank

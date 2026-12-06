@@ -1,0 +1,19 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Cart drawer ---------- */
+.cart-drawer__inner { display: flex; flex-direction: column; height: 100%; padding: var(--space-md) var(--space-lg); gap: var(--space-md); }
+.cart-drawer__inner[aria-busy='true'], cart-drawer[aria-busy='true'] .cart-drawer__items { opacity: 0.6; }
+.cart-drawer__head { display: flex; align-items: center; justify-content: space-between; }
+.cart-drawer__shipping { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--color-surface-alt); }
+.cart-drawer__items { flex: 1; overflow-y: auto; list-style: none; padding: 0; }
+.cart-item { display: grid; grid-template-columns: calc(var(--space-xxl) * 2) 1fr; gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--border-hairline) solid var(--color-hairline); }
+.cart-item__title { font-weight: var(--font-weight-medium); }
+.cart-item__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.cart-item__remove { padding: 0; border: 0; background: none; color: var(--color-muted); justify-self: start; }
+.qty { display: inline-flex; align-items: center; height: var(--search-pill-height); border: var(--border-hairline) solid var(--color-hairline); border-radius: var(--radius-lg); }
+.qty__btn { display: grid; place-items: center; width: var(--search-pill-height); height: 100%; padding: 0; border: 0; background: none; color: inherit; }
+.qty__value { min-width: var(--space-lg); text-align: center; }
+.cart-drawer__foot { border-top: var(--border-hairline) solid var(--color-hairline); padding-top: var(--space-md); }
+.cart-drawer__subtotal { display: flex; justify-content: space-between; align-items: center; }
+.cart-drawer__payments { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; padding: 0; justify-content: center; }
+.payment-icon { width: calc(var(--space-xxl) - var(--space-md)); height: auto; }
+.cart-drawer__empty { padding-block: var(--space-xl); }

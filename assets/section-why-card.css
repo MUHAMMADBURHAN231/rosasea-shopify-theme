@@ -1,0 +1,12 @@
+/* Loaded only where this section/snippet renders. Tokens: snippets/css-variables.liquid. */
+/* ---------- Why we made this ---------- */
+.why-card { display: grid; border-radius: var(--radius-sm); overflow: hidden; }
+.why-card__panel { padding: var(--space-xl) var(--space-lg); }
+.why-card__panel .rte a { color: inherit; }
+.why-card__panel .rte { max-width: 52ch; }
+.why-card__media { order: -1; }
+@media screen and (min-width: 750px) {
+  .why-card { grid-template-columns: 1fr 1fr; min-height: calc(var(--space-container-narrow) * 0.75); }
+  .why-card__panel { padding: var(--space-xxl); display: flex; flex-direction: column; justify-content: center; }
+  .why-card__media { order: 0; aspect-ratio: auto; }
+}
